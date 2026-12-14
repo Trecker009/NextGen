@@ -103,7 +103,7 @@
             <a href="#floor" class="mp-feature" style="flex:1">
               <span class="chrome">live floor · dublin</span>
               <span style="display:grid;gap:6px">
-                <span class="mini-row"><span class="avatar" style="width:24px;height:24px;font-size:11px">AM</span><span class="grow">Acme Pay</span><span class="badge connected" style="height:20px;font-size:11px">Connected</span></span>
+                <span class="mini-row"><span class="avatar" style="width:24px;height:24px;font-size:11px">AM</span><span class="grow">Harbour Pay</span><span class="badge connected" style="height:20px;font-size:11px">Connected</span></span>
                 <span class="mini-row"><span class="avatar" style="width:24px;height:24px;font-size:11px">CR</span><span class="grow">Brightloop</span><span class="badge booked" style="height:20px;font-size:11px">Booked</span></span>
               </span>
               <span><span class="metric-s" style="display:block">30+</span><span class="ttl" style="display:block;margin-top:4px">SDRs on the phone today, from Dublin and London.</span></span>
@@ -289,8 +289,22 @@
       <div><span class="metric-s">600k</span><span class="metric-label">calls made</span></div>
       <div><span class="metric-s">5</span><span class="metric-label">markets covered</span></div>
     </div>
+
+    <div class="flow flow-home" data-flow="home" role="group" aria-label="A positive reply goes to Aoife, who calls and books a discovery meeting in HubSpot.">
+      <div class="flow-head">Signal to meeting<span>Illustrative workflow</span></div>
+      <div class="flow-body" aria-hidden="true">
+        <div><div class="flow-card flow-term" data-at="0"><div class="flow-label"><img src="assets/logos/claude-code.svg" alt="" width="18" height="18"> claude — nextgen-signals</div><div class="flow-prompt">&gt; <span data-type>find fintechs hiring SDRs in IE/UK</span></div><div data-at="1.19">✓ 212 job posts → 38 accounts → 11 tier A</div></div>
+<div class="flow-card" data-at="1.6"><div class="flow-label"><i class="flow-dot"></i> Buying signal <b>Tier A</b></div><strong data-signal>Harbour Pay is hiring 3 SDRs</strong><small data-place>Dublin · 2 days ago</small></div>
+<div class="flow-card flow-enrich" data-at="2.6"><div class="flow-label">Contact enriched</div><span data-at="2.66" data-person>Mae · Head of Sales</span> <b data-at="2.72">Email ✓ Verified</b> <b data-at="2.78">Mobile ✓</b></div>
+<div class="flow-card flow-reply" data-at="4"><div class="flow-label">Re: your SDR ramp <b data-at="4.65">Positive reply</b></div>“Interested, can you call me Thursday?”</div>
+</div><div><div class="flow-card flow-call" data-at="5.4"><div class="flow-label"><img src="assets/logos/aircall.png" alt="" width="18" height="18"> Aircall <b data-status>Meeting booked</b></div><div class="flow-agent"><img src="assets/people/sdr-1.jpg" width="54" height="54" alt=""><div>Aoife M.<small>SDR · Dublin</small></div><strong data-clock>04:12</strong></div><div class="flow-wave"></div></div>
+<div class="flow-card flow-win" data-at="7.6"><div class="flow-label"><img src="assets/logos/hubspot.svg" alt="" width="18" height="18"> HubSpot · Calendar</div><strong>Discovery call · Thu 10:30</strong><small><span data-account>Harbour Pay</span> · Owner: your AE</small></div>
+<div class="flow-card flow-alert" data-at="8.15"><div class="flow-label"><img src="assets/logos/slack.svg" alt="" width="18" height="18"> Slack · #wins</div>Meeting booked by Aoife</div>
+</div>
+      </div>
+    </div>
     <div class="hero-logos fade-in" id="logos" style="--d:600ms">
-      <div class="logo-grid" data-stagger>
+      <div class="logo-grid">
         <a href="case-clevercards.html" class="logo-cell has-case"><span class="wm">CleverCards</span><span class="stat"><b>50+ SDRs</b><span>at peak</span></span></a>
         <div class="logo-cell"><span class="wm" style="font-weight:700;letter-spacing:.02em">VIATEL</span></div>
         <div class="logo-cell"><span class="wm" style="font-weight:500">boardclic</span></div>
@@ -303,51 +317,6 @@
       <div class="logo-caption caption"><span>Trusted by teams in fintech, telecoms, genomics and M&amp;A</span><span>Hover a marked logo for the result</span></div>
     </div>
 
-    <!-- The stage: signal 00:00 → dial 00:01.8 → booked 00:03.6 -->
-    <div class="story-scroll" data-story-scroll>
-    <div class="stage-wrap fade-in" style="--d:600ms" data-story>
-      <div class="stage-time" aria-hidden="true">
-        <span data-tl="0">signal <b>00:00</b></span>
-        <span data-tl="1">dial <b>00:01.8</b></span>
-        <span data-tl="2">booked <b>00:03.6</b></span>
-        <i class="track"></i><i class="head" data-playhead></i><i class="mk" data-mk="0"></i><i class="mk" data-mk="1"></i><i class="mk" data-mk="2"></i><i class="knob" data-knob></i>
-        <button class="stage-replay" data-replay tabindex="-1"><svg width="12" height="12"><use href="#i-replay"/></svg>replay</button>
-      </div>
-      <div class="stage ticks" role="img" aria-label="A hiring signal arrives, an SDR calls the Head of Sales, and the meeting is booked in HubSpot.">
-        <svg class="stage-wires" aria-hidden="true"><path data-wire="0"/><path data-wire="1"/></svg>
-
-        <div class="signal-card beat arrive" data-beat="signal">
-          <div class="top"><span class="chrome"><span class="sig">signal · hiring</span></span><span class="data muted">2d ago</span></div>
-          <div class="t">Acme Pay is hiring 3 SDRs</div>
-          <div class="d">Fintech, Dublin, ICP tier A</div>
-          <div class="roles" aria-hidden="true"><i><svg><use href="#i-user"/></svg></i><i><svg><use href="#i-user"/></svg></i><i><svg><use href="#i-user"/></svg></i></div>
-          <i class="burst" aria-hidden="true"></i>
-        </div>
-
-        <div class="call-row beat" data-beat="call">
-          <span class="avatar">AM</span>
-          <span class="who"><b>Acme Pay</b><span>Aoife M. · Ciara Byrne, Head of Sales</span></span>
-          <span class="voice" data-voice aria-hidden="true"></span>
-          <span class="badge neutral" data-call-badge>Dialling</span>
-          <span class="data" data-call-timer>00:00</span>
-          <i class="burst" aria-hidden="true"></i>
-        </div>
-
-        <div class="hs-card beat" data-beat="crm">
-          <i class="lock-bk tl"></i><i class="lock-bk tr"></i><i class="lock-bk bl"></i><i class="lock-bk br"></i>
-          <span class="chrome lg-label"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy">hubspot · meetings</span>
-          <div class="head"><span class="title">Discovery call, Thu 10:00</span><span class="badge booked">Meeting booked</span></div>
-          <dl>
-            <dt>Contact</dt><dd><span>Ciara Byrne, Head of Sales</span></dd>
-            <dt>Company</dt><dd><span>Acme Pay</span></dd>
-            <dt>Owner</dt><dd><span>James O'Haire</span></dd>
-            <dt>Source</dt><dd><span>SDR call, signal: hiring</span></dd>
-          </dl>
-          <i class="burst" aria-hidden="true"></i>
-        </div>
-      </div>
-    </div>
-    </div>
   </div>
 </section>
 
@@ -395,6 +364,11 @@
         <h3 class="h3">The honest comparison</h3>
         <p class="muted">For buyers weighing their options. We'd rather you pick the right one.</p>
       </div>
+      <div class="compare-set">
+        <article><h3 class="h4">In-house SDRs</h3><p>✓ Your own team</p><p>× 6–9 months to ramp</p></article>
+        <article><h3 class="h4">AI only</h3><p>✓ Fast research</p><p>× No one to make the call</p></article>
+        <article><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" rx="14" pathLength="1"/></svg><span class="promise">Meetings inside 30 days</span><h3 class="h4">NextGen</h3><p>✓ Signal-led research</p><p>✓ Named SDRs on the phone</p></article>
+      </div>
       <div class="cmp-scroll">
         <table class="cmp">
           <thead><tr><th scope="col"></th><th scope="col" class="us">NextGen</th><th scope="col">In-house SDRs</th><th scope="col">AI SDR tool</th><th scope="col">Lead gen agency</th></tr></thead>
@@ -422,7 +396,8 @@
           <h2 class="h2 split">From your whole market to <em>meetings in your calendar.</em></h2>
         </div>
 
-        <div class="fn-stage" role="img" aria-label="2,400 accounts are filtered by buying signals to 38, SDRs make 112 calls, and 5 meetings land in HubSpot this week.">
+        <p class="caption">Illustrative week for one client</p>
+        <div class="fn-stage" role="img" aria-label="2,400 accounts are filtered by buying signals to 380, SDRs make 112 calls, and 5 meetings land in HubSpot this week.">
           <svg class="fn-wires" data-fn-wires aria-hidden="true"></svg>
           <div class="fn-zone">
             <div class="fn-count k0" aria-hidden="true"><b data-c="0">2,400</b></div>
@@ -430,7 +405,7 @@
             <div class="fn-cloud" data-cloud><i class="fn-beam" data-beam></i></div>
           </div>
           <div class="fn-zone">
-            <div class="fn-count k1" aria-hidden="true"><b data-c="1">38</b></div>
+            <div class="fn-count k1" aria-hidden="true"><b data-c="1">380</b></div>
             <span class="chrome"><span class="sig">signals · this week</span></span>
             <div class="fn-sig" data-sig><div><span class="chrome sig">funding</span><b>Fintech, Dublin</b></div><span class="data">Series A</span></div>
             <div class="fn-sig" data-sig><div><span class="chrome sig">hiring</span><b>Insurtech, London</b></div><span class="data">3 SDRs</span></div>
@@ -529,11 +504,11 @@
     <div class="layers rv">
       <div class="layer-tabs" role="tablist" aria-label="The five layers">
         <span class="layer-ind" aria-hidden="true"></span>
-        <button class="layer-tab" role="tab" aria-selected="true" aria-controls="lp-1" id="lt-1"><span class="n">01</span><span><b>Automated outbound</b><small>The base layer</small></span></button>
-        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-2" id="lt-2" tabindex="-1"><span class="n">02</span><span><b>SDRs on top</b><small>People on the phone</small></span></button>
-        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-3" id="lt-3" tabindex="-1"><span class="n">03</span><span><b>Paid media</b><small>Inbound on the same list</small></span></button>
-        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-4" id="lt-4" tabindex="-1"><span class="n">04</span><span><b>ABM</b><small>Six-week sprints</small></span></button>
-        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-5" id="lt-5" tabindex="-1"><span class="n">05</span><span><b>Content</b><small>For sales to use</small></span></button>
+        <button class="layer-tab" role="tab" aria-selected="true" aria-controls="lp-1" id="lt-1"><span class="n">01</span><span><b>Automated outbound</b><small>Retainer</small></span></button>
+        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-2" id="lt-2" tabindex="-1"><span class="n">02</span><span><b>SDRs on top</b><small>Retainer</small></span></button>
+        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-3" id="lt-3" tabindex="-1"><span class="n">03</span><span><b>Paid media</b><small>Campaign</small></span></button>
+        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-4" id="lt-4" tabindex="-1"><span class="n">04</span><span><b>ABM</b><small>Sprint</small></span></button>
+        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-5" id="lt-5" tabindex="-1"><span class="n">05</span><span><b>Content</b><small>Retainer</small></span></button>
       </div>
       <div class="layer-view">
         <div class="layer-pane is-active" role="tabpanel" id="lp-1" aria-labelledby="lt-1">
@@ -579,9 +554,9 @@
           <div class="case-metrics"><span class="chip strong mono">50+ SDRs at peak</span><span class="chip strong mono">From 3 reps</span><span class="chip strong mono">Q4 campaign</span></div>
           <div class="case-body">
             <div class="rec" data-rec>
-              <span class="chrome rec-top"><span>sample call · waveform</span><span class="data">06:41</span></span>
+              <span class="chrome rec-top"><span>Sample waveform · no audio</span><span class="data">06:41</span></span>
               <div class="rec-wave" data-wave></div>
-              <div class="rec-ctl"><button class="rec-play" aria-label="Play the call recording"><svg width="14" height="14"><use href="#i-play"/></svg></button><span class="data" data-rec-t>00:00</span><span class="badge booked">Meeting booked</span></div>
+              <div class="rec-ctl"><button class="rec-play" aria-label="Play the sample waveform"><svg width="14" height="14"><use href="#i-play"/></svg></button><span class="data" data-rec-t>00:00</span><span class="badge booked">Meeting booked</span></div>
               <span class="caption rec-who">Aoife M. · CleverCards prospect, Head of Payments</span>
             </div>
             <div class="case-quote">
@@ -693,11 +668,11 @@
       <h2 class="h2 split">Agents do the research. <em>People decide what happens next.</em></h2>
       <p class="lead">Our in-house agents find, enrich and score accounts. At every step that touches your buyer, a person approves it.</p>
     </div>
-    <div class="cc">
+    <div class="cc" data-flow="triptych" role="group" aria-label="A signal search enriches accounts and assigns eleven priority calls to Aoife.">
       <div class="term-win rv" data-term>
         <div class="bar"><i></i><i></i><i></i><span class="chrome lg-label"><img class="lg" src="assets/logos/claude-code.svg" alt="" width="16" height="16" loading="lazy">claude-code · signal-scraper</span></div>
         <div class="body">
-          <div class="line" style="transition-delay:0ms"><span class="p">&gt;</span> <span class="p">Flag Irish fintechs hiring SDRs and push them to HubSpot</span></div>
+          <div class="line" style="transition-delay:0ms"><span class="p">&gt;</span> <span class="p" data-type>Flag Irish fintechs hiring SDRs and push them to HubSpot</span></div>
           <div class="line" style="transition-delay:300ms">&nbsp; Searching job boards, 1,284 postings</div>
           <div class="line" style="transition-delay:600ms">&nbsp; Matching ICP, 312 companies, enriching contacts</div>
           <div class="line ok" style="transition-delay:900ms">✓ 47 accounts added to <span class="lg-word"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy">HubSpot</span>, <span class="lg-word"><img class="lg" src="assets/logos/slack.svg" alt="" width="16" height="16" loading="lazy">Slack</span> #signals notified</div>
@@ -705,7 +680,7 @@
         </div>
       </div>
       <div class="cc-card rv" style="--d:60ms">
-        <span class="chrome"><span>enriched list</span><span>9 of 47</span></span>
+        <span class="chrome"><span>enriched list</span><span>5 of 47</span></span>
         <table class="enr">
           <thead><tr><th>Account</th><th>Signal</th><th>Fit</th><th>Status</th></tr></thead>
           <tbody>
@@ -719,8 +694,8 @@
       </div>
       <div class="cc-card slack rv" style="--d:120ms">
         <span class="chrome" style="margin:0"><span class="lg-label"><img class="lg" src="assets/logos/slack.svg" alt="" width="16" height="16" loading="lazy">slack · #wins</span><span></span></span>
-        <div class="slack-msg"><span class="avatar">N</span><div><div class="meta">NextGen bot<span class="data">10:42</span></div>New meeting booked with Acme Pay for Thursday at 10:00.<div class="note">Booked by Aoife M. after a 6:41 call<br>Synced to <span class="lg-word"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy">HubSpot</span>, #wins</div></div></div>
-        <div class="slack-msg"><span class="avatar">N</span><div><div class="meta">NextGen bot<span class="data">10:15</span></div>Callum approved 2 accounts for today's call queue.</div></div>
+        <div class="slack-msg"><span class="avatar">N</span><div><div class="meta">NextGen bot<span class="data">10:42</span></div>11 tier-A accounts assigned to Aoife.<div class="note">Ready for the morning call block<br>Synced to <span class="lg-word"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy">HubSpot</span>, #wins</div></div></div>
+        <div class="slack-msg"><span class="avatar">N</span><div><div class="meta">NextGen bot<span class="data">10:15</span></div>47 enriched accounts added to HubSpot.</div></div>
       </div>
     </div>
     <div class="cc-agents rv"><span class="chip">Reply agent</span><span class="chip">Research agent</span><span class="chip">Signal scraper</span><span class="chip">Lead prioritiser</span><span class="chip">Meeting prep</span></div>
@@ -783,6 +758,20 @@
       <article class="sdr-card rv" style="--d:60ms"><div class="sdr-photo"><img src="assets/people/sdr-2.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge booked">Meeting booked</span></div><div class="sdr-meta"><b>Callum R.</b><span>SDR · London · insurtech</span></div></article>
       <article class="sdr-card rv" style="--d:120ms"><div class="sdr-photo"><img src="assets/people/sdr-3.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge voicemail">Voicemail</span></div><div class="sdr-meta"><b>Niamh K.</b><span>SDR · Dublin · SaaS</span></div></article>
       <article class="sdr-card rv" style="--d:180ms"><div class="sdr-photo"><img src="assets/people/sdr-4.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge neutral">Reviewing calls</span></div><div class="sdr-meta"><b>Ciarán D.</b><span>Supervisor · Dublin</span></div></article>
+    </div>
+
+    <div class="flow flow-floor" data-flow="floor" role="group" aria-label="Illustrative day on the sales floor. SDRs dial accounts and log conversations and meetings.">
+      <div class="flow-head">Live floor<span>Illustrative workflow</span></div>
+      <div class="flow-body" aria-hidden="true">
+        <div class="flow-totals"><span><strong>112</strong>Dials</span><span><strong>21</strong>Conversations</span><span><strong>5</strong>Meetings</span></div><div class="flow-log"><div class="flow-row" data-at="0"><span>Aoife · Harbour Pay</span><b>Meeting booked <time>04:12</time></b></div>
+<div class="flow-row" data-at="0"><span>Callum · Northlight Analytics</span><b>Voicemail <time>00:23</time></b></div>
+<div class="flow-row" data-at="0"><span>Niamh · Kestrel Logistics</span><b>Connected <time>02:10</time></b></div>
+<div class="flow-row" data-at="0"><span>Aoife · Lime Quay</span><b>No answer <time>00:30</time></b></div>
+<div class="flow-row" data-at="0"><span>Callum · Fern Ledger</span><b>Connected <time>03:28</time></b></div>
+<div class="flow-row" data-at="0"><span>Niamh · Sable Dock</span><b>Voicemail <time>00:18</time></b></div>
+<div class="flow-row" data-at="0"><span>Aoife · Paper Reef</span><b>No answer <time>00:30</time></b></div>
+</div><div class="flow-notice"><img src="assets/logos/slack.svg" alt="" width="18" height="18"> <span>Meeting booked by Aoife</span></div>
+      </div>
     </div>
     <div class="facts" id="track">
       <div class="fact rv"><span class="metric">50+</span><span class="metric-label">SDRs at peak, one client</span></div>
@@ -915,8 +904,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/vendor/ScrollTrigger.min.js"></script>
-<script src="assets/vendor/Flip.min.js"></script>
 <script src="assets/main.js"></script>
 <!-- /shell:foot -->
 </body>

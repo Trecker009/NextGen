@@ -2,7 +2,7 @@
    Motion follows the brand book: quiet (fade + rise 8px), amber arrives
    (slide 16px), blue pulses (live call), aqua locks (booking only).
    Review helpers: ?open=services|work|resources|about pins a mega-menu open.
-                   ?story=end shows the hero story's final frame, ?story=<0..3.6> any frame.
+                   ?story=end shows the hero story's final frame, ?story=<0..11> any frame.
                    ?how=<0..1> pins the how-it-works scene at that progress. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -17,28 +17,34 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
 
-  /* ---------------- GSAP: scroll scenes and loops share one clock ----------------
-     ScrollTrigger only reads the scroll (no pinning, no scroll-jacking); scrub
-     gives each scene a short catch-up so wheel clicks don't show as jumps.
-     Without GSAP, or with reduced motion, the scenes show their final frame. */
-  const G = window.gsap, ST = window.ScrollTrigger, FLIP = window.Flip;
-  const still = reduced || !G || !ST;
-  if (G && ST) {
-    G.registerPlugin(ST); if (FLIP) G.registerPlugin(FLIP);
-    ST.config({ ignoreMobileResize: true }); // a collapsing address bar is not a resize
+  const G = window.gsap, FLIP = window.Flip;
+  const still = reduced || !G;
+  if (G) {
+    if (FLIP) G.registerPlugin(FLIP);
     document.documentElement.classList.add('has-gsap');
-    // ScrollTrigger jumps the scroll position while it measures. With the page's smooth
-    // scrolling those jumps animate instead, and every scene measured mid-page lands off by
-    // the scroll distance, so smooth scrolling is switched off for the length of a refresh.
-    const html = document.documentElement;
-    ST.addEventListener('refreshInit', () => { html.style.scrollBehavior = 'auto'; });
-    ST.addEventListener('refresh', () => { html.style.scrollBehavior = ''; });
   }
-  const DESK = '(min-width: 1024px)', SMALL = '(max-width: 1023px)';
-  // run fn(progress) as the scroll moves between start and end
-  function scrub(trigger, start, end, lag, fn) {
-    const s = { p: 0 };
-    return G.to(s, { p: 1, ease: 'none', onUpdate: () => fn(s.p), scrollTrigger: { trigger, start, end, scrub: lag, invalidateOnRefresh: true, onRefresh: self => { if (!self.isActive) fn(self.progress); } } });
+  const DESK = '(min-width: 1024px)';
+  // Read native scroll coordinates only while a scene is visible.
+  function scrub(trigger, progress, fn) {
+    let frame = 0;
+    function draw() {
+      frame = 0;
+      fn(clamp(progress(trigger.getBoundingClientRect())));
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(draw); }
+    const io = new IntersectionObserver(([e]) => {
+      window[e.isIntersecting ? 'addEventListener' : 'removeEventListener']('scroll',schedule,{passive:true});
+      schedule();
+    });
+    io.observe(trigger);
+    addEventListener('resize',schedule);
+    draw();
+    return () => {
+      io.disconnect();
+      removeEventListener('scroll',schedule);
+      removeEventListener('resize',schedule);
+      cancelAnimationFrame(frame);
+    };
   }
   // a loop on GSAP's ticker that only runs while asked to
   function ticker(fn) {
@@ -46,7 +52,7 @@
     const step = time => fn(time * 1000);
     return want => { if (want === on) return; on = want; if (G) G.ticker[want ? 'add' : 'remove'](step); };
   }
-  if (!still) addEventListener('load', () => ST.refresh());
+
   /* ---------------- tool logos: files in assets/logos ---------------- */
   const PNG_LOGOS = ['clay', 'cognism', 'instantly', 'aircall', 'smartlead', 'orum'];
   const logoSrc = n => `assets/logos/${n}.${PNG_LOGOS.includes(n) ? 'png' : 'svg'}`;
@@ -266,164 +272,376 @@
 
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
 
-  /* =================================================================
-     HERO STORY: one signal becomes one meeting. A single clock in "story
-     seconds" (the times printed on the timeline) drives everything, so any
-     frame can be rendered. The scroll drives that clock: the stage holds in
-     view on desktop and scrubs as it passes on smaller screens, forwards and
-     back. It rests with a quiet comet on the wires; replay plays it timed.
-     ?story=end and ?story=<s> pin.
-     ================================================================= */
-  (function story() {
-    const root = $('[data-story]');
-    if (!root) return;
-    const stage = $('.stage', root);
-    const { signal, call, crm } = Object.fromEntries($$('[data-beat]', root).map(b => [b.dataset.beat, b]));
-    const labels = $$('[data-tl]', root), marks = $$('[data-mk]', root);
-    const head = $('[data-playhead]', root), knob = $('[data-knob]', root), bar = $('.stage-time', root);
-    const badge = $('[data-call-badge]', root), timer = $('[data-call-timer]', root);
-    const roles = $$('.roles i', signal), voice = $('[data-voice]', root), replay = $('[data-replay]', root);
-    const svg = $('.stage-wires', root), wires = $$('[data-wire]', root);
-    const END = 3.6, SPEED = 0.62, TAIL = 7;             // 3.6 story seconds play in about 5.8 real ones
-    const seg = (t, a, b) => clamp((t - a) / (b - a));
-    const fmt = s => `${String((s / 60) | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    const ns = (tag, cls, r) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); e.setAttribute('class', cls); e.setAttribute('r', r); return svg.appendChild(e); };
-
-    wires.forEach((w, i) => w.classList.add('w' + i));
-    const ports = wires.map(() => [ns('circle', 'port', 4), ns('circle', 'port', 4)]);
-    const comets = wires.map((_, i) => Array.from({ length: TAIL }, (_, k) => ns('circle', `comet c${i}${k ? '' : ' lead'}`, (5 - k * 0.6).toFixed(1))));
-    const lens = [0, 0];
-    const N = 34;
-    voice.innerHTML = '<i></i>'.repeat(N);
-    const bars = [...voice.children];
-    // a fixed speech-like envelope: the resting shape of the call
-    const shape = bars.map((_, i) => 0.18 + 0.82 * Math.abs(Math.sin(i * 0.62) * Math.cos(i * 0.21 + 0.6)));
-
-    // offset* ignores the settle tilt, so wires stay true while the panel moves
-    const box = el => ({ l: el.offsetLeft, t: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
-    function layout() {
-      const a = box(signal), b = box(call), c = box(crm);
-      const stacked = c.t > b.t + b.h - 1 && Math.abs(c.l - b.l) < 4;
-      let p;
-      if (stacked) p = [[[a.l + a.w / 2, a.t + a.h], [b.l + b.w / 2, b.t]], [[b.l + b.w / 2, b.t + b.h], [c.l + c.w / 2, c.t]]];
-      else p = [[[a.l + a.w * 0.5, a.t + a.h], [b.l, b.t + b.h * 0.5]], [[b.l + b.w, b.t + b.h * 0.5], [c.l, c.t + c.h * 0.5]]];
-      const d = stacked
-        ? p.map(([m, n]) => `M${m} L${n}`)
-        : [`M${p[0][0]} C${p[0][0][0]},${p[0][1][1]} ${p[0][0][0] + 20},${p[0][1][1]} ${p[0][1]}`, (([m, n]) => { const x = (m[0] + n[0]) / 2; return `M${m} C${x},${m[1]} ${x},${n[1]} ${n}`; })(p[1])];
-      wires.forEach((w, i) => {
-        w.setAttribute('d', d[i]); lens[i] = w.getTotalLength();
-        ports[i].forEach((o, k) => { o.setAttribute('cx', p[i][k][0]); o.setAttribute('cy', p[i][k][1]); });
-      });
+  /* Illustrative workflows. The HTML holds the completed state. One clock per
+     panel drives entrances, text and counters, including pause and replay. */
+  const mobileFlow = matchMedia('(max-width: 767px)');
+  function onceVisible(el, run, threshold = 0.3) {
+    if (still) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < threshold) return;
+      io.disconnect();
+      run();
+    }, { threshold });
+    io.observe(el);
+  }
+  function controls(root) {
+    const strip = document.createElement('div');
+    strip.className = 'flow-controls';
+    strip.innerHTML = '<div><i></i></div><button type="button">Pause</button><button type="button">Play it again</button>';
+    root.append(strip);
+    return strip;
+  }
+  function observePlayback(el, update) {
+    let visible = false;
+    const sync = () => update(visible && !document.hidden);
+    new IntersectionObserver(([e]) => {
+      visible = e.intersectionRatio >= .25;
+      sync();
+    }, { threshold: [0, .25] }).observe(el);
+    document.addEventListener('visibilitychange', sync);
+  }
+  function buildFloor(root) {
+    const log = $('.flow-log', root), seed = log.innerHTML;
+    const totals = $$('.flow-totals strong', root);
+    const notice = $('.flow-notice', root);
+    const names = $$('.flow-row > span', log).map(s => s.textContent.split(' · '));
+    function colour(row, status) {
+      row.dataset.outcome = status.trim().split(' ')[0];
     }
-    function comet(i, q, dim = 1) {
-      comets[i].forEach((c, k) => {
-        const kk = q - k * 0.045, on = q > 0 && q < 1 && kk > 0;
-        c.style.opacity = on ? ((k ? 0.75 * (1 - k / TAIL) : 1) * Math.min(1, (1 - q) / 0.08) * dim).toFixed(2) : 0;
-        if (on) { const pt = wires[i].getPointAtLength(easeInOut(kk) * lens[i]); c.setAttribute('cx', pt.x.toFixed(1)); c.setAttribute('cy', pt.y.toFixed(1)); }
-      });
+    $$('.flow-row', log).forEach(r => colour(r, $('b', r).textContent));
+    let index, connects, next, begin, result, booked, resolved, noticeAt;
+    function reset() {
+      log.innerHTML = seed;
+      $$('.flow-row', log).forEach(r => colour(r, $('b', r).textContent));
+      totals.forEach((n,i) => n.textContent = [112,21,5][i]);
+      index = connects = next = 0;
+      noticeAt = null;
     }
-    const burst = el => { if (!reduced) $('.burst', el).animate([{ opacity: 0.9, transform: 'none' }, { opacity: 0, transform: 'scale(1.08, 1.16)' }], { duration: 900, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }); };
-    const set = (el, cls, on, fn) => { if (el.classList.contains(cls) !== on) { el.classList.toggle(cls, on); if (on && fn) fn(); } };
-    let width = 0;
-
-    function render(t, now = 0) {
-      const p = clamp(t / END);
-      head.style.transform = `scaleX(${p.toFixed(4)})`;
-      knob.style.transform = `translateX(${(p * width).toFixed(1)}px)`;
-      knob.classList.toggle('on', t > 0 && t < END);
-      [0, 1.8, 3.6].forEach((at, i) => { const on = t >= at && t > 0; labels[i].classList.toggle('on', on); marks[i].classList.toggle('on', on); });
-      labels[2].classList.toggle('lock', t >= END);
-
-      // signal: the card lands, three open roles light up
-      set(signal, 'on', t > 0.02, () => burst(signal));
-      signal.classList.toggle('hl', t > 0.02 && t < 1.25);
-      roles.forEach((r, i) => r.classList.toggle('on', t > 0.28 + i * 0.16));
-
-      // the signal travels to the dialler
-      const q0 = seg(t, 0.78, 1.28);
-      wires[0].classList.toggle('on', q0 > 0); ports[0][0].classList.toggle('on', q0 > 0); ports[0][1].classList.toggle('on', q0 >= 1);
-      if (t < END) comet(0, q0);
-
-      // call: dialling, connected, talking
-      const live = t >= 1.8 && t < END;
-      set(call, 'on', t > 1.25, () => burst(call));
-      call.classList.toggle('hl', t > 1.25 && t < 3.22);
-      call.classList.toggle('is-live', t > 1.25 && t < END);
-      call.classList.toggle('is-done', t >= END);
-      const [kind, text] = t >= END ? ['booked', 'Meeting booked'] : t >= 1.8 ? ['connected', 'Connected'] : ['neutral', 'Dialling'];
-      if (badge.textContent !== text) { badge.className = 'badge ' + kind; badge.textContent = text; }
-      const clock = fmt(Math.round(401 * seg(t, 1.8, 3.4)));
-      if (timer.textContent !== clock) timer.textContent = clock;
-      bars.forEach((b, i) => {
-        let y = 0.06;
-        if (t >= END) y = shape[i];
-        else if (live) y = 0.1 + 0.9 * shape[i] * (0.35 + 0.65 * Math.abs(Math.sin(now / 130 + i * 0.9) * Math.sin(now / 310 + i * 0.35)));
-        else if (t > 1.25) y = 0.06 + 0.5 * Math.max(0, Math.sin(t * 11)) * Math.exp(-Math.pow((i - N / 2) / 5, 2)); // ring, ring
-        b.style.transform = `scaleY(${y.toFixed(3)})`;
-      });
-
-      // the booking travels to the CRM and locks
-      const q1 = seg(t, 2.72, 3.2);
-      wires[1].classList.toggle('on', q1 > 0); ports[1][0].classList.toggle('on', q1 > 0); ports[1][1].classList.toggle('on', q1 >= 1);
-      if (t < END) comet(1, q1);
-      set(crm, 'on', t > 3.18);
-      crm.classList.toggle('hl', t > 3.18);
-      crm.classList.toggle('is-filled', t > 3.24);
-      set(crm, 'is-locked', t >= END, () => burst(crm));
+    function render(t) {
+      if (t >= next) {
+        begin = t;
+        next = t + 1.8 + Math.random() * .8;
+        const row = log.lastElementChild;
+        log.prepend(row);
+        const rep = names[(index + 1) % 3][0];
+        $('span', row).textContent = rep + ' · ' + names[(index + 3) % names.length][1];
+        result = ['Connected','Voicemail','Connected','No answer','Connected','Connected'][index++ % 6];
+        booked = resolved = false;
+        totals[0].textContent++;
+        if (noticeAt == null) notice.style.opacity = 0;
+      }
+      const age = t - begin, row = log.firstElementChild;
+      log.style.transform = 'translateY(' + (-100/7 * (1 - easeOut(clamp(age/.32)))) + '%)';
+      const live = result === 'Connected';
+      if (age >= .55 && !resolved && live) {
+        resolved = true;
+        totals[1].textContent++;
+        connects++;
+      }
+      if (live && age > 1.4 && connects % 4 === 0 && !booked) {
+        booked = true;
+        noticeAt = t;
+        totals[2].textContent++;
+        $('span', notice).textContent = 'Meeting booked by ' + $('span', row).textContent.split(' · ')[0];
+      }
+      const status = age < .55 ? 'Dialling' : booked ? 'Meeting booked' : result;
+      colour(row, status);
+      $('b', row).firstChild.nodeValue = status + ' ';
+      $('time', row).textContent = age < .55 ? '…' : live ? formatCall(252 * clamp((age-.55)/.85)) : '00:23';
+      if (noticeAt != null) {
+        const p = easeOut(clamp((t-noticeAt)/.24))*clamp((noticeAt+4-t)/.25);
+        notice.style.opacity = p;
+        notice.style.transform = 'translateX(' + 24*(1-p) + 'px)';
+      }
     }
+    return { render, reset };
+  }
+  function formatCall(value) {
+    const s = Math.floor(value);
+    return [Math.floor(s/60), s%60].map(v => String(v).padStart(2,'0')).join(':');
+  }
+  const examples = [
+    ['Harbour Pay','is hiring 3 SDRs','Dublin','Mae','find fintechs hiring SDRs in IE/UK','212 job posts'],
+    ['Northlight Analytics','raised €12M Series A','London','Eli','find UK companies raising Series A','212 funding alerts'],
+    ['Kestrel Logistics','appointed a new CRO','Leeds','Sam','find new revenue leaders in the UK','212 role changes']
+  ];
+  $$('[data-flow]').forEach(root => {
+    const kind = root.dataset.flow, home = kind === 'home', trip = kind === 'triptych';
+    const floor = kind === 'floor' && buildFloor(root);
+    const prompt = $('[data-type]', root);
+    let command = prompt?.textContent;
+    const bars = $('.flow-wave', root);
+    if (bars) bars.innerHTML = Array.from({length:52}, (_,i) =>
+      `<i style="height:${15 + 82*Math.abs(Math.sin(i*.53)*Math.cos(i*.21))}%"></i>`).join('');
+    if (kind === 'claude') {
+      const pre = document.createElement('pre'), copy = document.createElement('button');
+      pre.className = 'flow-alt';
+      pre.textContent = $$('.flow-term > div',root).map(d => d.textContent).join('\n');
+      copy.className = 'flow-copy';
+      copy.textContent = 'Copy session';
+      root.append(pre, copy);
+      copy.onclick = async () => {
+        try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = '✓ Copied'; }
+        catch { pre.classList.remove('flow-alt'); copy.textContent = 'Select text below'; return; }
+        setTimeout(() => copy.textContent = 'Copy session', 1500);
+      };
+    }
+    const panels = trip ? [...root.children] : [];
+    if (trip) {
+      panels.forEach(p => { p.classList.remove('rv'); p.classList.add('in'); p.setAttribute('aria-hidden','true'); });
+      $$('.line',root).slice(1).forEach((l,i) => l.dataset.at = 1.8+i*.24);
+      panels[1].dataset.at = 3;
+      $$('tbody tr',root).forEach((r,i) => r.dataset.at = 3.3+i*.06);
+      panels[2].dataset.at = 5.5;
+      $$('.slack-msg',root).forEach((r,i) => r.dataset.at = 5.8+i*.45);
+    }
+    if (still || (home && params.get('story') === 'end')) return;
 
-    const track = $('[data-story-scroll]');
-    const clock = { scroll: 0, timed: 0 };   // story seconds from the scroll, and from replay
-    let t = 0, last = 0, rest = 0, replaying = null;
-
-    function frame(now) {
-      const dt = Math.min(50, now - last); last = now;
-      const was = t;
-      t = replaying ? clock.timed : clock.scroll;
-      // redraw while it moves, and while the call is talking
-      if (t !== was || (t > 1.25 && t < END)) render(t, now);
-      replay.classList.toggle('on', t >= END);
-      if (t >= END) {
-        // at rest: every 7 seconds one comet crosses both wires
-        rest += dt;
-        const c = (rest % 7000) / 1000;
-        comet(0, seg(c, 4.6, 5.5), 0.8); comet(1, seg(c, 5.6, 6.5), 0.8);
-      } else rest = 0;
-    }
-    const loop = ticker(frame);
-    let seen = false;
-    const run = () => { last = performance.now(); loop(seen && !document.hidden); };
-    const stopReplay = () => { if (replaying) { replaying.kill(); replaying = null; } };
-    function play() {
-      stopReplay(); clock.timed = 0;
-      replaying = G.to(clock, { timed: END, duration: END / SPEED, ease: 'none', onComplete: () => { if (clock.scroll >= END) replaying = null; } });
-    }
-    const refresh = () => { root.style.setProperty('--stage-h', root.offsetHeight + 'px'); layout(); width = bar.clientWidth; render(t); };
-    const pin = params.get('story');
-    replay.addEventListener('click', () => { if (G) play(); });
-    addEventListener('resize', refresh);
-    if (still || pin) {
-      track.classList.add('is-still');
-      t = pin && pin !== 'end' ? clamp(parseFloat(pin) || 0, 0, END) : END;
-      stage.classList.add('is-live'); replay.classList.toggle('on', t >= END && !still);
-      (document.fonts?.ready || Promise.resolve()).then(refresh);
-      return;
-    }
-    const set01 = p => { clock.scroll = END * p; };
-    refresh();
-    const mm = G.matchMedia();
-    // desktop: starts as the stage settles, and holds the last frame for a moment before letting go
-    mm.add(DESK, () => {
-      const pin = () => parseFloat(getComputedStyle(root).top) || 0;
-      scrub(track, () => `top ${pin() + innerHeight * 0.22}px`, () => `bottom ${pin() + root.offsetHeight + innerHeight * 0.16}px`, 0.6, set01);
+    const strip = controls(root), [pause,replay] = $$('button',strip), progress = $('i',strip);
+    const clock = $('[data-clock]',root), status = $('[data-status]',root);
+    const meter = $('[data-meter]',root), counter = $('[data-count]',root);
+    const cursor = $('.ad-action svg', root);
+    const paths = $$('.flow-nodes path',root);
+    const transfers = $$('.flow-content .flow-row i',root);
+    const checks = $$('[data-check]',root).map(el => [el,el.textContent]);
+    const entries = floor ? [] : $$('[data-at]',root).map(el => {
+      const card = el.classList.contains('flow-card');
+      return { el, at:+el.dataset.at, card, side:el.classList.contains('flow-alert') };
     });
-    // smaller screens: as the stage passes through
-    mm.add(SMALL, () => { scrub(stage, 'top 74%', () => `bottom ${innerHeight * 0.74 + stage.offsetHeight * 0.14}px`, 0.35, set01); });
-    addEventListener('scroll', stopReplay, { passive: true });
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) stage.classList.add('is-live'); run(); }).observe(stage);
-    document.addEventListener('visibilitychange', run);
-    (document.fonts?.ready || Promise.resolve()).then(() => { refresh(); ST.refresh(); });
-  })();
+    let paused = false, visible = false, ready = false, cycle = 0;
+    const state = { t: 0 };
+    const duration = home ? 11 : kind === 'paid' ? 11 : trip || kind === 'claude' ? 9 : 10;
+    const tabs = [];
+    let current = -1;
+    function selectPanel(i) {
+      if (current === i) return;
+      current = i;
+      panels.forEach((el,k) => {
+        el.classList.toggle('flow-current',k===i);
+        tabs[k].setAttribute('aria-pressed',String(k===i));
+      });
+    }
+    if (trip) {
+      const nav = document.createElement('div');
+      panels[0].classList.add('flow-current');
+      nav.className = 'flow-tabs';
+      root.prepend(nav);
+      ['Terminal','Table','Slack'].forEach((label,i) => {
+        const btn = document.createElement('button');
+        btn.textContent = label;
+        nav.append(btn);
+        tabs.push(btn);
+        btn.onclick = () => { setPause(true); animation.time([2.9,5.4,8][i]); };
+      });
+    }
+    function example() {
+      const [account,signal,city,person,query,source] = examples[cycle%3];
+      command = query;
+      $('[data-signal]',root).textContent = account+' '+signal;
+      $('[data-place]',root).textContent = city+' · 2 days ago';
+      $('[data-person]',root).textContent = person+' · Head of Sales';
+      $('[data-account]',root).textContent = account;
+      $('.flow-term [data-at]',root).textContent = '✓ '+source+' → 38 accounts → 11 tier A';
+    }
+    function paint() {
+      const small = mobileFlow.matches;
+      // Skip desktop-only beats on small screens.
+      let t = state.t;
+      if (small && home && t < 5.4) t = 1.6 + t * 3.8/5.4;
+      if (small && kind === 'outbound') t = 3.3 + t*.67;
+      progress.style.transform = 'scaleX('+ t/duration +')';
+      if (floor) { floor.render(animation.totalTime()); return; }
+      if (trip) selectPanel(t < 3 ? 0 : t < 5.5 ? 1 : 2);
+      if (prompt) {
+        const str = command.slice(0, Math.floor(t/.028));
+        if (prompt.textContent !== str) prompt.textContent = str;
+      }
+      for (const {el,at,card,side} of entries) {
+        const x = easeOut(clamp((t-at)/.4));
+        if (card) el.classList.toggle('pending', t<at);
+        el.style.opacity = at === 0 ? 1 : card ? .65+.35*x : x;
+        el.style.transform = x === 1 || !at || t<at ? 'none' : side ? 'translateX('+28*(1-x)+'px)' : 'translateY('+16*(1-x)+'px)';
+      }
+      if (clock) {
+        const p = home ? clamp((t-6)/1.6) : clamp((t-5)/2.8);
+        clock.textContent = formatCall(252*p);
+        status.textContent = t >= (home ? 7.6 : 8.7) ? 'Meeting booked' : t >= (home ? 6 : 7.8) ? 'Connected' : 'Dialling…';
+        status.classList.toggle('waiting',status.textContent !== 'Meeting booked');
+        if (bars) [...bars.children].forEach((bar,i) => bar.style.transform = 'scaleY('+(p>0 && p<1 ? .65+.35*Math.sin(i+t*18) : 1)+')');
+      }
+      if (meter) {
+        meter.textContent = t<2 ? 'Cold' : t<6 ? 'Engaged' : 'Sales-ready';
+        $('.flow-meter i',root).style.transform = 'scaleX('+clamp(t/6)+')';
+      }
+      if (counter) {
+        const post = kind === 'content';
+        counter.textContent = Math.round((post?128:34)*easeOut(clamp(post?t/3:(t-6)/.9)))+(post?' reactions':' contacts added');
+      }
+      if (cursor) {
+        const p = 1-easeOut(clamp((t-.3)/.8));
+        cursor.style.transform = 'translate('+95*p+'px,'+28*p+'px)';
+        cursor.style.opacity = clamp((1.65-t)/.25);
+        cursor.parentElement.style.transform = 'scale('+(1-.06*clamp(1-Math.abs(t-1.1)/.15))+')';
+      }
+      paths.forEach((path,i) => path.style.strokeDashoffset = 1-clamp((t-.6-i*1.15)/.4));
+      transfers.forEach((face,i) => {
+        const p = 1-easeOut(clamp((t-3.2-i*.35)/.55));
+        face.style.transform = 'translate('+76*i*p+'px,'+(-96-i*42)*p+'px)';
+      });
+      checks.forEach(([el,value],i) => {
+        const label = t < 4.2+i*.24 ? 'Checking' : value;
+        if (el.textContent !== label) el.textContent = el.dataset.state = label;
+        if (value==='Verified') el.parentElement.style.transform = 'translateY('+(-6*Math.sin(Math.PI*clamp((t-5.4)/.75)))+'px)';
+      });
+      const body = $('.flow-body',root);
+      if (body) body.style.opacity = clamp((duration-t)/.35);
+    }
+    const animation = G.to(state, {t:duration, duration, paused:true, repeat:-1, ease:'none',
+      onUpdate:paint, onRepeat:() => { if (home) { cycle++; example(); } } });
+    function sync() {
+      animation.paused(!ready || paused || !visible);
+      root.classList.toggle('flow-running',!animation.paused());
+    }
+    function setPause(value) {
+      paused = value;
+      pause.textContent = value ? 'Resume' : 'Pause';
+      sync();
+    }
+    pause.onclick = () => setPause(!paused);
+    replay.onclick = () => {
+      if (floor) floor.reset();
+      animation.totalTime(0,true);
+      paint();
+      setPause(false);
+    };
+    function speed() { animation.timeScale(home && mobileFlow.matches ? 11/8 : 1); }
+    speed();
+    mobileFlow.addEventListener('change',speed);
+    if (floor) { floor.reset(); progress.parentElement.style.visibility = 'hidden'; }
+    if (trip) selectPanel(0);
+    if (home && params.has('story')) {
+      animation.time(clamp(+params.get('story')||0,0,10.99));
+      paint();
+      setPause(true);
+    }
+    observePlayback(root, on => { visible = on; sync(); });
+    const start = () => setTimeout(() => { ready = true; sync(); },600);
+    if (document.readyState === 'complete') start();
+    else addEventListener('load',start,{once:true});
+  });
+
+  /* Marquees keep a single accessible set of links. */
+  function pauseControl(el, label, onChange) {
+    const btn = document.createElement('button');
+    btn.className = 'motion-pause';
+    btn.type = 'button';
+    el.after(btn);
+    let visible = false, paused = false;
+    function update() {
+      btn.textContent = (paused ? 'Resume ' : 'Pause ') + label;
+      onChange(visible && !paused);
+    }
+    btn.onclick = () => { paused = !paused; update(); };
+    observePlayback(el, on => { visible = on; update(); });
+  }
+  if (!still) $$('.hero-logos .logo-grid').forEach(grid => {
+    const track = document.createElement('div');
+    track.className = 'logo-track';
+    track.append(...grid.children);
+    const clone = track.cloneNode(true);
+    clone.inert = true;
+    clone.setAttribute('aria-hidden','true');
+    grid.append(track,clone);
+    grid.classList.add('logo-belt');
+    pauseControl(grid,'logos',on => grid.classList.toggle('moving',on));
+
+    grid.addEventListener('focusin', () => grid.classList.add('at-start'));
+    grid.addEventListener('focusout', () => grid.classList.remove('at-start'));
+  });
+
+  $$('main .metric:not([data-calc-val]), main .metric-s').forEach(el => {
+    const original = el.textContent.trim();
+    if (!/^[€£]?[\d,]+(–\d+)?[a-z+% ]*$/i.test(original)) return;
+    onceVisible(el, () => {
+      const n = { p:0 };
+      el.setAttribute('aria-label',original);
+      G.to(n,{p:1,duration:.9,ease:'power3.out',onUpdate:() => {
+        el.textContent = original.replace(/[\d,]+/g,s => Math.round(Number(s.replaceAll(',',''))*n.p).toLocaleString('en-IE'));
+      },onComplete:() => el.textContent = original});
+    });
+  });
+
+  const stack = $('.layer-tabs');
+  if (stack) onceVisible(stack, () => G.from($$('.layer-tab', stack), {
+    opacity:0,y:16,stagger:.12,duration:.56,ease:'power3.out',clearProps:'transform,opacity'
+  }));
+  $$('.compare-set').forEach(el => onceVisible(el, () => {
+    G.timeline().from(el.children,{opacity:0,y:16,duration:.56,stagger:.12,ease:'power3.out'})
+      .from($('rect',el),{strokeDashoffset:1,duration:.6},'-.3')
+      .from($('.promise',el),{opacity:0,y:-12,rotation:0,duration:.38,ease:'back.out(1.5)'},'-.15');
+  }));
+  $$('.phases,.setup,.ramp').forEach(el => {
+    if (still) return;
+    const parts = $$(':scope > article, :scope > .phase',el);
+    const path = $('polyline',el);
+    scrub(el,r => (innerHeight*.8-r.top)/(r.height+innerHeight*.25),p => {
+      el.style.setProperty('--complete',p);
+      if (path) path.style.strokeDashoffset = 1-p;
+      parts.forEach((item,i) => {
+        const q = easeOut(clamp(p*parts.length-i));
+        item.style.opacity = .18+.82*q;
+        item.style.transform = 'translateY('+12*(1-q)+'px)';
+      });
+    });
+  });
+  $$('.supervision').forEach(el => {
+    const wave = $('.flow-wave',el);
+    wave.innerHTML = Array.from({length:48},(_,i) => '<i style="height:'+(18+80*Math.abs(Math.sin(i*.63)*Math.cos(i*.16)))+'%"></i>').join('');
+    onceVisible(el,() => {
+      G.from($('tbody',el).querySelectorAll('i'),{scaleX:0,duration:.9,stagger:.06,ease:'power3.out'});
+      G.from(wave.children,{scaleY:.2,duration:.32,stagger:.05,repeat:1,yoyo:true});
+      G.from($('.review-note',el),{opacity:0,y:10,delay:.9,duration:.4});
+    });
+  });
+  $$('.ad-loop').forEach(el => {
+    const nodes = $$('button',el), caption = $('output',el), dot = $('circle',el);
+    function show(i) {
+      const angle = i * Math.PI*2/nodes.length;
+      dot.setAttribute('cx',150+117*Math.sin(angle));
+      dot.setAttribute('cy',150-117*Math.cos(angle));
+      const active = nodes[Math.round(i)%nodes.length];
+      nodes.forEach(n => n.classList.toggle('current',n===active));
+      caption.textContent = active.dataset.tip;
+    }
+    const phase = {i:0};
+    let running = false;
+    const tween = !still && G.to(phase,{i:nodes.length,paused:true,duration:6,ease:'none',repeat:-1,onUpdate:()=>show(phase.i)});
+    show(0);
+    const sync = () => { if (tween) tween.paused(!running || el.matches(':focus-within') || !!$('button:hover',el)); };
+    if (tween) pauseControl(el,'loop',on => { running = on; sync(); });
+    nodes.forEach((node,i) => {
+      for (const event of ['pointerenter','focus','click']) node.addEventListener(event,() => {
+        if (tween) tween.pause().progress(i/nodes.length);
+        show(i);
+      });
+      node.onpointerleave = sync;
+      node.onblur = () => requestAnimationFrame(sync);
+    });
+  });
+  $$('.play-path').forEach(el => {
+    const links = $$('a',el);
+    onceVisible(el,()=>G.from(links,{opacity:0,x:-8,duration:.2,stagger:.2}));
+    links.forEach(link => {
+      const heading = document.getElementById(link.hash.slice(1));
+      for (const evt of ['focus','pointerenter','blur','pointerleave']) link.addEventListener(evt,() =>
+        heading.classList.toggle('play-highlight',link.matches(':hover,:focus')));
+    });
+  });
+  const phone = $('.missed-call');
+  if (phone) onceVisible(phone,()=>G.timeline()
+    .fromTo($('svg',phone),{rotation:-12},{rotation:12,duration:.12,repeat:5,yoyo:true})
+    .to($('svg',phone),{rotation:0,duration:.18})
+    .from($('span',phone),{opacity:0,y:8,duration:.32}));
 
   /* ---------------- booking forms: check the email, then open the calendar ---------------- */
   const BOOKING_URL = 'https://calendly.com/luke-nextgenoutreach/30min';
@@ -501,10 +719,10 @@
       // so the comparison below keeps its usual distance once the stage lets go.
       const host = wrap.parentElement; // the comparison is a sibling, so the value lives on the shared parent
       const slack = () => host.style.setProperty('--pa-slack', Math.max(0, Math.round(stage.getBoundingClientRect().bottom - stats.getBoundingClientRect().bottom - parseFloat(getComputedStyle(stage).paddingBottom))) + 'px');
-      slack(); ST.addEventListener('refreshInit', slack);
-      scrub(wrap, () => `top ${pinTop()}px`, () => `bottom ${pinTop() + stage.offsetHeight}px`, 0.5, play);
+      slack(); addEventListener('resize',slack);
+      const stop = scrub(wrap, r => (pinTop()-r.top)/Math.max(1,r.height-stage.offsetHeight), play);
       return () => {
-        ST.removeEventListener('refreshInit', slack); host.style.removeProperty('--pa-slack'); wrap.classList.remove('dial-on');
+        stop(); removeEventListener('resize',slack); host.style.removeProperty('--pa-slack'); wrap.classList.remove('dial-on');
         rows.forEach(r => { r.style.transform = ''; r.style.opacity = ''; r.classList.remove('is-on'); }); dot.style.transform = '';
         tiles.forEach(t => { t.style.transform = ''; t.style.opacity = ''; }); stats.classList.remove('is-on');
       };
@@ -515,8 +733,7 @@
      HOW IT WORKS. A beam scans the market and matches light up white; they
      fly into the signal list; each signal travels a wire to a call; calls
      travel to the booked card, which locks in aqua. White (.hl) marks what
-     is happening now. Desktop scrubs with a pinned scroll; smaller screens
-     scrub as the scene passes through the viewport.
+     is happening now. Plays once on entry, then on demand.
      ================================================================= */
   (function funnel() {
     const root = $('[data-funnel]');
@@ -634,7 +851,7 @@
       mtgs.forEach((m, i) => { const on = p > 0.79 + i * 0.03; m.classList.toggle('on', on); if (on) n++; });
       if (big.textContent !== String(n)) big.textContent = String(n);
 
-      const vals = [2400, Math.round(38 * seg(p, 0.25, 0.43)), Math.round(112 * seg(p, 0.46, 0.73)), n];
+      const vals = [Math.round(2400 * seg(p,0,.24)), Math.round(380 * seg(p, 0.25, 0.43)), Math.round(112 * seg(p, 0.46, 0.73)), n];
       counts.forEach((c, i) => { const v = vals[i].toLocaleString('en-GB'); if (c.textContent !== v) c.textContent = v; });
       fills.forEach((f, i) => (f.style.transform = `scaleX(${seg(p, PH[i], PH[i + 1]).toFixed(4)})`));
       countBoxes.forEach((b, i) => { b.classList.toggle('on', i <= k); b.classList.toggle('is-now', i === k && p > 0 && !done); });
@@ -647,31 +864,23 @@
     measure();
     section.classList.add('fn-live');
     if (still || pinnedP !== null) {
+      replayBtn.hidden = true;
       const draw = () => { measure(); render(pinnedP ?? 1); };
       draw(); addEventListener('resize', draw); (document.fonts?.ready || Promise.resolve()).then(draw);
       return;
     }
 
-    let replaying = null, p = 0;
-    const show = v => { p = v; if (!replaying) render(v); };
-    const stopReplay = () => { if (replaying) { replaying.kill(); replaying = null; render(p); } };
-    replayBtn.addEventListener('click', () => {
-      if (replaying) replaying.kill();
-      stage.scrollIntoView({ block: 'nearest', behavior: 'auto' });
-      const s = { v: 0 };
-      // start listening for a scroll only once the jump above has settled
-      replaying = G.to(s, { v: 1, duration: 7, ease: 'none', onUpdate: () => render(s.v), onComplete: () => { replaying = null; } });
-      G.delayedCall(0.25, () => addEventListener('scroll', stopReplay, { passive: true, once: true }));
-    });
-    const mm = G.matchMedia();
-    mm.add(DESK, () => {
-      root.classList.add('is-scrub'); measure();
-      scrub(root, 'top top', 'bottom bottom', 0.5, show);
-      return () => root.classList.remove('is-scrub');
-    });
-    mm.add(SMALL, () => { measure(); scrub(stage, 'top 72%', 'bottom 72%', 0.35, show); });
-    ST.addEventListener('refresh', () => { measure(); render(p); });
-    (document.fonts?.ready || Promise.resolve()).then(() => ST.refresh());
+    const playhead = { p:0 };
+    const run = G.to(playhead,{p:1,duration:7,ease:'none',paused:true,onUpdate:()=>render(playhead.p)});
+    let started = false, visible = false;
+    const play = () => { started = true; run.restart().paused(!visible); };
+    observePlayback(stage, on => { visible = on; if (started) run.paused(!on); });
+    onceVisible(stage,play,.4);
+    replayBtn.onclick = play;
+    const refresh = () => { measure(); render(playhead.p); };
+    addEventListener('resize',refresh);
+    document.fonts?.ready.then(refresh);
+    refresh();
   })();
 
   /* ---------------- hub: your tools in, pipeline out ----------------
@@ -758,16 +967,17 @@
     matchMedia('(max-width: 767px)').addEventListener('change', build);
     if (still) { host.classList.add('in'); return; }
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { host.classList.add('in'); o.disconnect(); } }, { threshold: 0.3 }).observe(host);
-    const run = ticker(loop);
-    let onScreen = false;
-    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; run(onScreen && !document.hidden); }).observe(host);
-    document.addEventListener('visibilitychange', () => run(onScreen && !document.hidden));
+    let offset = 0, start = 0;
+    const run = ticker(now => { if (!start) start = now; loop(offset + now-start); });
+    pauseControl(host,'connections',on => {
+      if (!on && start) { offset += G.ticker.time*1000-start; start = 0; }
+      run(on);
+    });
   })();
 
   /* ---------------- light fields: hero beams + closing beams ----------------
      Canvas light in signal aqua, read from --fx-ray / --fx-ray-hi so they
-     follow the theme. Ambient loop on a 7s-ish cycle, ~30fps, only while on
-     screen and the tab is visible. Reduced motion draws one still frame. */
+     follow the theme. Static backgrounds leave the foreground workflow in focus. */
   (function fields() {
     const cvs = $$('canvas[data-fx]');
     if (!cvs.length) return;
@@ -1079,30 +1289,14 @@
       }
     }
 
-    fields.forEach(f => { f.colours(); f.size(); f.draw(still ? 2 : 0); });
+    fields.forEach(f => { f.colours(); f.size(); f.draw(2); });
     requestAnimationFrame(() => fields.forEach(f => f.canvas.classList.add('is-on')));
 
     let ro;
-    const redrawAll = () => fields.forEach(f => { f.colours(); f.size(); f.draw(f.t ?? (still ? 2 : 0)); });
+    const redrawAll = () => fields.forEach(f => { f.colours(); f.size(); f.draw(2); });
     if ('ResizeObserver' in window) { ro = new ResizeObserver(redrawAll); fields.forEach(f => ro.observe(f.canvas)); } // the observer also re-aims the closing beams when the form moves
-    new MutationObserver(() => fields.forEach(f => { f.colours(); f.draw(f.t ?? (still ? 2 : 0)); })).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-theme'] });
+    new MutationObserver(() => fields.forEach(f => { f.colours(); f.draw(2); })).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-theme'] });
     (document.fonts?.ready || Promise.resolve()).then(redrawAll);
-    if (still) return;
-
-    const gap = matchMedia('(pointer: coarse)').matches ? 30 : 11; // 30fps on touch to save battery, every frame on desktop (every other above 90Hz)
-    let last = 0;
-    const t0 = performance.now();
-    const tick = now => {
-      if (now - last < gap) return;
-      last = now;
-      const t = (performance.now() - t0) / 1000 * (TAU / 7) * 1.1; // one full drift every ~7s
-      fields.forEach(f => { if (f.on) { f.t0 ??= t; f.t = t - f.t0; f.draw(f.t); } });
-    };
-    const loop = ticker(tick);
-    const schedule = () => loop(!document.hidden && fields.some(f => f.on));
-    const io = new IntersectionObserver(es => { es.forEach(e => { const f = fields.find(x => x.canvas === e.target); if (f) f.on = e.isIntersecting; }); schedule(); });
-    fields.forEach(f => io.observe(f.canvas));
-    document.addEventListener('visibilitychange', schedule);
   })();
 
   /* ---------------- staggered groups: children reveal 60ms apart (max 8) ---------------- */
@@ -1115,22 +1309,25 @@
     const tabs = $$('.layer-tab'), ind = $('.layer-ind');
     if (!tabs.length) return;
     const moveInd = t => { ind.style.transform = `translateY(${t.offsetTop}px)`; ind.style.height = t.offsetHeight + 'px'; }; // equal tab heights, so only the transform animates
-    function select(t, focus) {
+    function select(t, focus, initial = false) {
       tabs.forEach(o => { const on = o === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; $('#' + o.getAttribute('aria-controls')).classList.toggle('is-active', on); });
       moveInd(t);
       if (focus) t.focus();
-      if (matchMedia('(max-width: 1023px)').matches) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+      if (!initial && matchMedia('(max-width: 1023px)').matches) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
     }
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(t));
       t.addEventListener('keydown', e => {
         if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
         e.preventDefault();
-        const d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
+        const d = (e.key === 'ArrowRight' || e.key === (matchMedia(DESK).matches ? 'ArrowUp' : 'ArrowDown')) ? 1 : -1;
         select(tabs[(i + d + tabs.length) % tabs.length], true);
       });
     });
-    (document.fonts?.ready || Promise.resolve()).then(() => moveInd(tabs[0]));
+    const initial = tabs[+$('.layers').dataset.layer || 0];
+    select(initial,false,true);
+    if (mobileFlow.matches) initial.parentElement.scrollLeft = initial.offsetLeft;
+    (document.fonts?.ready || Promise.resolve()).then(() => moveInd(tabs.find(t => t.getAttribute('aria-selected')==='true')));
     addEventListener('resize', () => moveInd(tabs.find(t => t.getAttribute('aria-selected') === 'true')));
   })();
 
@@ -1145,19 +1342,35 @@
     const range = $('#sdr-n'), nOut = $('[data-sdr-n]'), val = $('[data-calc-val]'), sub = $('[data-calc-sub]');
     const segBtns = $$('.seg button'), segInd = $('.seg-ind');
     if (!range) return;
+    const breakdown = document.createElement('div');
+    breakdown.className = 'cost-breakdown';
+    const labels = ['Base salary','Variable pay','Employer costs','Recruitment','Tools','Management'];
+    breakdown.innerHTML = '<div class="cost-bar" aria-hidden="true">'+ '<i></i>'.repeat(labels.length) + '</div><div class="cost-extra"></div><div class="cost-key"></div>';
+    val.after(breakdown);
     function cost() {
       const p = presets[market], n = +range.value;
       const perSdr = p.base * 1.2 * (1 + p.onCost) + 6000;
       const recruit = p.base * 0.15 * n;
       const lead = (n / 6) * p.base * 1.7 * (1 + p.onCost);
-      return { total: perSdr * n + recruit + lead, per: perSdr, p };
+      return { total: perSdr * n + recruit + lead, per: perSdr, p,
+        parts:[p.base*n,p.base*.2*n,p.base*1.2*p.onCost*n,recruit,6000*n,lead] };
     }
     function render() {
-      const { total, per, p } = cost();
+      const { total, per, p, parts } = cost();
+      const max = Math.max(250000,Math.ceil(total/250000)*250000);
+      let sum = 0;
+      $$('.cost-bar i',breakdown).forEach((el,i) => {
+        el.style.transform = 'translateX('+sum/max*100+'%) scaleX('+parts[i]/max+')';
+        sum += parts[i];
+      });
+      $('.cost-extra',breakdown).style.transform = 'translateX('+parts[0]/max*100+'%) scaleX('+(total-parts[0])/max+')';
+      $('.cost-key',breakdown).innerHTML = labels.map((label,i) =>
+        '<span>'+label+' <b>'+p.cur+Math.round(parts[i]).toLocaleString('en-IE')+'</b></span>').join('') +
+        '<strong>'+Math.round(100*(1-parts[0]/total))+'% beyond base salary</strong>';
       nOut.textContent = range.value;
       range.style.setProperty('--p', ((range.value - 1) / 9) * 100 + '%');
       sub.textContent = `About ${p.cur}${Math.round(per / 1000)}k per SDR in ${p.label}, plus a share of a team lead and 6–9 months to ramp.`;
-      const from = shown, to = total, t0 = performance.now(), dur = (reduced || !shown) ? 0 : 320;
+      const from = shown, to = total, t0 = performance.now(), dur = (reduced || !shown) ? 0 : 900;
       cancelAnimationFrame(raf);
       const step = now => {
         const k = dur ? clamp((now - t0) / dur) : 1;
@@ -1225,7 +1438,59 @@
       if (state) FLIP.from(state, { duration: 0.28, ease: 'power3.out', simple: true, onEnter: els => G.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power3.out', clearProps: 'opacity,transform' }) });
     }));
     input.addEventListener('input', apply);
-    document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); input.focus(); input.select(); } });
+    const palette = document.createElement('dialog');
+    palette.className = 'tool-palette';
+    palette.setAttribute('aria-label','Find a tool');
+    palette.innerHTML = '<form method="dialog"><input type="search" aria-label="Search all tools" placeholder="Search all tools"><button>Close</button></form><div></div>';
+    document.body.append(palette);
+    const search = $('input',palette), results = $('div',palette);
+    function populate() {
+      results.replaceChildren();
+      cards.filter(c => c.textContent.toLowerCase().includes(search.value.trim().toLowerCase())).forEach(card => {
+        const item = document.createElement('button');
+        const name = $('b',card).textContent;
+        item.textContent = name+' · '+$('.cat',card).textContent;
+        item.onclick = () => {
+          palette.close();
+          input.value = name;
+          chips[0].click();
+          card.tabIndex = -1;
+          card.focus({preventScroll:true});
+          card.scrollIntoView({block:'center',behavior:reduced?'instant':'smooth'});
+        };
+        results.append(item);
+      });
+      if (!results.children.length) results.textContent = 'No tools found';
+    }
+    function openPalette() {
+      search.value = input.value;
+      populate();
+      palette.showModal();
+      search.focus();
+      search.select();
+    }
+    search.oninput = populate;
+    palette.onkeydown = e => {
+      const items = [...results.children];
+      if (!items.length) return;
+      if (e.key === 'Enter' && e.target === search) { e.preventDefault(); items[0].click(); }
+      if (!['ArrowUp','ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const i = items.indexOf(e.target);
+      items[(i+(e.key==='ArrowDown'?1:i<0?0:-1)+items.length)%items.length].focus();
+    };
+    const launch = $('.dir-search .kbd');
+    launch.setAttribute('role','button');
+    launch.setAttribute('aria-label','Open tool search');
+    launch.tabIndex = 0;
+    launch.onclick = e => { e.preventDefault(); openPalette(); };
+    launch.onkeydown = e => { if (['Enter',' '].includes(e.key)) launch.click(); };
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='k') {
+        e.preventDefault();
+        if (palette.open) palette.close(); else openPalette();
+      }
+    });
   })();
 
   /* ---------------- headings that reveal word by word ---------------- */
@@ -1260,6 +1525,7 @@
     const root = $('[data-cases]');
     if (!root) return;
     const tabs = $$('.case-tab', root), panels = $$('.case-panel', root), pauseBtn = $('[data-pause]', root);
+    document.addEventListener('visibilitychange', () => { t0 = performance.now(); });
     const DUR = 8000;
     let idx = 0, t0 = 0, elapsed = 0, raf = 0, paused = reduced, hover = false, visible = false;
     $$('.bars i', root).forEach((b, i) => b.style.setProperty('--n', i));
@@ -1270,7 +1536,7 @@
       if (focus) tabs[idx].focus();
     }
     function tick(now) {
-      const running = !paused && !hover && visible;
+      const running = !paused && !hover && visible && !document.hidden;
       if (running) elapsed += now - t0;
       t0 = now;
       tabs[idx].style.setProperty('--p', clamp(elapsed / DUR).toFixed(4));
@@ -1310,21 +1576,25 @@
       const fmt = x => `${String((x / 60) | 0).padStart(2, '0')}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
       function paint() { const k = pos / TOTAL; bars.forEach((b, i) => b.classList.toggle('on', i / N < k)); tOut.textContent = fmt(pos); }
       function loop(now) { if (!playing) return; pos = Math.min(TOTAL, pos + (now - last) / 1000 * 12); last = now; paint(); if (pos >= TOTAL) { playing = false; setIcon(); return; } raf = requestAnimationFrame(loop); }
-      const setIcon = () => { $('use', btn).setAttribute('href', playing ? '#i-pause' : '#i-play'); btn.setAttribute('aria-label', playing ? 'Pause the call recording' : 'Play the call recording'); };
+      const setIcon = () => { $('use', btn).setAttribute('href', playing ? '#i-pause' : '#i-play'); btn.setAttribute('aria-label', playing ? 'Pause the sample waveform' : 'Play the sample waveform'); };
       btn.addEventListener('click', () => { playing = !playing; if (pos >= TOTAL) pos = 0; last = performance.now(); setIcon(); if (playing) raf = requestAnimationFrame(loop); else toast('Sample waveform. Real recordings are shared on a call, with consent'); });
+      observePlayback(rec,on => {
+        if (!on && playing) { playing = false; cancelAnimationFrame(raf); setIcon(); }
+      });
       paint();
     });
   })();
 
   /* ---------------- client quotes marquee ---------------- */
   (function marquee() {
+    if (still) return;
     $$('[data-marquee] .marquee-row').forEach((row, i) => {
       [...row.children].forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); row.appendChild(d); });
       row.style.setProperty('--mq', (64 + i * 10) + 's');
     });
     const mq = $('[data-marquee]');
     if (mq && !reduced) {
-      new IntersectionObserver(([e]) => mq.classList.toggle('is-running', e.isIntersecting)).observe(mq);
+      pauseControl(mq,'quotes',on => mq.classList.toggle('is-running',on));
       if (G && matchMedia('(hover: hover) and (pointer: fine)').matches) {
         const speed = { v: 1 };
         const to = v => G.to(speed, { v, duration: 0.6, ease: 'power3.out', overwrite: true, onUpdate: () => $$('.marquee-row', mq).forEach(r => r.getAnimations().forEach(a => (a.playbackRate = speed.v))) });
@@ -1337,7 +1607,7 @@
   /* ---------------- ambient CSS loops run only while their block is on screen ---------------- */
   (function idleLoops() {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('is-idle', !e.isIntersecting)));
-    $$('.hero-pill, .stage, .fn-stage, .hub-frame, .term-win, .floor').forEach(el => io.observe(el));
+    $$('.hero-pill, .fn-stage, .hub-frame, .term-win, .floor').forEach(el => io.observe(el));
   })();
 
   /* ---------------- footer wordmark: rises once; the glint pauses off screen and resumes where it was ---------------- */
