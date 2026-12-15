@@ -1,0 +1,22 @@
+# NextGen Sales
+
+> NextGen Sales is a B2B outbound sales company. It runs signal-led cold email and LinkedIn outreach, named SDR teams based in Ireland and the UK, LinkedIn and Google ads, account-based marketing and founder-led content, all inside the client's CRM. It has sent 5M+ emails, made 700k+ cold calls and run a 70+ person contracted sales team (SDRs, management and RevOps) for one client. Markets: Ireland, UK, Europe, US, MENA.
+
+## Services
+- [The package](https://nextgensales.io/services.html): five layers on one account list
+- [Automated outbound](https://nextgensales.io/service-outbound.html): from €3.5k/month
+- [SDRs on top](https://nextgensales.io/service-sdrs.html): named SDRs, 80+ dials a day, 1 supervisor per 10
+- [Paid media](https://nextgensales.io/service-paid-media.html)
+- [Account-based marketing](https://nextgensales.io/service-abm.html): 6-month programmes
+- [Content](https://nextgensales.io/service-content.html)
+
+## Resources
+- [GTM tech stack 2027](https://nextgensales.io/tools.html): 153 tools reviewed
+- [SDR cost calculator](https://nextgensales.io/sdr-cost-calculator.html)
+- [Playbooks](https://nextgensales.io/playbooks.html)
+
+## Company
+- [About](https://nextgensales.io/about.html)
+- [Team](https://nextgensales.io/team.html)
+- [Pricing](https://nextgensales.io/pricing.html)
+- [Contact](https://nextgensales.io/contact.html)

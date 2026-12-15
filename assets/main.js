@@ -5,6 +5,11 @@
                    ?story=end shows the hero story's final frame, ?story=<0..11> any frame.
                    ?how=<0..1> pins the how-it-works scene at that progress. */
 (() => {
+  document.documentElement.classList.toggle('has-gsap', !!window.gsap);
+  // show the page first, then set it up: on a slow phone this script takes about a second
+  if (document.hidden) start(); else requestAnimationFrame(() => setTimeout(start));
+
+  function start() {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,7 +26,6 @@
   const still = reduced || !G;
   if (G) {
     if (FLIP) G.registerPlugin(FLIP);
-    document.documentElement.classList.add('has-gsap');
   }
   const DESK = '(min-width: 1024px)';
   // Read native scroll coordinates only while a scene is visible.
@@ -64,7 +68,7 @@
     toastEl.textContent = msg;
     toastEl.classList.add('on');
     clearTimeout(toastT);
-    toastT = setTimeout(() => toastEl.classList.remove('on'), 2600);
+    toastT = setTimeout(() => toastEl.classList.remove('on'), 4000);
   }
 
   /* ---------------- theme: light / dark ---------------- */
@@ -99,10 +103,19 @@
     $$('[data-next-slot]').forEach(el => (el.textContent = label));
   })();
 
+  if ($('#header')) { // the ad landing pages have no menus
   /* ---------------- promo ---------------- */
   const promo = $('#promo');
-  if (store.get('ng-promo') === 'x') promo.hidden = true;
-  $('[data-dismiss="promo"]').addEventListener('click', () => { promo.hidden = true; store.set('ng-promo', 'x'); });
+  // two announcements take turns, month by month
+  if (new Date().getMonth() % 2 === 0) {
+    $('.badge', promo).textContent = 'Free';
+    $('.promo-l', promo).textContent = '30-minute pipeline teardown, Thursdays, Irish/UK time.';
+    $('.promo-go', promo).textContent = 'Book a slot';
+    $('a', promo).setAttribute('href', '#book');
+  }
+  // a dismissal lasts 14 days
+  if (Date.now() - (+store.get('ng-promo') || 0) < 12096e5) promo.hidden = true;
+  $('[data-dismiss="promo"]').addEventListener('click', () => { promo.hidden = true; store.set('ng-promo', String(Date.now())); });
 
   /* =================================================================
      MEGA-MENU: one surface that morphs between panels
@@ -111,7 +124,7 @@
   const nav = $('.nav');
   const mega = $('#mega');
   const scrim = $('#scrim');
-  const triggers = $$('.nav-trigger');
+  const triggers = $$('.nav-trigger[data-menu]'); // Pricing is a plain link
   const order = triggers.map(t => t.dataset.menu);
   const panels = Object.fromEntries($$('.mega-panel').map(p => [p.dataset.panel, p]));
   const pinned = order.includes(params.get('open'));
@@ -243,9 +256,11 @@
   /* ---------------- mark the section the current page belongs to ---------------- */
   (function current() {
     const file = location.pathname.split('/').pop() || 'index.html';
-    const group = /^(service|claude-code)/.test(file) ? 'services' : /^case/.test(file) ? 'results' : /^pricing/.test(file) ? 'pricing'
-      : /^(about|uk-ireland|gdpr|tools|playbook|blog|post|newsletter|careers|contact)/.test(file) ? 'about' : null;
+    const group = /^service/.test(file) ? 'services' : /^case/.test(file) ? 'results'
+      : /^(tools?|sdr-cost|claude-code|playbook|blog|post|resources|newsletter|uk-ireland)/.test(file) ? 'resources'
+      : /^(about|team|careers|contact)/.test(file) ? 'company' : null;
     if (group && order.includes(group)) triggers[order.indexOf(group)].classList.add('is-here');
+    if (/^pricing/.test(file)) $('a.nav-trigger').classList.add('is-here');
     $$('.foot-col a, .msheet-body a').forEach(a => { if (a.getAttribute('href') === file) a.setAttribute('aria-current', 'page'); });
   })();
 
@@ -269,8 +284,7 @@
   }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('is-open')) setSheet(false); });
   matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches && sheet.classList.contains('is-open')) setSheet(false); });
-
-  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
+  }
 
   /* Illustrative workflows. The HTML holds the completed state. One clock per
      panel drives entrances, text and counters, including pause and replay. */
@@ -309,11 +323,15 @@
       row.dataset.outcome = status.trim().split(' ')[0];
     }
     $$('.flow-row', log).forEach(r => colour(r, $('b', r).textContent));
-    let index, connects, next, begin, result, booked, resolved, noticeAt;
+    const base = totals.map(n => +n.textContent.replace(/,/g, ''));
+    const say = (n, v) => (n.textContent = v.toLocaleString('en-IE'));
+    let sum;
+    let index, connects, next, begin, result, booked, resolved, noticeAt, won;
     function reset() {
       log.innerHTML = seed;
       $$('.flow-row', log).forEach(r => colour(r, $('b', r).textContent));
-      totals.forEach((n,i) => n.textContent = [112,21,5][i]);
+      sum = [...base];
+      totals.forEach((n,i) => say(n, sum[i]));
       index = connects = next = 0;
       noticeAt = null;
     }
@@ -327,21 +345,23 @@
         $('span', row).textContent = rep + ' · ' + names[(index + 3) % names.length][1];
         result = ['Connected','Voicemail','Connected','No answer','Connected','Connected'][index++ % 6];
         booked = resolved = false;
-        totals[0].textContent++;
+        say(totals[0], ++sum[0]);
         if (noticeAt == null) notice.style.opacity = 0;
       }
       const age = t - begin, row = log.firstElementChild;
-      log.style.transform = 'translateY(' + (-100/7 * (1 - easeOut(clamp(age/.32)))) + '%)';
+      const drop = -100 * (1 - easeOut(clamp(age/.32)));
+      for (const r of log.children) r.style.transform = drop ? 'translateY(' + drop + '%)' : '';
       const live = result === 'Connected';
       if (age >= .55 && !resolved && live) {
         resolved = true;
-        totals[1].textContent++;
+        say(totals[1], ++sum[1]);
         connects++;
       }
       if (live && age > 1.4 && connects % 4 === 0 && !booked) {
         booked = true;
         noticeAt = t;
-        totals[2].textContent++;
+        won = row;
+        say(totals[2], ++sum[2]);
         $('span', notice).textContent = 'Meeting booked by ' + $('span', row).textContent.split(' · ')[0];
       }
       const status = age < .55 ? 'Dialling' : booked ? 'Meeting booked' : result;
@@ -352,6 +372,9 @@
         const p = easeOut(clamp((t-noticeAt)/.24))*clamp((noticeAt+4-t)/.25);
         notice.style.opacity = p;
         notice.style.transform = 'translateX(' + 24*(1-p) + 'px)';
+        const q = clamp((t-noticeAt)/.9);
+        won.style.setProperty('--flash', 1-q);
+        totals[2].style.transform = 'scale(' + (1+.22*Math.sin(Math.PI*clamp(q*2))) + ')';
       }
     }
     return { render, reset };
@@ -361,9 +384,9 @@
     return [Math.floor(s/60), s%60].map(v => String(v).padStart(2,'0')).join(':');
   }
   const examples = [
-    ['Harbour Pay','is hiring 3 SDRs','Dublin','Mae','find fintechs hiring SDRs in IE/UK','212 job posts'],
-    ['Northlight Analytics','raised €12M Series A','London','Eli','find UK companies raising Series A','212 funding alerts'],
-    ['Kestrel Logistics','appointed a new CRO','Leeds','Sam','find new revenue leaders in the UK','212 role changes']
+    ['Harbour Pay','is hiring 3 SDRs','Ireland','Mae','find fintechs hiring SDRs in IE/UK','212 job posts'],
+    ['Northlight Analytics','raised €12M Series A','UK','Eli','find UK companies raising Series A','212 funding alerts'],
+    ['Kestrel Logistics','appointed a new CRO','UK','Sam','find new revenue leaders in the UK','212 role changes']
   ];
   $$('[data-flow]').forEach(root => {
     const kind = root.dataset.flow, home = kind === 'home', trip = kind === 'triptych';
@@ -403,14 +426,74 @@
     const cursor = $('.ad-action svg', root);
     const paths = $$('.flow-nodes path',root);
     const transfers = $$('.flow-content .flow-row i',root);
+    const spins = $$('.st',root), slides = $$('.flow-slides i',root);
     const checks = $$('[data-check]',root).map(el => [el,el.textContent]);
     const entries = floor ? [] : $$('[data-at]',root).map(el => {
       const card = el.classList.contains('flow-card');
-      return { el, at:+el.dataset.at, card, side:el.classList.contains('flow-alert') };
+      return { el, at:+el.dataset.at, card, side:el.classList.contains('flow-alert'),
+        panel: panels.includes(el), touch: el.matches('.flow-nodes b') && el.parentElement };
     });
+    const cards = entries.filter(e => e.card);
+    const body = $('.flow-body',root);
+    const bookedAt = home ? 7.6 : 8.7;
+    const add = (parent, cls, tag = 'i') => {
+      const el = document.createElement(tag);
+      el.className = cls;
+      parent.append(el);
+      return el;
+    };
+    const ring = home && add($('.flow-agent',root),'flow-ring');
+    const burst = clock && add(clock.closest('.flow-card'),'flow-burst');
+
+    // Parts that travel between cards. Measured when first needed, and again
+    // after a resize or a new example.
+    const chips = kind === 'outbound' ? checks.filter(([,v]) => v === 'Verified').map(([el]) => {
+      const row = el.closest('.flow-row'), chip = add(body,'flow-chip');
+      chip.textContent = $('span',row).textContent;
+      return { row, chip };
+    }) : [];
+    const nodes = $$('.flow-nodes .flow-row',root);
+    let wire, wireDot, wireLen = 0, measured = false;
+    if (home) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('class','flow-wire');
+      svg.innerHTML = '<path/><path pathLength="1"/><circle r="5"/>';
+      body.append(svg);
+      [,wire,wireDot] = svg.children;
+    }
+    function measure() {
+      measured = true;
+      const o = body.getBoundingClientRect();
+      const at = el => { const r = el.getBoundingClientRect(); return { l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, m:r.top-o.top+r.height/2 }; };
+      if (home) {
+        const a = at($('.flow-reply',root)), b = at($('.flow-call',root)), x = (a.r+b.l)/2;
+        // out, up the gutter, in: right angles with rounded corners
+        const r = Math.min(14, (b.l-a.r)/2, Math.abs(a.m-b.m)/2), up = b.m < a.m ? -r : r;
+        const d = `M${a.r} ${a.m}H${x-r}Q${x} ${a.m} ${x} ${a.m+up}V${b.m-up}Q${x} ${b.m} ${x+r} ${b.m}H${b.l}`;
+        wire.previousElementSibling.setAttribute('d',d);
+        wire.setAttribute('d',d);
+        wireLen = wire.getTotalLength();
+      }
+      chips.forEach(c => { const a = at(c.row), b = at($('.flow-win',root)); c.from = [a.l,a.t+6]; c.to = [b.l+16,b.t+10]; });
+    }
+    addEventListener('resize', () => { measured = false; });
     let paused = false, visible = false, ready = false, cycle = 0;
+    // the hero's progress bar is also its chapter list
+    const marks = home && [['Signal',0],['Enrich',2.6],['Reply',4],['Call',5.4],['Booked',7.6]];
+    if (marks) {
+      const rail = add(strip,'flow-steps','div');
+      strip.prepend(rail);
+      marks.forEach(mark => {
+        const btn = add(rail,'','button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label','Play from ' + mark[0].toLowerCase());
+        btn.innerHTML = '<i></i>' + mark[0];
+        btn.onclick = () => { animation.time(mark[1]+.01); paint(); setPause(false); };
+        mark.push(btn.firstChild, btn);
+      });
+    }
     const state = { t: 0 };
-    const duration = home ? 11 : kind === 'paid' ? 11 : trip || kind === 'claude' ? 9 : 10;
+    const duration = home ? 11 : kind === 'paid' ? 11 : kind === 'claude' ? 13 : trip ? 9 : 10;
     const tabs = [];
     let current = -1;
     function selectPanel(i) {
@@ -435,13 +518,14 @@
       });
     }
     function example() {
+      measured = false;
       const [account,signal,city,person,query,source] = examples[cycle%3];
       command = query;
       $('[data-signal]',root).textContent = account+' '+signal;
       $('[data-place]',root).textContent = city+' · 2 days ago';
       $('[data-person]',root).textContent = person+' · Head of Sales';
       $('[data-account]',root).textContent = account;
-      $('.flow-term [data-at]',root).textContent = '✓ '+source+' → 38 accounts → 11 tier A';
+      $('[data-src]',root).textContent = '✓ '+source;
     }
     function paint() {
       const small = mobileFlow.matches;
@@ -456,19 +540,74 @@
         const str = command.slice(0, Math.floor(t/.028));
         if (prompt.textContent !== str) prompt.textContent = str;
       }
-      for (const {el,at,card,side} of entries) {
+      spins.forEach(s => s.classList.toggle('spin', t < +s.parentElement.dataset.at + .36));
+      // the carousel is swiped twice while the reactions come in
+      slides.forEach(s => s.style.transform = 'translateX(calc(' + -(easeInOut(clamp((t-1)/.5)) + easeInOut(clamp((t-2.1)/.5))) + ' * (69.5% + 10px)))');
+      const latest = cards.findLast(c => c.at <= t);
+      for (const {el,at,card,side,panel,touch} of entries) {
         const x = easeOut(clamp((t-at)/.4));
-        if (card) el.classList.toggle('pending', t<at);
+        if (card) {
+          el.classList.toggle('pending', t<at);
+          el.classList.toggle('now', el === latest?.el);
+        }
+        if (panel) {
+          el.style.opacity = .4+.6*x;
+          el.style.setProperty('--drawn', x);
+          continue;
+        }
+        if (touch) touch.classList.toggle('lit', t>=at);
         el.style.opacity = at === 0 ? 1 : card ? .65+.35*x : x;
         el.style.transform = x === 1 || !at || t<at ? 'none' : side ? 'translateX('+28*(1-x)+'px)' : 'translateY('+16*(1-x)+'px)';
       }
       if (clock) {
         const p = home ? clamp((t-6)/1.6) : clamp((t-5)/2.8);
         clock.textContent = formatCall(252*p);
-        status.textContent = t >= (home ? 7.6 : 8.7) ? 'Meeting booked' : t >= (home ? 6 : 7.8) ? 'Connected' : 'Dialling…';
-        status.classList.toggle('waiting',status.textContent !== 'Meeting booked');
-        if (bars) [...bars.children].forEach((bar,i) => bar.style.transform = 'scaleY('+(p>0 && p<1 ? .65+.35*Math.sin(i+t*18) : 1)+')');
+        status.textContent = t >= bookedAt ? 'Meeting booked' : t >= (home ? 6 : 7.8) ? 'Connected' : 'Dialling…';
+        status.dataset.state = status.textContent.split(/[ …]/)[0];
+        const won = clamp((t-bookedAt)/.8);
+        status.style.transform = 'scale('+(1+.14*Math.sin(Math.PI*clamp(won*2)))+')';
+        burst.style.opacity = won > 0 ? 1-won : 0;
+        burst.style.transform = 'scale('+(1+.05*easeOut(won))+','+(1+.12*easeOut(won))+')';
+        // flat while it rings; the played part lights up as they talk
+        if (bars) [...bars.children].forEach((bar,i) => {
+          const head = p*bars.children.length - i, talking = p>0 && p<1;
+          const size = !p ? .08 : !talking ? 1 : head < 0 ? .3 : .7+.3*Math.sin(i*1.7+t*9);
+          bar.style.transform = 'scaleY('+size+')';
+          bar.style.opacity = p && head >= 0 ? 1 : .35;
+        });
       }
+      if (ring) {
+        const dialling = t >= 5.4 && t < 6, q = (t-5.4)/.6;
+        ring.style.opacity = dialling ? 1-q : 0;
+        ring.style.transform = 'scale('+(1+.55*clamp(q))+')';
+      }
+      if (!measured && (home && !small && t > 4.6 || chips.length && t > 5.2)) measure();
+      if (wireLen && !small) {
+        // the hand-off: the reply leaves the machine and reaches a person
+        const q = clamp((t-4.75)/.65), e = easeInOut(q), pt = wire.getPointAtLength(e*wireLen);
+        wire.style.strokeDashoffset = 1-e;
+        wire.parentElement.style.opacity = clamp((t-4.6)/.15);
+        wireDot.style.transform = 'translate('+pt.x+'px,'+pt.y+'px)';
+        wireDot.style.opacity = q > 0 && q < 1 ? 1 : 0;
+      }
+      if (measured) chips.forEach(({chip,from,to},i) => {
+        const q = clamp((t-5.5-i*.3)/.6), e = easeInOut(q);
+        chip.style.transform = 'translate('+(from[0]+(to[0]-from[0])*e)+'px,'+(from[1]+(to[1]-from[1])*e)+'px)';
+        chip.style.opacity = clamp(q/.15)*clamp((1-q)/.15);
+      });
+      if (nodes.length && getComputedStyle(nodes[0]).position === 'absolute') {
+        // the account opens out into its buying group
+        const from = [[70,60],[-70,60],[-70,-60],[70,-60],[0,-60]];
+        nodes.forEach((n,i) => {
+          const k = 1-easeOut(clamp((t-n.dataset.at)/.5));
+          n.style.transform = k ? `translate(${from[i][0]*k}px,${from[i][1]*k}px) scale(${1-.08*k})` : 'none';
+        });
+      }
+      if (marks) marks.forEach(([,at,bar,btn],i) => {
+        const end = marks[i+1]?.[1] ?? duration;
+        bar.style.transform = 'scaleX('+clamp((t-at)/(end-at))+')';
+        btn.classList.toggle('current', t >= at && t < end);
+      });
       if (meter) {
         meter.textContent = t<2 ? 'Cold' : t<6 ? 'Engaged' : 'Sales-ready';
         $('.flow-meter i',root).style.transform = 'scaleX('+clamp(t/6)+')';
@@ -483,7 +622,7 @@
         cursor.style.opacity = clamp((1.65-t)/.25);
         cursor.parentElement.style.transform = 'scale('+(1-.06*clamp(1-Math.abs(t-1.1)/.15))+')';
       }
-      paths.forEach((path,i) => path.style.strokeDashoffset = 1-clamp((t-.6-i*1.15)/.4));
+      paths.forEach((path,i) => path.style.strokeDashoffset = 1-clamp((t-.5-i*.1)/.4));
       transfers.forEach((face,i) => {
         const p = 1-easeOut(clamp((t-3.2-i*.35)/.55));
         face.style.transform = 'translate('+76*i*p+'px,'+(-96-i*42)*p+'px)';
@@ -493,7 +632,6 @@
         if (el.textContent !== label) el.textContent = el.dataset.state = label;
         if (value==='Verified') el.parentElement.style.transform = 'translateY('+(-6*Math.sin(Math.PI*clamp((t-5.4)/.75)))+'px)';
       });
-      const body = $('.flow-body',root);
       if (body) body.style.opacity = clamp((duration-t)/.35);
     }
     const animation = G.to(state, {t:duration, duration, paused:true, repeat:-1, ease:'none',
@@ -571,27 +709,56 @@
     });
   });
 
-  const stack = $('.layer-tabs');
-  if (stack) onceVisible(stack, () => G.from($$('.layer-tab', stack), {
-    opacity:0,y:16,stagger:.12,duration:.56,ease:'power3.out',clearProps:'transform,opacity'
-  }));
   $$('.compare-set').forEach(el => onceVisible(el, () => {
     G.timeline().from(el.children,{opacity:0,y:16,duration:.56,stagger:.12,ease:'power3.out'})
+      .fromTo($$('.cw b',el),{'--mark':0},{'--mark':1,duration:.24,stagger:.03,ease:'power3.out',clearProps:'--mark'},.4)
       .from($('rect',el),{strokeDashoffset:1,duration:.6},'-.3')
       .from($('.promise',el),{opacity:0,y:-12,rotation:0,duration:.38,ease:'back.out(1.5)'},'-.15');
   }));
-  $$('.phases,.setup,.ramp').forEach(el => {
+  // hiring graph: plays once on view, by time rather than scroll, so it always finishes
+  $$('.ramp').forEach(el => {
+    if (still) return;
+    const line = $('.ramp-line', el), pts = $$('.pt', el), bars = $$('rect', el), cards = $$('article', el);
+    const at = pts.map((_, i) => .1 + i * .2); // where each point sits across the chart
+    el.classList.add('is-armed');
+    const run = { x: .1 };
+    onceVisible($('.ramp-plot', el), () => G.to(run, {
+      x: .9, duration: 2.6, ease: 'sine.inOut',
+      onStart: () => step(0),
+      onUpdate() {
+        line.style.clipPath = `inset(-10% ${(1 - run.x) * 100}% -10% 0)`;
+        at.forEach((x, i) => { if (run.x >= x - .004) step(i); });
+      },
+      onComplete: () => { el.classList.remove('is-armed'); line.style.clipPath = ''; },
+    }), .45);
+    function step(i) {
+      pts[i].classList.add('on'); cards[i].classList.add('on');
+      if (bars[i - 2]) bars[i - 2].classList.add('on');
+    }
+  });
+  $$('.phases,.setup').forEach(el => {
     if (still) return;
     const parts = $$(':scope > article, :scope > .phase',el);
+    $$('.auth b',el).forEach((b,i) => b.style.setProperty('--i',i));
     const path = $('polyline',el);
     scrub(el,r => (innerHeight*.8-r.top)/(r.height+innerHeight*.25),p => {
       el.style.setProperty('--complete',p);
       if (path) path.style.strokeDashoffset = 1-p;
       parts.forEach((item,i) => {
         const q = easeOut(clamp(p*parts.length-i));
-        item.style.opacity = .18+.82*q;
-        item.style.transform = 'translateY('+12*(1-q)+'px)';
+        item.style.setProperty('--q',q);
+        item.style.opacity = .35+.65*q;
+        item.style.transform = el.matches('.setup') ? 'translateX('+32*(1-q)+'px)' : 'translateY('+12*(1-q)+'px)';
       });
+    });
+  });
+  $$('.days-run .tline').forEach(el => {
+    if (still) return;
+    const items = $$('.tline-item', el);
+    el.classList.add('live');
+    scrub(el, r => (innerHeight * .85 - r.top) / (innerHeight * .4 + r.height * .5), p => {
+      el.style.setProperty('--complete', p);
+      items.forEach((it, i) => it.classList.toggle('on', p >= i / items.length + .02));
     });
   });
   $$('.supervision').forEach(el => {
@@ -599,12 +766,17 @@
     wave.innerHTML = Array.from({length:48},(_,i) => '<i style="height:'+(18+80*Math.abs(Math.sin(i*.63)*Math.cos(i*.16)))+'%"></i>').join('');
     onceVisible(el,() => {
       G.from($('tbody',el).querySelectorAll('i'),{scaleX:0,duration:.9,stagger:.06,ease:'power3.out'});
+      $$('tbody td',el).forEach(td => {
+        const node = td.lastChild, full = node.nodeValue, n = { p: 0 };
+        G.to(n,{p:1,duration:.9,ease:'power3.out',onUpdate:() => (node.nodeValue = full.replace(/\d+/,v => Math.round(v*n.p))),onComplete:() => (node.nodeValue = full)});
+      });
+      G.from($('tbody tr',el),{backgroundColor:'transparent',delay:.9,duration:.4,clearProps:'backgroundColor'});
       G.from(wave.children,{scaleY:.2,duration:.32,stagger:.05,repeat:1,yoyo:true});
       G.from($('.review-note',el),{opacity:0,y:10,delay:.9,duration:.4});
     });
   });
   $$('.ad-loop').forEach(el => {
-    const nodes = $$('button',el), caption = $('output',el), dot = $('circle',el);
+    const nodes = $$('button',el), caption = $('output',el), dot = $('circle:last-child',el);
     function show(i) {
       const angle = i * Math.PI*2/nodes.length;
       dot.setAttribute('cx',150+117*Math.sin(angle));
@@ -630,7 +802,8 @@
   });
   $$('.play-path').forEach(el => {
     const links = $$('a',el);
-    onceVisible(el,()=>G.from(links,{opacity:0,x:-8,duration:.2,stagger:.2}));
+    links.forEach((a,i) => a.style.setProperty('--i',i));
+    if (!still) { el.classList.add('armed'); onceVisible(el,() => el.classList.replace('armed','drawn')); }
     links.forEach(link => {
       const heading = document.getElementById(link.hash.slice(1));
       for (const evt of ['focus','pointerenter','blur','pointerleave']) link.addEventListener(evt,() =>
@@ -656,15 +829,100 @@
       const v = input.value.trim();
       err.textContent = '';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = 'Enter your work email to see open times.'; input.focus(); return; }
-      if (freeMail.test(v)) { err.textContent = 'Please use your work email so we can bring accounts from your market.'; input.focus(); return; }
+      if (freeMail.test(v)) { err.textContent = 'Use your work email so we can see your company.'; input.focus(); return; }
       // the calendar opens in a new tab; nothing is booked until a time is picked there
       const rest = lbl.textContent;
       window.open(BOOKING_URL, '_blank', 'noopener');
-      btn.classList.add('is-booked'); lbl.textContent = 'Calendar opened';
-      toast('Pick a time in the calendar that just opened');
+      btn.classList.add('is-booked','is-opening'); lbl.textContent = 'Opening calendar';
+      setTimeout(() => { btn.classList.remove('is-opening'); lbl.textContent = 'Calendar opened'; }, reduced ? 0 : 900);
+      toast('Got it. Pick a time in the calendar and you’ll talk to an operator, not a salesperson.');
       setTimeout(() => { btn.classList.remove('is-booked'); lbl.textContent = rest; }, 3200);
     });
   });
+
+  /* ---------------- filter chips over a grid of cards ---------------- */
+  $$('[data-filtered]').forEach(grid => {
+    const chips = $$('[data-filter]', grid.parentElement);
+    chips.forEach(b => b.addEventListener('click', () => {
+      chips.forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+      [...grid.children].forEach(c => (c.hidden = !!b.dataset.filter && !c.dataset.tags.split('|').includes(b.dataset.filter)));
+    }));
+  });
+
+  /* ---------------- full SDR cost calculator (sdr-cost-calculator.html) ---------------- */
+  (function fullCalc() {
+    const root = $('[data-fcalc]');
+    if (!root) return;
+    const field = k => $(`[data-fc="${k}"]`, root);
+    const v = k => clamp(+field(k).value || 0, 0, +field(k).max || Infinity);
+    // figures carried over from the short calculator
+    const sent = ['n', 'cur', 'base', 'comm', 'on', 'rec', 'tools', 'mgr', 'mt', 'att'].filter(k => params.get(k));
+    sent.forEach(k => {
+      const x = params.get(k), f = field(k);
+      if (k === 'cur') { if (x === '€' || x === '£') f.value = x; } else if (+x >= 0) f.value = Math.min(+x, +f.max);
+    });
+    if (sent.length) $('[data-fc-from]', root).hidden = false;
+    const out = (k, t) => ($(`[data-fo="${k}"]`, root).textContent = t);
+    let text = '', shown = 0, count;
+    const parts = $('[data-fo-parts]', root), names = ['Base salary', 'Commission', 'Employer costs', 'Recruitment', 'Tools', 'Management', 'Attrition'];
+    parts.innerHTML = '<div class="cost-bar" aria-hidden="true">' + '<i></i>'.repeat(7) + '</div><div class="cost-extra" aria-hidden="true"></div><div class="cost-key">' + names.map(n => `<span>${n} <b></b></span>`).join('') + '</div>';
+    const segs = $$('.cost-bar i', parts), keys = $$('.cost-key span', parts);
+    keys.forEach((k, i) => k.style.setProperty('--k', getComputedStyle(segs[i]).backgroundColor));
+    function render() {
+      const cur = $('[data-fc="cur"]', root).value, money = x => (isFinite(x) ? cur + Math.round(x).toLocaleString('en-IE') : 'n/a');
+      const n = v('n'), ramp = Math.min(12, v('ramp')), leavers = n * v('att') / 100, hire = v('base') * v('rec') / 100;
+      const salary = n * v('base');
+      const total = salary + n * v('comm') + n * (v('base') + v('comm')) * v('on') / 100 + (n + leavers) * hire + n * v('tools') + v('mgr') * v('mt') / 100;
+      const months = Math.max(0, n * (12 - ramp) - leavers * ramp), held = months * v('meet') * v('held') / 100;
+      const hidden = total ? 1 - salary / total : 0;
+      $('[data-fc-n]', root).textContent = n;
+      const cost = [salary, n * v('comm'), n * (v('base') + v('comm')) * v('on') / 100, n * hire, n * v('tools'), v('mgr') * v('mt') / 100, leavers * hire];
+      let sum = 0;
+      segs.forEach((el, i) => { const w = total ? cost[i] / total : 0; el.style.transform = `translateX(${sum * 100}%) scaleX(${w})`; sum += w; $('b', keys[i]).textContent = money(cost[i]); });
+      $('.cost-extra', parts).style.transform = `translateX(${(1 - hidden) * 100}%) scaleX(${hidden})`;
+      const tick = { x: shown };
+      count?.kill(); shown = total;
+      if (still || !tick.x) out('total', money(total));
+      else count = G.to(tick, { x: total, duration: .9, ease: 'power3.out', onUpdate: () => { out('total', money(tick.x)); } });
+      out('month', money(total / months)); out('ramp', ramp + (ramp === 1 ? ' month' : ' months')); out('meeting', money(total / held));
+      out('share', `${Math.round(hidden * 100)}% of the total isn’t base salary`);
+      const range = $('[data-fc="n"]', root);
+      range.style.setProperty('--p', (n - 1) / 19 * 100 + '%');
+      text = `My in-house estimate: ${n} ${n === 1 ? 'SDR' : 'SDRs'}, ${money(total)} in year one, ${money(total / months)} per productive SDR month, ${money(total / held)} per held meeting.`;
+    }
+    root.addEventListener('input', render);
+    // a number outside its range goes back to the limit when you leave the field
+    root.addEventListener('change', e => { if (e.target.type === 'number') e.target.value = v(e.target.dataset.fc); });
+    $('form', root).addEventListener('submit', e => e.preventDefault());
+    const quote = $('#quote [data-mail-form]');
+    if (quote) quote.mailExtra = () => text;
+    render();
+  })();
+
+  /* ---------------- message forms: no backend, so they write the email and the visitor sends it ---------------- */
+  $$('[data-mail-form]').forEach(form => {
+    const err = form.parentElement.querySelector('.form-err');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      err.textContent = '';
+      [...form.elements].forEach(f => f.removeAttribute('aria-invalid'));
+      const bad = [...form.elements].find(f => f.willValidate && !f.checkValidity());
+      if (bad) { err.textContent = bad.type === 'email' ? 'Enter your work email.' : 'Fill in the highlighted field first.'; bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+      const lines = [...new FormData(form)].filter(([, v]) => String(v).trim()).filter(([, v]) => !(v instanceof File) || v.name).map(([k, v]) => `${k}: ${v instanceof File ? `${v.name} (attached)` : v}`);
+      const files = [...form.querySelectorAll('[type="file"]')].some(f => f.files.length);
+      const extra = form.mailExtra ? '\n\n' + form.mailExtra() : '';
+      location.href = 'mailto:luke@nextgenoutreach.io?subject=' + encodeURIComponent(form.dataset.subject) + '&body=' + encodeURIComponent(lines.join('\n') + extra);
+      toast(files ? 'Your email is ready. Attach your files to it, then press send.' : 'Your email app has the message ready. Press send there.');
+    });
+  });
+
+  /* ---------------- copy buttons on scripts ---------------- */
+  $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const src = btn.previousElementSibling, label = btn.dataset.label ||= btn.textContent;
+    const text = src.matches('ol') ? [...src.children].map((li, i) => `${i + 1}. ${li.textContent.trim()}`).join('\n') : src.textContent.trim();
+    try { await navigator.clipboard.writeText(text); btn.textContent = '✓ Copied'; } catch (e) { btn.textContent = 'Select the text to copy it'; }
+    setTimeout(() => (btn.textContent = label), 1500);
+  }));
 
   /* ---------------- quiet reveals ---------------- */
   const rvIO = new IntersectionObserver(entries => {
@@ -1308,23 +1566,58 @@
   (function layers() {
     const tabs = $$('.layer-tab'), ind = $('.layer-ind');
     if (!tabs.length) return;
-    const moveInd = t => { ind.style.transform = `translateY(${t.offsetTop}px)`; ind.style.height = t.offsetHeight + 'px'; }; // equal tab heights, so only the transform animates
+    const moveInd = t => { ind.style.transform = `translateX(${t.offsetLeft}px)`; ind.style.width = t.offsetWidth + 'px'; }; // equal tab widths, so only the transform animates
+    // beside the tabs the stack only repeats them, so it stays out of the tab order; in the services hero it stands alone
+    const hero = $('[data-pkg]'), note = hero && $('.pkg-note', hero);
+    const pkg = document.createElement('div');
+    pkg.className = 'pkg';
+    if (!hero) pkg.setAttribute('aria-hidden', 'true');
+    const slabs = tabs.map((t, i) => {
+      const s = document.createElement('button');
+      s.type = 'button'; if (!hero) s.tabIndex = -1; s.className = 'pkg-slab'; s.style.setProperty('--i', i);
+      s.innerHTML = `<span><i>${$('.n', t).textContent}</i><b>${$('b', t).textContent}</b><small>${$('small', t).textContent}</small></span>`;
+      s.addEventListener('click', () => select(t));
+      pkg.append(s);
+      return s;
+    });
+    if (hero) note.before(pkg); else $('.layers').prepend(pkg);
+    let swap;
+    function describe(t) {
+      const pane = $('#' + t.getAttribute('aria-controls')), from = $('.link', pane), to = $('.link', note);
+      const write = () => { $('p', note).textContent = $('.h3', pane).textContent; to.textContent = from.textContent; to.href = from.href; note.classList.remove('swap'); };
+      clearTimeout(swap);
+      if (still || to.href === from.href) return write();
+      note.classList.add('swap');
+      swap = setTimeout(write, 120);
+    }
     function select(t, focus, initial = false) {
       tabs.forEach(o => { const on = o === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; $('#' + o.getAttribute('aria-controls')).classList.toggle('is-active', on); });
       moveInd(t);
+      // the chosen layer lifts 8px and carries the ones resting on it
+      const at = tabs.indexOf(t);
+      if (!pkg.matches('.armed,.building')) slabs.forEach((s, i) => { s.classList.toggle('on', i === at); s.classList.toggle('up', i >= at); });
+      if (hero) { slabs.forEach((s, i) => s.setAttribute('aria-pressed', String(i === at))); describe(t); }
       if (focus) t.focus();
-      if (!initial && matchMedia('(max-width: 1023px)').matches) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+      if (!initial && matchMedia('(max-width: 1023px)').matches) t.parentElement.scrollTo({ left: t.offsetLeft - (t.parentElement.clientWidth - t.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
     }
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(t));
       t.addEventListener('keydown', e => {
         if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(e.key)) return;
         e.preventDefault();
-        const d = (e.key === 'ArrowRight' || e.key === (matchMedia(DESK).matches ? 'ArrowUp' : 'ArrowDown')) ? 1 : -1;
+        const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
         select(tabs[(i + d + tabs.length) % tabs.length], true);
       });
     });
     const initial = tabs[+$('.layers').dataset.layer || 0];
+    tabs.slice(0, tabs.indexOf(initial)).forEach((t, i) => { t.classList.add('dep'); slabs[i].classList.add('dep'); });
+    if (!still) {
+      pkg.classList.add('armed');
+      onceVisible(pkg, () => {
+        pkg.classList.replace('armed', 'building');
+        setTimeout(() => { pkg.classList.remove('building'); select(tabs.find(t => t.getAttribute('aria-selected') === 'true'), false, true); }, 1080);
+      }, .5);
+    }
     select(initial,false,true);
     if (mobileFlow.matches) initial.parentElement.scrollLeft = initial.offsetLeft;
     (document.fonts?.ready || Promise.resolve()).then(() => moveInd(tabs.find(t => t.getAttribute('aria-selected')==='true')));
@@ -1340,7 +1633,7 @@
     };
     let market = 'dub', shown = 0, raf;
     const range = $('#sdr-n'), nOut = $('[data-sdr-n]'), val = $('[data-calc-val]'), sub = $('[data-calc-sub]');
-    const segBtns = $$('.seg button'), segInd = $('.seg-ind');
+    const segBtns = $$('.seg button'), segInd = $('.seg-ind'), baseIn = $('[data-sdr-base]'), cta = $('.calc-cta');
     if (!range) return;
     const breakdown = document.createElement('div');
     breakdown.className = 'cost-breakdown';
@@ -1348,7 +1641,7 @@
     breakdown.innerHTML = '<div class="cost-bar" aria-hidden="true">'+ '<i></i>'.repeat(labels.length) + '</div><div class="cost-extra"></div><div class="cost-key"></div>';
     val.after(breakdown);
     function cost() {
-      const p = presets[market], n = +range.value;
+      const p = { ...presets[market], base: clamp(+baseIn.value || 0, 0, 1e6) }, n = +range.value;
       const perSdr = p.base * 1.2 * (1 + p.onCost) + 6000;
       const recruit = p.base * 0.15 * n;
       const lead = (n / 6) * p.base * 1.7 * (1 + p.onCost);
@@ -1366,9 +1659,12 @@
       $('.cost-extra',breakdown).style.transform = 'translateX('+parts[0]/max*100+'%) scaleX('+(total-parts[0])/max+')';
       $('.cost-key',breakdown).innerHTML = labels.map((label,i) =>
         '<span>'+label+' <b>'+p.cur+Math.round(parts[i]).toLocaleString('en-IE')+'</b></span>').join('') +
-        '<strong>'+Math.round(100*(1-parts[0]/total))+'% beyond base salary</strong>';
+        '<strong>'+Math.round(total ? 100*(1-parts[0]/total) : 0)+'% beyond base salary</strong>';
       nOut.textContent = range.value;
       range.style.setProperty('--p', ((range.value - 1) / 9) * 100 + '%');
+      // the same sum, line by line, in the full calculator
+      cta.href = 'sdr-cost-calculator.html?' + new URLSearchParams({ n: range.value, cur: p.cur, base: p.base, comm: p.base * 0.2, on: +(p.onCost * 100).toFixed(1), rec: 15,
+        tools: 6000, mgr: +(p.base * 1.7 * (1 + p.onCost)).toFixed(2), mt: +(range.value / 6 * 100).toFixed(4), att: 0 });
       sub.textContent = `About ${p.cur}${Math.round(per / 1000)}k per SDR in ${p.label}, plus a share of a team lead and 6–9 months to ramp.`;
       const from = shown, to = total, t0 = performance.now(), dur = (reduced || !shown) ? 0 : 900;
       cancelAnimationFrame(raf);
@@ -1381,12 +1677,13 @@
       raf = requestAnimationFrame(step);
     }
     segBtns.forEach((b, i) => b.addEventListener('click', () => {
-      market = b.dataset.market;
+      market = b.dataset.market; baseIn.value = presets[market].base;
       segBtns.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
       segInd.style.transform = `translateX(${i * 100}%)`;
       render();
     }));
     range.addEventListener('input', render);
+    baseIn.addEventListener('input', render);
     render();
   })();
 
@@ -1394,22 +1691,22 @@
   (function tools() {
     const grid = $('[data-tool-grid]');
     if (!grid) return;
-    const list = [
-      ['Clay', 'data', 'Contact enrichment', 'Pulls data from 100+ providers into one table and runs enrichment waterfalls.', 'Credits', 1],
-      ['Cognism', 'data', 'Contact data', 'Phone-verified mobile numbers across Europe. Strong for the UK and Ireland.', 'Annual', 1],
-      ['Instantly', 'send', 'Cold email', 'Sends at volume with inbox rotation and warm-up built in.', 'Per seat', 1],
-      ['HubSpot', 'crm', 'CRM', 'Where every call, note and booked meeting lands for most clients.', 'Tiered', 1],
-      ['Aircall', 'call', 'Cloud phone', 'The phone system our SDR floor dials from, with recordings.', 'Per seat', 1],
-      ['Claude Code', 'ai', 'Agent building', 'Where we build the research, reply and meeting-prep agents.', 'Usage', 1],
-      ['Smartlead', 'send', 'Cold email', 'Multi-inbox sending with a clean API for custom flows.', 'Per seat', 0],
-      ['Orum', 'call', 'Parallel dialler', 'More live conversations an hour by dialling in parallel.', 'Per seat', 0],
-      ['Salesforce', 'crm', 'CRM', 'Enterprise CRM; we work inside your instance and fields.', 'Per seat', 0],
+    const list = [ // [name, group, category, what it is, score, pick, logo, page]
+      ["Apollo", "data", "Data & list building", "Large B2B contact database with sequencing and a dialler built in", "4.5", 1, "assets/logos/tools/apollo.png", "tool-apollo.html"],
+      ["Common Room", "signals", "Buying signals & intent", "Signals across community, product, web and social, unified per account", "4", 0, "assets/logos/tools/common-room.png", "tool-common-room.html"],
+      ["Instantly", "send", "Cold email sending & deliverability", "Cold email at scale with unlimited inboxes, warm-up and a unified inbox", "4.5", 1, "assets/logos/instantly.png", "tool-instantly.html"],
+      ["Aircall", "call", "Dialling & calling", "Cloud phone system with power dialler and native HubSpot/Salesforce logging", "4.5", 1, "assets/logos/aircall.png", "tool-aircall.html"],
+      ["HubSpot", "crm", "CRM", "CRM with sales, marketing and service hubs", "5", 1, "assets/logos/hubspot.svg", "tool-hubspot.html"],
+      ["Claude Code", "ai", "Workflow automation & AI agents", "Anthropic’s agentic coding tool in the terminal (and IDE/web)", "5", 1, "assets/logos/claude-code.svg", "tool-claude-code.html"],
+      ["LinkedIn Campaign Manager", "ads", "LinkedIn ads & paid media", "LinkedIn’s ad platform: thought-leader, document, video and lead gen ads", "5", 1, "assets/logos/linkedin.svg", "tool-linkedin-campaign-manager.html"],
+      ["RB2B", "signals", "Website visitor identification", "Person-level visitor ID (US traffic only)", "4", 0, "assets/logos/tools/rb2b.png", "tool-rb2b.html"],
+      ["Findymail", "data", "Email & mobile finders, enrichment & waterfall", "Email finder with built-in verification", "4.5", 1, "assets/logos/tools/findymail.png", "tool-findymail.html"],
     ];
-    grid.innerHTML = list.map(([n, c, cat, d, price, pick]) => `
+    grid.innerHTML = list.map(([n, c, cat, d, score, pick, src, page]) => `
       <article class="tool-card" data-c="${c}">
-        <div class="top"><span class="logo-tile"><img class="lg" src="${logoSrc(n.toLowerCase().replace(' ', '-'))}" alt="" width="28" height="28" loading="lazy"></span><div><b>${n}</b><span class="cat">${cat}</span></div></div>
+        <div class="top"><span class="logo-tile"><img class="lg" src="${src}" alt="" width="28" height="28" loading="lazy"></span><div><b><a href="${page}">${n}</a></b><span class="cat">${cat}</span></div></div>
         <p>${d}</p>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="chip">${price}</span>${pick ? '<span class="pick">NextGen pick</span>' : ''}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="score" aria-label="Score ${score} out of 5">${score}<i>/5</i></span>${pick ? '<span class="pick">NextGen pick</span>' : ''}</div>
       </article>`).join('');
     const btns = $$('.cat-chips button');
     btns.forEach(b => b.addEventListener('click', () => {
@@ -1423,25 +1720,36 @@
     const grid = $('[data-directory]');
     if (!grid) return;
     const cards = $$('.tool-card', grid), chips = $$('[data-dir-cat]'), input = $('[data-dir-search]'), out = $('[data-dir-count]');
-    let cat = 'all';
+    const pickCat = $('[data-dir-k]'), intros = $$('[data-cat-intro]');
+    let cat = 'all', k = '';
     function apply() {
       const q = input.value.trim().toLowerCase();
       let n = 0;
-      cards.forEach(c => { const on = (cat === 'all' || c.dataset.c === cat) && (!q || c.textContent.toLowerCase().includes(q)); c.hidden = !on; if (on) n++; });
+      cards.forEach(c => { const on = (cat === 'all' || c.dataset.c === cat) && (!k || c.dataset.k === k) && (!q || c.textContent.toLowerCase().includes(q)); c.hidden = !on; if (on) n++; });
+      intros.forEach(el => (el.hidden = el.dataset.catIntro !== k));
       out.textContent = `${n} ${n === 1 ? 'tool' : 'tools'}`;
     }
-    chips.forEach(b => b.addEventListener('click', () => {
+    const show = b => {
       cat = b.dataset.dirCat; chips.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
       const near = !still && FLIP ? cards.filter(c => c.offsetParent && c.getBoundingClientRect().top < innerHeight * 1.5) : [];
       const state = near.length ? FLIP.getState(cards) : null;
       apply();
       if (state) FLIP.from(state, { duration: 0.28, ease: 'power3.out', simple: true, onEnter: els => G.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.24, ease: 'power3.out', clearProps: 'opacity,transform' }) });
-    }));
+    };
+    chips.forEach(b => b.addEventListener('click', () => { k = pickCat.value = ''; show(b); }));
+    pickCat.addEventListener('change', () => { k = pickCat.value; show(chips[0]); });
     input.addEventListener('input', apply);
+    // links such as tools.html#clay open that review
+    const openLinked = () => {
+      const linked = location.hash.length > 1 && cards.find(c => c.id === location.hash.slice(1));
+      if (linked) { $('details', linked).open = true; linked.tabIndex = -1; linked.focus({ preventScroll: true }); }
+    };
+    openLinked();
+    addEventListener('hashchange', openLinked);
     const palette = document.createElement('dialog');
     palette.className = 'tool-palette';
     palette.setAttribute('aria-label','Find a tool');
-    palette.innerHTML = '<form method="dialog"><input type="search" aria-label="Search all tools" placeholder="Search all tools"><button>Close</button></form><div></div>';
+    palette.innerHTML = '<form method="dialog"><input type="search" aria-label="Search all tools" placeholder="Search 153 tools"><button>Close</button></form><div></div>';
     document.body.append(palette);
     const search = $('input',palette), results = $('div',palette);
     function populate() {
@@ -1585,6 +1893,63 @@
     });
   })();
 
+  /* ---------------- call player: a silent preview until a call has data-audio="file.mp3" ---------------- */
+  $$('[data-talk]').forEach(root => {
+    const tabs = $$('.talk-list button', root), lines = $$('.talk-lines button', root), bars = $('.talk-bars', root);
+    const play = $('[data-talk-play]', root), out = $('[data-talk-t]', root);
+    let call = tabs[0], pos = 0, last = 0, on = false, audio = null;
+    const len = () => audio?.duration || +call.dataset.len;
+    function paint() {
+      const k = pos / len();
+      [...bars.children].forEach((b, i, all) => b.classList.toggle('on', i / all.length < k));
+      lines.forEach((l, i) => l.classList.toggle('on', k >= l.dataset.to && (i === lines.length - 1 || k < lines[i + 1].dataset.to)));
+      out.textContent = formatCall(pos);
+    }
+    const run = ticker(now => {
+      pos = audio ? audio.currentTime : pos + (now - last) / 1000; last = now;
+      if (pos >= len()) { pos = 0; set(false); }
+      paint();
+    });
+    function set(want) {
+      on = want; last = G ? G.ticker.time * 1000 : 0; run(on);
+      if (audio) { if (on) audio.play(); else audio.pause(); }
+      $('use', play).setAttribute('href', on ? '#i-pause' : '#i-play');
+      play.setAttribute('aria-label', (on ? 'Pause' : 'Play') + (audio ? ' the recording' : ' a silent preview'));
+    }
+    const seek = k => { pos = k * len(); if (audio) audio.currentTime = pos; paint(); };
+    function pick(t) {
+      set(false); call = t; pos = 0;
+      audio = t.dataset.audio ? Object.assign(new Audio(t.dataset.audio), { preload: 'none' }) : null;
+      tabs.forEach(o => o.setAttribute('aria-pressed', String(o === t)));
+      const s = tabs.indexOf(t) + 1;
+      bars.innerHTML = Array.from({ length: 72 }, (_, i) => `<i style="--h:${(14 + 82 * Math.abs(Math.sin(i * .41 * s) * Math.cos(i * .17 + s))).toFixed(0)}%"></i>`).join('');
+      lines.forEach(l => ($('time', l).textContent = formatCall(l.dataset.to * len())));
+      set(false); paint();
+    }
+    tabs.forEach(t => t.addEventListener('click', () => pick(t)));
+    lines.forEach(l => l.addEventListener('click', () => seek(+l.dataset.to)));
+    bars.addEventListener('click', e => { const r = bars.getBoundingClientRect(); seek(clamp((e.clientX - r.left) / r.width)); });
+    play.addEventListener('click', () => set(!on));
+    observePlayback(root, seen => { if (!seen && on) set(false); });
+    pick(tabs[0]);
+  });
+
+  /* ---------------- tool scores: the ring draws to its value, a pick shines once ---------------- */
+  (function scores() {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.remove('armed');
+      if (e.target.matches('.pick') && !still) e.target.classList.add('shine');
+    }), { threshold: .6 });
+    $$('.tool-card .score').forEach(el => {
+      el.style.setProperty('--s', parseFloat(el.textContent) / 5);
+      el.insertAdjacentHTML('beforeend', '<svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21"/><circle cx="23" cy="23" r="21" pathLength="1"/></svg>');
+      if (!still) { el.classList.add('armed'); io.observe(el); }
+    });
+    $$('.tool-card .pick').forEach(el => io.observe(el));
+  })();
+
   /* ---------------- client quotes marquee ---------------- */
   (function marquee() {
     if (still) return;
@@ -1623,4 +1988,5 @@
     all.forEach(o => o.setAttribute('aria-expanded', 'false'));
     q.setAttribute('aria-expanded', String(on));
   }));
+  }
 })();

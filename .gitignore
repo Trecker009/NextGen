@@ -1,3 +1,6 @@
 .DS_Store
 *.log
 .vscode/
+
+# Claude Code personal settings
+.claude/settings.local.json

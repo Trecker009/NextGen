@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NextGen Sales | The outbound team that actually picks up the phone</title>
-<meta name="description" content="Signal-led outbound for UK and Irish B2B. Signals tell us who is ready, named SDRs call them, and meetings land straight in your HubSpot or Salesforce.">
+<title>NextGen Sales — Outbound with SDRs on the phone</title>
+<meta name="description" content="Signal-led outbound, a named Ireland and UK-based SDR team and ads that create inbound, all inside your CRM. 5M+ emails, 700k+ calls.">
 <meta name="theme-color" content="#04060c">
 <script>
   /* theme before first paint: saved light/dark, else start from the OS preference */
@@ -16,14 +16,17 @@
     d.setAttribute('data-mode', t);
   })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- head:auto · written by scripts/sync-shell.py -->
+<link rel="canonical" href="https://nextgensales.io/">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "NextGen Sales", "url": "https://nextgensales.io/", "description": "Signal-led outbound, a named Ireland and UK-based SDR team and ads that create inbound, all inside your CRM. 5M+ emails, 700k+ calls."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are you an agency or software?", "acceptedAnswer": {"@type": "Answer", "text": "An agency that builds its own software. People run your programme, and the tooling behind them is built in-house with Claude Code."}}, {"@type": "Question", "name": "Who actually makes the calls?", "acceptedAnswer": {"@type": "Answer", "text": "Named SDRs employed and trained by NextGen, based in Ireland and the UK, with a supervisor for every 10."}}, {"@type": "Question", "name": "What does it cost and what’s the minimum term?", "acceptedAnswer": {"@type": "Answer", "text": "Outbound starts at €3.5k a month. Anything with SDRs is scoped on a call because it depends on hours and markets. After the first 90 days you go monthly."}}, {"@type": "Question", "name": "Do you guarantee meetings?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anyone who guarantees meetings is usually counting no-shows or bad fits. We commit to volumes, speed and full visibility, and we review results with you weekly."}}, {"@type": "Question", "name": "Is cold calling and cold email legal under GDPR and PECR?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for B2B, when done properly. We use legitimate interest, screen against the TPS and CTPS where required, and honour every opt-out."}}, {"@type": "Question", "name": "How fast can we go live?", "acceptedAnswer": {"@type": "Answer", "text": "First SDR live in about 14 days. Email takes 2–3 weeks because new domains need to warm up."}}, {"@type": "Question", "name": "When are we not a fit?", "acceptedAnswer": {"@type": "Answer", "text": "If your deals are under €15k, your total market is under ~2,000 companies, or you can’t take a meeting within a week, we’ll tell you on the first call."}}, {"@type": "Question", "name": "Do I need to buy tools?", "acceptedAnswer": {"@type": "Answer", "text": "No. We bring the sending, data and dialling stack. You keep your CRM."}}]}]}</script>
+<!-- /head:auto -->
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <!-- shell:top · edit here, then run: python scripts/sync-shell.py -->
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-caret" viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -53,10 +56,10 @@
   <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 016.5 2.5a5.5 5.5 0 107 7z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
 </svg>
 
-<!-- Promo: the signal list offer -->
+<!-- Announcement: dismissed for 14 days. Monthly alternate: "Free 30-minute pipeline teardown, Thursdays, Irish/UK time." → Book a slot (#book) -->
 <div class="promo lock-dark" id="promo">
-  <span class="badge signal">This week</span>
-  <a href="#book">We'll bring 50 accounts in your ICP showing buying signals to the call <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+  <span class="badge signal">New for 2027</span>
+  <a href="tools.html"><span class="promo-l">The GTM tech stack review. 153 tools, tested and ranked.</span> <span class="promo-go">Read the review</span> <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
   <button class="promo-close" aria-label="Dismiss banner" data-dismiss="promo"><svg width="14" height="14"><use href="#i-close"/></svg></button>
 </div>
 
@@ -67,10 +70,10 @@
 
     <ul class="nav-list" role="list">
       <li><button class="nav-trigger" aria-expanded="false" aria-controls="mp-services" data-menu="services">Services <svg class="caret"><use href="#i-caret"/></svg></button></li>
-      <!-- hidden for now: <li><button class="nav-trigger" aria-expanded="false" aria-controls="mp-how" data-menu="how">How it works <svg class="caret"><use href="#i-caret"/></svg></button></li> -->
       <li><button class="nav-trigger" aria-expanded="false" aria-controls="mp-results" data-menu="results">Results <svg class="caret"><use href="#i-caret"/></svg></button></li>
-      <!-- hidden for now: <li><button class="nav-trigger" aria-expanded="false" aria-controls="mp-pricing" data-menu="pricing">Pricing <svg class="caret"><use href="#i-caret"/></svg></button></li> -->
-      <li><button class="nav-trigger" aria-expanded="false" aria-controls="mp-about" data-menu="about">About <svg class="caret"><use href="#i-caret"/></svg></button></li>
+      <li><button class="nav-trigger" aria-expanded="false" aria-controls="mp-resources" data-menu="resources">Resources <svg class="caret"><use href="#i-caret"/></svg></button></li>
+      <li><button class="nav-trigger" aria-expanded="false" aria-controls="mp-company" data-menu="company">Company <svg class="caret"><use href="#i-caret"/></svg></button></li>
+      <li><a class="nav-trigger" href="pricing.html">Pricing</a></li>
     </ul>
 
     <div class="nav-actions">
@@ -84,143 +87,98 @@
     </div>
 
     <div class="mega" id="mega">
-      <!-- SERVICES: the five layers -->
       <div class="mega-panel" id="mp-services" data-panel="services" role="region" aria-label="Services">
-        <div class="mp" style="grid-template-columns: 330px 270px 250px;">
+        <div class="mp" style="grid-template-columns: 320px 310px 290px;">
           <div class="mp-col">
             <div class="mp-h"><span>five layers, one list</span></div>
-            <a href="service-outbound.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">01</span><span><span class="mp-t">Automated outbound</span><span class="mp-d">Signal-led lists, sequences, a reply agent.</span></span></a>
-            <a href="service-sdrs.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">02</span><span><span class="mp-t">SDRs on top</span><span class="mp-d">Named SDRs calling the accounts that warm up.</span></span></a>
-            <a href="service-paid-media.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">03</span><span><span class="mp-t">Paid media</span><span class="mp-d">Ads aimed at the same target accounts.</span></span></a>
+            <a href="services.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-grid"/></svg></span><span><span class="mp-t">The package</span><span class="mp-d">Five layers, one account list.</span></span></a>
+            <a href="service-outbound.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">01</span><span><span class="mp-t">Automated outbound</span><span class="mp-d">Signal-led email and LinkedIn.</span></span></a>
+            <a href="service-sdrs.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">02</span><span><span class="mp-t">SDRs on top</span><span class="mp-d">Named SDRs calling warm accounts.</span></span></a>
           </div>
           <div class="mp-col">
             <div class="mp-h"><span>&nbsp;</span></div>
-            <a href="service-abm.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">04</span><span><span class="mp-t">Account-based marketing</span><span class="mp-d">Six-week sprints on big accounts.</span></span></a>
-            <a href="service-content.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">05</span><span><span class="mp-t">Content</span><span class="mp-d">What SDRs send after a call.</span></span></a>
-            <a href="claude-code.html" class="mp-item"><span class="mp-ico"><img class="lg" src="assets/logos/claude-code.svg" alt="" width="16" height="16" loading="lazy"></span><span><span class="mp-t">Built with Claude Code</span><span class="mp-d">The agents behind every list.</span></span></a>
+            <a href="service-paid-media.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">03</span><span><span class="mp-t">Paid media</span><span class="mp-d">Ads that create inbound your SDRs can call.</span></span></a>
+            <a href="service-abm.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">04</span><span><span class="mp-t">Account-based marketing</span><span class="mp-d">Every channel on your named accounts.</span></span></a>
+            <a href="service-content.html" class="mp-item"><span class="mp-ico mono" style="font-size:12px">05</span><span><span class="mp-t">Content</span><span class="mp-d">Founder-led LinkedIn that warms the list.</span></span></a>
           </div>
           <div class="mp-col" style="display:flex">
-            <a href="#floor" class="mp-feature" style="flex:1">
-              <span class="chrome">live floor · dublin</span>
-              <span style="display:grid;gap:6px">
-                <span class="mini-row"><span class="avatar" style="width:24px;height:24px;font-size:11px">AM</span><span class="grow">Harbour Pay</span><span class="badge connected" style="height:20px;font-size:11px">Connected</span></span>
-                <span class="mini-row"><span class="avatar" style="width:24px;height:24px;font-size:11px">CR</span><span class="grow">Brightloop</span><span class="badge booked" style="height:20px;font-size:11px">Booked</span></span>
-              </span>
-              <span><span class="metric-s" style="display:block">30+</span><span class="ttl" style="display:block;margin-top:4px">SDRs on the phone today, from Dublin and London.</span></span>
-              <span class="go">Meet the floor <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></span>
+            <a href="service-sdrs.html#three-ways" class="mp-feature" style="flex:1">
+              <span class="chrome">sdrs on top</span>
+              <span style="display:grid;gap:6px"><span class="mini-row"><span class="avatar" style="width:24px;height:24px;font-size:11px">AM</span><span class="grow">Harbour Pay</span><span class="badge connected" style="height:20px;font-size:11px">Connected</span></span><span class="mini-row"><span class="avatar" style="width:24px;height:24px;font-size:11px">CR</span><span class="grow">Brightloop</span><span class="badge booked" style="height:20px;font-size:11px">Booked</span></span></span>
+              <span class="ttl">Three ways to run an SDR team in 2027</span>
+              <span class="go">See SDRs on top <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- HOW IT WORKS -->
-      <div class="mega-panel" id="mp-how" data-panel="how" role="region" aria-label="How it works">
-        <div class="mp" style="grid-template-columns: 310px 260px;">
-          <div class="mp-col">
-            <div class="mp-h"><span>accounts in, pipeline out</span></div>
-            <a href="#how" class="mp-layer"><span class="n">01</span>Right accounts<span class="chip">ICP map</span></a>
-            <a href="#how" class="mp-layer"><span class="n">02</span>Buying signals<span class="chip">Agents</span></a>
-            <a href="#how" class="mp-layer"><span class="n">03</span>Human outreach<span class="chip">SDRs</span></a>
-            <a href="#how" class="mp-layer"><span class="n">04</span>Qualified pipeline<span class="chip">CRM</span></a>
-            <div style="height:6px"></div>
-            <a href="#ninety" class="mp-item"><span class="mp-ico"><svg><use href="#i-flag"/></svg></span><span><span class="mp-t">The first 90 days</span><span class="mp-d">First play live by day 14.</span></span></a>
-          </div>
-          <div class="mp-col" style="display:flex">
-            <a href="#how" class="mp-feature" style="flex:1">
-              <span class="chrome">this week, one client</span>
-              <span style="display:grid;gap:8px">
-                <span class="mini-row"><span class="grow">accounts in your ICP</span><span class="data">2,400</span></span>
-                <span class="mini-row"><span class="grow">showing buying signals</span><span class="data">38</span></span>
-                <span class="mini-row"><span class="grow">calls by named SDRs</span><span class="data">112</span></span>
-                <span class="mini-row"><span class="grow">meetings booked</span><span class="badge booked" style="height:20px;font-size:11px">5</span></span>
-              </span>
-              <span class="go">See it run <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- RESULTS -->
       <div class="mega-panel" id="mp-results" data-panel="results" role="region" aria-label="Results">
         <div class="mp" style="grid-template-columns: 270px 330px;">
           <div class="mp-col">
             <div class="mp-h"><span>proof</span></div>
-            <a href="case-studies.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-case"/></svg></span><span><span class="mp-t">Case studies</span><span class="mp-d">The numbers, the team, the play.</span></span></a>
-            <a href="#voices" class="mp-item"><span class="mp-ico"><svg><use href="#i-users"/></svg></span><span><span class="mp-t">What clients say</span><span class="mp-d">In their own words.</span></span></a>
-            <a href="#results" class="mp-item"><span class="mp-ico"><svg><use href="#i-headset"/></svg></span><span><span class="mp-t">Call recordings</span><span class="mp-d">Hear a first call, with consent.</span></span></a>
-            <a href="#track" class="mp-item"><span class="mp-ico"><svg><use href="#i-chart"/></svg></span><span><span class="mp-t">Track record</span><span class="mp-d">50+ SDRs at peak, 5 markets.</span></span></a>
+            <a href="case-studies.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-case"/></svg></span><span><span class="mp-t">Case studies</span><span class="mp-d">Numbers from real programmes.</span></span></a>
+            <a href="case-studies.html#clients" class="mp-item"><span class="mp-ico"><svg><use href="#i-users"/></svg></span><span><span class="mp-t">Clients</span><span class="mp-d">Who we’ve worked with.</span></span></a>
+            <a href="case-studies.html#track" class="mp-item"><span class="mp-ico"><svg><use href="#i-chart"/></svg></span><span><span class="mp-t">Track record</span><span class="mp-d">5M+ emails, 700k+ calls.</span></span></a>
+            <a href="case-studies.html#recordings" class="mp-item"><span class="mp-ico"><svg><use href="#i-headset"/></svg></span><span><span class="mp-t">Call recordings</span><span class="mp-d">Hear how we sound.</span></span></a>
           </div>
           <div class="mp-col" style="display:flex">
             <a href="case-clevercards.html" class="mp-feature" style="flex:1">
-              <span style="display:flex;justify-content:space-between;align-items:center"><span class="chrome">featured case study</span><span class="chip">Fintech, IE</span></span>
-              <span><span style="display:block;font-weight:600;font-size:22px;line-height:28px;letter-spacing:-0.02em">CleverCards</span><span style="display:flex;gap:6px;margin-top:8px"><span class="chip">Outbound</span><span class="chip">SDRs on top</span></span></span>
-              <span><span class="metric" style="display:block">50+</span><span class="metric-label">SDRs at peak, for one client</span></span>
-              <span class="go">Read the case study <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></span>
+              <span style="display:flex;justify-content:space-between;align-items:center"><span class="chrome">featured case study</span><span class="chip">Fintech, Ireland</span></span>
+              <span><span style="display:block;font-weight:600;font-size:22px;line-height:28px;letter-spacing:-0.02em">CleverCards</span><span style="display:flex;gap:6px;margin-top:8px"><span class="chip">SDRs on top</span><span class="chip">Campaign</span></span></span>
+              <span><span class="metric" style="display:block">70+</span><span class="metric-label">person sales team at peak</span></span>
+              <span class="go">Read the story <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- PRICING -->
-      <div class="mega-panel" id="mp-pricing" data-panel="pricing" role="region" aria-label="Pricing">
-        <div class="mp" style="grid-template-columns: 320px 260px;">
+      <div class="mega-panel" id="mp-resources" data-panel="resources" role="region" aria-label="Resources">
+        <div class="mp" style="grid-template-columns: 300px 270px 250px;">
           <div class="mp-col">
-            <div class="mp-h"><span>three ways to start</span></div>
-            <a href="pricing.html#outbound" class="mp-tier">
-              <div class="row"><span class="name">Outbound</span><span class="price">from €3.5k/mo</span></div>
-              <div class="when">A steady flow of meetings from email and LinkedIn.</div>
-              <div class="stack" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-            </a>
-            <a href="pricing.html#outbound-sdrs" class="mp-tier">
-              <div class="row"><span class="name">Outbound + SDRs</span><span class="chip" style="height:22px;font-size:12px;padding:0 6px">most picked</span></div>
-              <div class="when">Named people calling the accounts that show intent.</div>
-              <div class="stack" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-            </a>
-            <a href="pricing.html#full-stack" class="mp-tier">
-              <div class="row"><span class="name">Full stack</span><span class="price">scoped on a call</span></div>
-              <div class="when">Every channel on one list, for new markets.</div>
-              <div class="stack" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-            </a>
+            <div class="mp-h"><span>tools</span></div>
+            <a href="tools.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-grid"/></svg></span><span><span class="mp-t">GTM tech stack 2027</span><span class="mp-d">153 tools, reviewed line by line.</span></span></a>
+            <a href="sdr-cost-calculator.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-chart"/></svg></span><span><span class="mp-t">SDR cost calculator</span><span class="mp-d">In-house, year one, in full.</span></span></a>
+            <a href="claude-code.html" class="mp-item"><span class="mp-ico"><img class="lg" src="assets/logos/claude-code.svg" alt="" width="16" height="16" loading="lazy"></span><span><span class="mp-t">Built with Claude Code</span><span class="mp-d">The agents behind every list.</span></span></a>
+            <a href="playbooks.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-book"/></svg></span><span><span class="mp-t">Playbooks</span><span class="mp-d">Plays we run every week.</span></span></a>
+          </div>
+          <div class="mp-col">
+            <div class="mp-h"><span>read</span></div>
+            <a href="blog.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-doc"/></svg></span><span><span class="mp-t">Blog</span><span class="mp-d">UK and Irish outbound.</span></span></a>
+            <a href="resources-free.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-flag"/></svg></span><span><span class="mp-t">Free resources</span><span class="mp-d">Playbooks, scripts, worksheets.</span></span></a>
+            <a href="newsletter.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-mail"/></svg></span><span><span class="mp-t">Newsletter</span><span class="mp-d">The Dial Tone, every Friday.</span></span></a>
+            <a href="uk-ireland.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-building"/></svg></span><span><span class="mp-t">UK &amp; Ireland entry guide</span><span class="mp-d">Test the market before you hire.</span></span></a>
           </div>
           <div class="mp-col" style="display:flex">
-            <a href="pricing.html#calculator" class="mp-feature" style="flex:1">
-              <span class="chrome">sdr cost calculator</span>
-              <span><span class="metric-label" style="display:block">2 in-house SDRs, Dublin, year one</span><span class="metric-s" style="display:block;margin-top:4px">€191,947</span></span>
-              <span class="caption">Salary, on-costs, tooling and a share of a team lead, before the first meeting.</span>
-              <span class="go">Run your numbers <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></span>
+            <a href="tools.html" class="mp-feature" style="flex:1">
+              <span class="chrome">gtm tech stack</span>
+              <span style="display:grid;gap:6px"><span class="mini-row"><span class="lg-tile"><img class="lg" src="assets/logos/instantly.png" alt="" width="16" height="16" loading="lazy"></span><span class="grow">Instantly</span><span class="data">4.5</span></span><span class="mini-row"><span class="lg-tile"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy"></span><span class="grow">HubSpot</span><span class="data">5</span></span></span>
+              <span><span class="metric" style="display:block">153</span><span class="metric-label">tools reviewed for 2027</span></span>
+              <span class="go">Read the review <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></span>
             </a>
           </div>
         </div>
-        <div class="mp-foot"><span>Month to month. No per-seat software to buy.</span><a href="pricing.html#terms">Read the terms <svg width="14" height="14"><use href="#i-arrow"/></svg></a></div>
       </div>
 
-      <!-- ABOUT -->
-      <div class="mega-panel" id="mp-about" data-panel="about" role="region" aria-label="About">
-        <div class="mp" style="grid-template-columns: 290px 230px 230px;">
+      <div class="mega-panel" id="mp-company" data-panel="company" role="region" aria-label="Company">
+        <div class="mp" style="grid-template-columns: 300px 280px;">
           <div class="mp-col">
             <div class="mp-h"><span>company</span></div>
-            <a href="about.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-building"/></svg></span><span><span class="mp-t">About NextGen</span><span class="mp-d">Operators, not a call centre.</span></span></a>
-            <a href="#floor" class="mp-item"><span class="mp-ico"><svg><use href="#i-users"/></svg></span><span><span class="mp-t">Who's on the phone</span><span class="mp-d">The SDRs and supervisors.</span></span></a>
-            <a href="uk-ireland.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-flag"/></svg></span><span><span class="mp-t">Entering the UK &amp; Ireland</span><span class="mp-d">For US and MENA teams.</span></span></a>
-            <a href="gdpr.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-shield"/></svg></span><span><span class="mp-t">GDPR &amp; PECR</span><span class="mp-d">How outreach stays compliant.</span></span></a>
+            <a href="about.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-building"/></svg></span><span><span class="mp-t">About</span><span class="mp-d">Software does the busywork. People talk.</span></span></a>
+            <a href="team.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-users"/></svg></span><span><span class="mp-t">Who’s on the phone</span><span class="mp-d">The SDRs and supervisors.</span></span></a>
+            <a href="careers.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-headset"/></svg></span><span><span class="mp-t">Careers</span><span class="mp-d">SDR roles in Ireland and the UK.</span></span></a>
+            <a href="contact.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-mail"/></svg></span><span><span class="mp-t">Contact</span><span class="mp-d">A reply within one business day.</span></span></a>
           </div>
-          <div class="mp-col">
-            <div class="mp-h"><span>resources</span></div>
-            <a href="tools.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-grid"/></svg></span><span><span class="mp-t">Tool directory</span><span class="mp-d">127 GTM tools.</span></span></a>
-            <a href="playbooks.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-book"/></svg></span><span><span class="mp-t">Playbooks</span><span class="mp-d">Plays, step by step.</span></span></a>
-            <a href="blog.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-doc"/></svg></span><span><span class="mp-t">Blog</span><span class="mp-d">UK and Irish outbound.</span></span></a>
-            <a href="newsletter.html" class="mp-item"><span class="mp-ico"><svg><use href="#i-mail"/></svg></span><span><span class="mp-t">Newsletter</span><span class="mp-d">One play a week.</span></span></a>
-          </div>
-          <div class="mp-col">
-            <div class="mp-h"><span>talk to us</span></div>
-            <div style="padding:4px 10px;display:grid;gap:16px">
-              <div><span class="mp-d">Email</span><a class="mp-t" href="mailto:luke@nextgenoutreach.io">luke@nextgenoutreach.io</a></div>
-              <div><span class="mp-d">Reply time</span><span class="mp-t">Within one business day</span></div>
-              <a href="careers.html" class="btn btn-ghost" style="justify-content:flex-start;font-size:14px"><span>We're hiring SDRs</span><svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
-            </div>
+          <div class="mp-col" style="display:flex">
+            <a href="careers.html" class="mp-feature" style="flex:1">
+              <span class="chrome">careers</span>
+              <span class="ttl">We’re hiring SDRs in Ireland and the UK</span>
+              <span class="caption">No list-building. A supervisor for every 10 SDRs. Remote.</span>
+              <span class="go">See open roles <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></span>
+            </a>
           </div>
         </div>
       </div>
+
     </div>
   </nav>
 </header>
@@ -234,26 +192,18 @@
   </div>
   <div class="msheet-body">
     <div class="macc"><button aria-expanded="false">Services<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button>
-      <div class="macc-panel"><div>
-        <a href="service-outbound.html">01 Automated outbound</a><a href="service-sdrs.html">02 SDRs on top</a><a href="service-paid-media.html">03 Paid media</a><a href="service-abm.html">04 Account-based marketing</a><a href="service-content.html">05 Content</a><a href="claude-code.html" class="last">Built with Claude Code</a>
-      </div></div>
+      <div class="macc-panel"><div><a href="services.html">The package</a><a href="service-outbound.html">01 Automated outbound</a><a href="service-sdrs.html">02 SDRs on top</a><a href="service-paid-media.html">03 Paid media</a><a href="service-abm.html">04 Account-based marketing</a><a href="service-content.html" class="last">05 Content</a></div></div>
     </div>
-    <!-- hidden for now
-    <div class="macc"><button aria-expanded="false">How it works<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button>
-      <div class="macc-panel"><div><a href="#how">Accounts to meetings <small>4 steps</small></a><a href="#ninety">The first 90 days</a><a href="pricing.html#calculator" class="last">SDR cost calculator</a></div></div>
-    </div>
-    -->
     <div class="macc"><button aria-expanded="false">Results<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button>
-      <div class="macc-panel"><div><a href="case-studies.html">Case studies</a><a href="#voices">What clients say</a><a href="#track" class="last">Track record</a></div></div>
+      <div class="macc-panel"><div><a href="case-studies.html">Case studies</a><a href="case-studies.html#clients">Clients</a><a href="case-studies.html#track">Track record</a><a href="case-studies.html#recordings" class="last">Call recordings</a></div></div>
     </div>
-    <!-- hidden for now
-    <div class="macc"><button aria-expanded="false">Pricing<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button>
-      <div class="macc-panel"><div><a href="pricing.html#outbound">Outbound <small>from €3.5k/mo</small></a><a href="pricing.html#outbound-sdrs">Outbound + SDRs <small>most picked</small></a><a href="pricing.html#full-stack">Full stack <small>scoped</small></a><a href="pricing.html#calculator" class="last">Run your numbers</a></div></div>
+    <div class="macc"><button aria-expanded="false">Resources<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button>
+      <div class="macc-panel"><div><a href="tools.html">GTM tech stack 2027</a><a href="sdr-cost-calculator.html">SDR cost calculator</a><a href="claude-code.html">Built with Claude Code</a><a href="playbooks.html">Playbooks</a><a href="blog.html">Blog</a><a href="resources-free.html">Free resources</a><a href="newsletter.html">Newsletter</a><a href="uk-ireland.html" class="last">UK &amp; Ireland entry guide</a></div></div>
     </div>
-    -->
-    <div class="macc"><button aria-expanded="false">About<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button>
-      <div class="macc-panel"><div><a href="about.html">About NextGen</a><a href="#floor">Who's on the phone</a><a href="uk-ireland.html">Entering the UK &amp; Ireland</a><a href="gdpr.html">GDPR &amp; PECR</a><a href="tools.html">Tool directory</a><a href="playbooks.html">Playbooks</a><a href="blog.html">Blog</a><a href="careers.html">Careers</a><a href="contact.html" class="last">Contact</a></div></div>
+    <div class="macc"><button aria-expanded="false">Company<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button>
+      <div class="macc-panel"><div><a href="about.html">About</a><a href="team.html">Who’s on the phone</a><a href="careers.html">Careers</a><a href="contact.html" class="last">Contact</a></div></div>
     </div>
+    <div class="macc"><a class="macc-link" href="pricing.html">Pricing</a></div>
   </div>
   <div class="msheet-foot">
     <a href="#book" class="btn btn-primary" data-close-sheet><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>Book a call</a>
@@ -262,18 +212,18 @@
 </div>
 
 <!-- /shell:top -->
-<main>
+<main id="main" tabindex="-1">
 
 <!-- 01 · Hero: centred, email capture, proof row, hero story stage -->
 <section class="hero lock-dark" id="top">
   <canvas class="fx-field fx-hero" data-fx="globe" aria-hidden="true"></canvas>
   <div class="wrap">
-    <span class="hero-pill fade-in" style="--d:0ms"><span class="live" aria-hidden="true"></span>Signal-led outbound for UK and Irish B2B</span>
+    <span class="hero-pill fade-in" style="--d:0ms"><span class="live" aria-hidden="true"></span>For B2B companies that need pipeline</span>
     <h1 class="display-xl">
       <span class="reveal-line"><span style="--d:80ms">The outbound team that actually</span></span>
       <span class="reveal-line"><span class="grad-text" style="--d:160ms">picks up the phone.</span></span>
     </h1>
-    <p class="lead fade-in" style="--d:320ms">Signals indicate readiness. SDRs make 60–80 calls daily, booking meetings directly in HubSpot. You manage all accounts, recordings, and reports.</p>
+    <p class="lead fade-in" style="--d:320ms">We find the accounts showing buying signals, reach them by email and LinkedIn, and put a named Ireland and UK-based SDR on the phone — all inside your HubSpot or Salesforce. You own everything.</p>
     <div class="fade-in" style="--d:420ms">
       <form class="capture" data-book-form novalidate>
         <label class="sr-only" for="hero-email">Work email</label>
@@ -281,23 +231,25 @@
         <button type="submit" class="btn btn-primary"><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i><span class="lbl">Book a call</span></button>
       </form>
       <a href="#book" class="btn btn-primary capture-m"><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>Book a call</a>
+      <a href="sdr-cost-calculator.html" class="btn btn-ghost hero-run"><span>Run the numbers</span><svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a>
       <p class="form-err" role="alert" aria-live="polite"></p>
-      <div class="form-meta"><span class="slot"><i></i>Next free call <b data-next-slot>Thu 10:30</b> Irish / UK time</span><span>30 minutes with an operator</span></div>
+      <div class="hero-proof"><span>No long contracts</span><span>First SDR live in ~14 days</span><span>You own the data and the code</span></div>
+      <div class="form-meta"><span class="slot"><i></i>Next free call <b data-next-slot>Thu 10:30</b> Irish / UK time</span></div>
     </div>
     <div class="proof-row fade-in" style="--d:520ms">
-      <div><span class="metric-s">30+</span><span class="metric-label">clients served</span></div>
-      <div><span class="metric-s">600k</span><span class="metric-label">calls made</span></div>
-      <div><span class="metric-s">5</span><span class="metric-label">markets covered</span></div>
+      <div><span class="metric-s">5M+</span><span class="metric-label">emails sent</span></div>
+      <div><span class="metric-s">700k+</span><span class="metric-label">cold calls made</span></div>
+      <div><span class="metric-s">70+</span><span class="metric-label">person sales team on one programme</span></div>
     </div>
 
     <div class="flow flow-home" data-flow="home" role="group" aria-label="A positive reply goes to Aoife, who calls and books a discovery meeting in HubSpot.">
       <div class="flow-head">Signal to meeting<span>Illustrative workflow</span></div>
       <div class="flow-body" aria-hidden="true">
-        <div><div class="flow-card flow-term" data-at="0"><div class="flow-label"><img src="assets/logos/claude-code.svg" alt="" width="18" height="18"> claude — nextgen-signals</div><div class="flow-prompt">&gt; <span data-type>find fintechs hiring SDRs in IE/UK</span></div><div data-at="1.19">✓ 212 job posts → 38 accounts → 11 tier A</div></div>
-<div class="flow-card" data-at="1.6"><div class="flow-label"><i class="flow-dot"></i> Buying signal <b>Tier A</b></div><strong data-signal>Harbour Pay is hiring 3 SDRs</strong><small data-place>Dublin · 2 days ago</small></div>
+        <div><div class="flow-card flow-term" data-at="0"><div class="flow-label"><img src="assets/logos/claude-code.svg" alt="" width="18" height="18"> claude — nextgen-signals</div><div class="flow-prompt">&gt; <span data-type>find fintechs hiring SDRs in IE/UK</span></div><div class="stream"><span data-at="1.19" data-src>✓ 212 job posts</span><span data-at="1.33"> → 38 accounts</span><span data-at="1.47"> → 11 tier A</span></div></div>
+<div class="flow-card" data-at="1.6"><div class="flow-label"><i class="flow-dot"></i> Buying signal <b>Tier A</b></div><strong data-signal>Harbour Pay is hiring 3 SDRs</strong><small data-place>Ireland · 2 days ago</small></div>
 <div class="flow-card flow-enrich" data-at="2.6"><div class="flow-label">Contact enriched</div><span data-at="2.66" data-person>Mae · Head of Sales</span> <b data-at="2.72">Email ✓ Verified</b> <b data-at="2.78">Mobile ✓</b></div>
 <div class="flow-card flow-reply" data-at="4"><div class="flow-label">Re: your SDR ramp <b data-at="4.65">Positive reply</b></div>“Interested, can you call me Thursday?”</div>
-</div><div><div class="flow-card flow-call" data-at="5.4"><div class="flow-label"><img src="assets/logos/aircall.png" alt="" width="18" height="18"> Aircall <b data-status>Meeting booked</b></div><div class="flow-agent"><img src="assets/people/sdr-1.jpg" width="54" height="54" alt=""><div>Aoife M.<small>SDR · Dublin</small></div><strong data-clock>04:12</strong></div><div class="flow-wave"></div></div>
+</div><div><div class="flow-card flow-call" data-at="5.4"><div class="flow-label"><img src="assets/logos/aircall.png" alt="" width="18" height="18"> Aircall <b data-status>Meeting booked</b></div><div class="flow-agent"><img src="assets/people/sdr-1.jpg" width="54" height="54" alt=""><div>Aoife M.<small>SDR · Ireland</small></div><strong data-clock>04:12</strong></div><div class="flow-wave"></div></div>
 <div class="flow-card flow-win" data-at="7.6"><div class="flow-label"><img src="assets/logos/hubspot.svg" alt="" width="18" height="18"> HubSpot · Calendar</div><strong>Discovery call · Thu 10:30</strong><small><span data-account>Harbour Pay</span> · Owner: your AE</small></div>
 <div class="flow-card flow-alert" data-at="8.15"><div class="flow-label"><img src="assets/logos/slack.svg" alt="" width="18" height="18"> Slack · #wins</div>Meeting booked by Aoife</div>
 </div>
@@ -305,22 +257,28 @@
     </div>
     <div class="hero-logos fade-in" id="logos" style="--d:600ms">
       <div class="logo-grid">
-        <a href="case-clevercards.html" class="logo-cell has-case"><span class="wm">CleverCards</span><span class="stat"><b>50+ SDRs</b><span>at peak</span></span></a>
+        <a href="case-clevercards.html" class="logo-cell has-case"><span class="wm">CleverCards</span><span class="stat"><b>70+ person sales team</b><span>at peak, renewed for 2026</span></span></a>
         <div class="logo-cell"><span class="wm" style="font-weight:700;letter-spacing:.02em">VIATEL</span></div>
-        <div class="logo-cell"><span class="wm" style="font-weight:500">boardclic</span></div>
-        <div class="logo-cell"><span class="wm" style="font-weight:400;letter-spacing:.12em">MINERVA</span></div>
-        <div class="logo-cell"><span class="wm">Connext</span></div>
-        <div class="logo-cell"><span class="wm" style="font-weight:700">blee</span></div>
-        <div class="logo-cell"><span class="wm" style="font-weight:500">CPD Store</span></div>
+        <div class="logo-cell"><span class="wm" style="font-weight:500">BoardClic</span></div>
         <div class="logo-cell"><span class="wm" style="font-weight:500">ERS Genomics</span></div>
+        <div class="logo-cell"><span class="wm">Connext Partners</span></div>
+        <div class="logo-cell"><span class="wm" style="font-weight:400;letter-spacing:.12em">MINERVA</span></div>
+        <div class="logo-cell"><span class="wm" style="font-weight:700">IHG</span></div>
+        <div class="logo-cell"><span class="wm" style="font-weight:500">NerdWallet</span></div>
       </div>
-      <div class="logo-caption caption"><span>Trusted by teams in fintech, telecoms, genomics and M&amp;A</span><span>Hover a marked logo for the result</span></div>
+      <div class="logo-caption caption"><span>Trusted by revenue teams in fintech, telecoms, genomics, board software and M&amp;A</span><span>Hover a marked logo for the result</span></div>
     </div>
 
   </div>
 </section>
 
-<!-- 02 · Logo and proof bar + testimonial cards -->
+<!-- 03 · Three metric cards (client quotes go here once approved) -->
+<section class="sec" id="proof">
+  <div class="wrap">
+    <h2 class="sr-only">Results so far</h2>
+<div class="cards trio"><a class="lcard rv" style="--d:0ms" href="case-clevercards.html"><span class="metric">70+</span><h3 class="h4">person sales team at peak</h3><p>Fintech, Ireland</p><span class="go">Read the story <svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></span></a><a class="lcard rv" style="--d:60ms" href="case-ihg-nerdwallet.html"><span class="metric">$400k+</span><h3 class="h4">closed-won</h3><p>IHG and NerdWallet programme, US to Europe</p><span class="go">Read the story <svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></span></a><a class="lcard rv" style="--d:120ms" href="case-ai-compliance.html"><span class="metric">£150k</span><h3 class="h4">TCV in 90 days</h3><p>AI compliance SaaS, UK</p><span class="go">Read the story <svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></span></a></div>
+  </div>
+</section>
 
 <!-- 03 · The problem -->
 <section class="sec lock-light" id="why">
@@ -335,54 +293,50 @@
       <div class="dial-rail" aria-hidden="true"><span class="track"><i data-dial-dot></i></span><span class="count"><b data-dial-n>01</b> / 03</span></div>
       <div class="pa">
         <div class="pa-row rv">
-          <div class="pain-col"><svg class="st-ico pain-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><path d="M32 4v56"/><path d="M23 11l9 7 9-7M23 53l9-7 9 7"/></g><g class="ip" style="--i:1"><path d="M7.8 18l48.4 28M56.2 18L7.8 46"/></g></svg><span class="pain">Lists are cold</span></div>
+          <div class="pain-col"><svg class="st-ico pain-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><path d="M32 4v56"/><path d="M23 11l9 7 9-7M23 53l9-7 9 7"/></g><g class="ip" style="--i:1"><path d="M7.8 18l48.4 28M56.2 18L7.8 46"/></g></svg><span class="pain-t"><span class="pain">The list is cold</span><span class="like">A bought list, the same 5,000 contacts every agency is mailing, no reason to talk to you this month</span></span></div>
           <span class="to" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow"/></svg></span>
-          <svg class="st-ico ans-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><circle cx="32" cy="32" r="4"/></g><g class="ip" style="--i:1"><path d="M20 44a17 17 0 0 1 0-24M44 20a17 17 0 0 1 0 24"/></g><g class="ip" style="--i:2"><path d="M11 53a30 30 0 0 1 0-42M53 11a30 30 0 0 1 0 42"/></g></svg><div class="ans"><h3 class="h3">Signals <span class="badge signal">signal</span></h3><p>Funding, hiring and leadership changes surface the accounts with a reason to buy this week, not last quarter.</p></div>
+          <svg class="st-ico ans-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><circle cx="32" cy="32" r="4"/></g><g class="ip" style="--i:1"><path d="M20 44a17 17 0 0 1 0-24M44 20a17 17 0 0 1 0 24"/></g><g class="ip" style="--i:2"><path d="M11 53a30 30 0 0 1 0-42M53 11a30 30 0 0 1 0 42"/></g></svg><div class="ans"><h3 class="h3">Signals <span class="badge signal">signal</span></h3><p>We start from accounts that are hiring, raising, switching tools or changing leaders this week, so every touch has a reason.</p></div>
         </div>
         <div class="pa-row rv">
-          <div class="pain-col"><svg class="st-ico pain-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><path d="M60 30V18a6 6 0 0 0-6-6H10a6 6 0 0 0-6 6v28a6 6 0 0 0 6 6h24M6 16l26 19 26-19"/></g><g class="ip" style="--i:1"><path d="M45 45l13 13M58 45L45 58"/></g></svg><span class="pain">Email alone is ignored</span></div>
+          <div class="pain-col"><svg class="st-ico pain-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><path d="M60 30V18a6 6 0 0 0-6-6H10a6 6 0 0 0-6 6v28a6 6 0 0 0 6 6h24M6 16l26 19 26-19"/></g><g class="ip" style="--i:1"><path d="M45 45l13 13M58 45L45 58"/></g></svg><span class="pain-t"><span class="pain">Email alone gets ignored</span><span class="like">Reply rates under 1%, warm replies sitting in an inbox for two days, nobody calling the people who opened</span></span></div>
           <span class="to" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow"/></svg></span>
-          <svg class="st-ico ans-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><path transform="scale(2.66667)" stroke-width="1.5" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g><g class="ip" style="--i:1"><path transform="scale(2.66667)" stroke-width="1.5" d="M14.05 6A5 5 0 0 1 18 10"/></g><g class="ip" style="--i:2"><path transform="scale(2.66667)" stroke-width="1.5" d="M14.05 2a9 9 0 0 1 8 7.94"/></g></svg><div class="ans"><h3 class="h3">Humans on the phone <span class="badge connected">Connected</span></h3><p>Named SDRs call the accounts that open, click or show intent. 60 to 80 dials a day each, every call recorded.</p></div>
+          <svg class="st-ico ans-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><path transform="scale(2.66667)" stroke-width="1.5" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g><g class="ip" style="--i:1"><path transform="scale(2.66667)" stroke-width="1.5" d="M14.05 6A5 5 0 0 1 18 10"/></g><g class="ip" style="--i:2"><path transform="scale(2.66667)" stroke-width="1.5" d="M14.05 2a9 9 0 0 1 8 7.94"/></g></svg><div class="ans"><h3 class="h3">Humans on the phone <span class="badge connected">Connected</span></h3><p>A named SDR calls the warm accounts within minutes of a reply, with the brief and the number in front of them.</p></div>
         </div>
         <div class="pa-row rv">
-          <div class="pain-col"><svg class="st-ico pain-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><rect x="4" y="6" width="56" height="42" rx="6"/><path d="M22 58h20M32 48v10"/></g><g class="ip" style="--i:1"><path d="M18 36v-8M32 36V18M46 36V26"/></g></svg><span class="pain">Agencies hide behind dashboards</span></div>
+          <div class="pain-col"><svg class="st-ico pain-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><rect x="4" y="6" width="56" height="42" rx="6"/><path d="M22 58h20M32 48v10"/></g><g class="ip" style="--i:1"><path d="M18 36v-8M32 36V18M46 36V26"/></g></svg><span class="pain-t"><span class="pain">You can’t see the work</span><span class="like">A monthly PDF, a dashboard you can’t check, call notes nobody shares</span></span></div>
           <span class="to" aria-hidden="true"><svg width="16" height="16"><use href="#i-arrow"/></svg></span>
-          <svg class="st-ico ans-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><rect x="4" y="8" width="56" height="48" rx="8"/></g><g class="ip" style="--i:1"><path d="M4 23h56"/></g><g class="ip" style="--i:2"><path d="M20 40l8 8 16-16"/></g></svg><div class="ans"><h3 class="h3">Inside your CRM <span class="badge booked">Meeting booked</span></h3><p>Every touch, note and booked meeting lands in your <span class="lg-word"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy">HubSpot</span> or <span class="lg-word"><img class="lg" src="assets/logos/salesforce.svg" alt="" width="16" height="16" loading="lazy">Salesforce</span> and your <span class="lg-word"><img class="lg" src="assets/logos/slack.svg" alt="" width="16" height="16" loading="lazy">Slack</span>. You keep the data.</p></div>
+          <svg class="st-ico ans-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><rect x="4" y="8" width="56" height="48" rx="8"/></g><g class="ip" style="--i:1"><path d="M4 23h56"/></g><g class="ip" style="--i:2"><path d="M20 40l8 8 16-16"/></g></svg><div class="ans"><h3 class="h3">Inside your CRM <span class="badge booked">Meeting booked</span></h3><p>Every email, call, recording and meeting lands in your <span class="lg-word"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy">HubSpot</span> or <span class="lg-word"><img class="lg" src="assets/logos/salesforce.svg" alt="" width="16" height="16" loading="lazy">Salesforce</span>, live. You own all of it.</p></div>
         </div>
       </div>
       <div class="pa-stats">
-      <div class="metric-tile rv"><svg class="st-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><rect x="6" y="10" width="52" height="48" rx="8"/><path d="M6 26h52M20 4v12M44 4v12"/></g><g class="ip" style="--i:1"><path d="M32 35v9h8"/></g></svg><span class="metric-s">6–9 mo</span><span class="metric-label">to hire and ramp an in-house SDR team</span></div>
-      <div class="metric-tile rv" style="--d:60ms"><svg class="st-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><circle cx="32" cy="32" r="28"/></g><g class="ip" style="--i:1"><path d="M42 22.5a13 13 0 1 0 0 19M17 28h17M17 36h17"/></g></svg><span class="metric-s">€100–200k</span><span class="metric-label">a year for a small team, before the first meeting</span></div>
-      <div class="metric-tile rv" style="--d:120ms"><svg class="st-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><path d="M26 58H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6h14"/></g><g class="ip" style="--i:1"><path d="M24 32h34M45 19l13 13-13 13"/></g></svg><span class="metric-s">39%</span><span class="metric-label">average yearly SDR attrition (Bridge Group, 2018)</span></div>
+      <div class="metric-tile rv"><svg class="st-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><rect x="6" y="10" width="52" height="48" rx="8"/><path d="M6 26h52M20 4v12M44 4v12"/></g><g class="ip" style="--i:1"><path d="M32 35v9h8"/></g></svg><span class="metric-s">6–9 mo</span><span class="metric-label">to recruit, ramp and know if a hire works</span></div>
+      <div class="metric-tile rv" style="--d:60ms"><svg class="st-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><circle cx="32" cy="32" r="28"/></g><g class="ip" style="--i:1"><path d="M42 22.5a13 13 0 1 0 0 19M17 28h17M17 36h17"/></g></svg><span class="metric-s">€100–200k</span><span class="metric-label">a year for a small in-house team once tools, data and management are counted</span></div>
+      <div class="metric-tile rv" style="--d:120ms"><svg class="st-ico" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><g class="ip" style="--i:0"><path d="M26 58H12a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6h14"/></g><g class="ip" style="--i:1"><path d="M24 32h34M45 19l13 13-13 13"/></g></svg><span class="metric-s">~1 in 3</span><span class="metric-label"><span class="tbc" title="2025–26 source to be confirmed">SDRs leave each year</span></span></div>
       </div>
       </div>
      </div>
     </div>
 
-    <div class="cmp-wrap rv">
-      <div class="sec-head" style="margin-bottom:var(--space-6)">
-        <h3 class="h3">The honest comparison</h3>
-        <p class="muted">For buyers weighing their options. We'd rather you pick the right one.</p>
-      </div>
-      <div class="compare-set">
-        <article><h3 class="h4">In-house SDRs</h3><p>✓ Your own team</p><p>× 6–9 months to ramp</p></article>
-        <article><h3 class="h4">AI only</h3><p>✓ Fast research</p><p>× No one to make the call</p></article>
-        <article><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" rx="14" pathLength="1"/></svg><span class="promise">Meetings inside 30 days</span><h3 class="h4">NextGen</h3><p>✓ Signal-led research</p><p>✓ Named SDRs on the phone</p></article>
-      </div>
-      <div class="cmp-scroll">
-        <table class="cmp">
-          <thead><tr><th scope="col"></th><th scope="col" class="us">NextGen</th><th scope="col">In-house SDRs</th><th scope="col">AI SDR tool</th><th scope="col">Lead gen agency</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Humans on the phone</th><td class="us"><span class="y">Trained SDRs, named</span></td><td><span class="y">Yes, once hired</span></td><td><span class="n2">No</span></td><td><span class="m">Sometimes</span></td></tr>
-            <tr><th scope="row">AI and signal layer</th><td class="us"><span class="y">Built in, yours to keep</span></td><td><span class="n2">You build it</span></td><td><span class="y">Yes</span></td><td><span class="m">Varies</span></td></tr>
-            <tr><th scope="row">Time to first meeting</th><td class="us"><span class="y">~14 days</span></td><td><span class="n2">6–9 months</span></td><td><span class="m">Weeks</span></td><td><span class="m">4–8 weeks</span></td></tr>
-            <tr><th scope="row">Call QA and supervisors</th><td class="us"><span class="y">4 supervisors live</span></td><td><span class="m">If you hire them</span></td><td><span class="n2">No</span></td><td><span class="m">Rarely</span></td></tr>
-            <tr><th scope="row">Terms</th><td class="us"><span class="y">Month to month after ramp</span></td><td><span class="n2">Employment contracts</span></td><td><span class="m">Annual seats</span></td><td><span class="m">Retainers</span></td></tr>
-            <tr><th scope="row">Works in your CRM</th><td class="us"><span class="y">HubSpot, Salesforce, Slack <span class="lg-set"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy"><img class="lg" src="assets/logos/salesforce.svg" alt="" width="16" height="16" loading="lazy"><img class="lg" src="assets/logos/slack.svg" alt="" width="16" height="16" loading="lazy"></span></span></td><td><span class="y">Yes</span></td><td><span class="m">Partly</span></td><td><span class="n2">Their dashboard</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <div class="acts-row center rv"><a href="#book" class="btn btn-primary"><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>Book a call</a></div>
+  </div>
+</section>
+
+<!-- 05 · Three ways to run an SDR team -->
+<section class="sec" id="three-ways">
+  <div class="wrap">
+<div class="sec-head rv"><h2 class="h2 split">There are three ways to run an SDR team. <em>Only one has new SDRs booking meetings inside 30 days.</em></h2></div>
+<div class="compare-set ways"><article><h3 class="h4">Old school</h3><div class="cw"><span>Who builds the list</span><b>The SDR, by hand</b></div><div class="cw"><span>Who sends</span><b>The SDR</b></div><div class="cw"><span>Who reads replies</span><b>Whoever checks the inbox</b></div><div class="cw"><span>Who picks up the phone</span><b>The SDR, after half a day of admin</b></div><div class="cw"><span>Time until you know it works</span><b>~3 months per hire</b></div></article><article><h3 class="h4">AI-only</h3><div class="cw"><span>Who builds the list</span><b>Software</b></div><div class="cw"><span>Who sends</span><b>Software</b></div><div class="cw"><span>Who reads replies</span><b>A bot, or nobody</b></div><div class="cw"><span>Who picks up the phone</span><b>Nobody</b></div><div class="cw"><span>Time until you know it works</span><b>Weeks of sends, few meetings</b></div></article><article><svg aria-hidden="true" width="100%" height="100%"><rect width="100%" height="100%" rx="14" pathLength="1"/></svg><span class="promise">Meetings inside 30 days</span><h3 class="h4">NextGen</h3><div class="cw"><span>Who builds the list</span><b>Our signal engine</b></div><div class="cw"><span>Who sends</span><b>Our infrastructure, 600k+ emails a month</b></div><div class="cw"><span>Who reads replies</span><b>An agent sorts them in minutes, then routes warm ones to an SDR</b></div><div class="cw"><span>Who picks up the phone</span><b>A named SDR, all day</b></div><div class="cw"><span>Time until you know it works</span><b>First SDR live in ~14 days</b></div></article></div>
+      <p class="lead ways-line rv">The machine builds the list, sends, and reads every reply. The SDR gets the warm reply, the brief and the number. Their whole day is conversations.</p>
+<div class="acts-row rv"><a href="service-sdrs.html" class="btn btn-ghost"><span>See how SDRs on top works</span><svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- 06 · Cost of hiring vs NextGen -->
+<section class="sec lock-light" id="compare">
+  <div class="wrap">
+<div class="sec-head rv"><h2 class="h2 split">Hiring two SDRs costs more than their salaries.</h2></div>
+<div class="cmp-scroll rv"><table class="cmp"><thead><tr><th scope="col"></th><th scope="col" class="us">NextGen</th><th scope="col">In-house SDRs</th><th scope="col">AI SDR tools</th><th scope="col">Lead-gen agencies</th></tr></thead><tbody><tr><th scope="row">Humans on the phone</th><td class="us"><span class="y">Yes, named</span></td><td><span class="y">Yes</span></td><td><span class="n2">No</span></td><td><span class="m">Sometimes</span></td></tr><tr><th scope="row">Signal and AI layer</th><td class="us"><span class="y">Built in</span></td><td>You buy it</td><td><span class="y">Yes</span></td><td><span class="m">Rarely</span></td></tr><tr><th scope="row">Time to first meeting</th><td class="us"><span class="y">~14 days</span></td><td>3–6 months</td><td>4–8 weeks</td><td>4–6 weeks</td></tr><tr><th scope="row">Quality control</th><td class="us"><span class="y">Supervisor per 10 SDRs, call recordings</span></td><td>Your manager</td><td><span class="n2">None</span></td><td><span class="m">Varies</span></td></tr><tr><th scope="row">Works in your CRM</th><td class="us"><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="m">Partly</span></td><td><span class="m">Often their own portal</span></td></tr><tr><th scope="row">Who owns the data</th><td class="us"><span class="y">You</span></td><td><span class="y">You</span></td><td>The vendor</td><td><span class="m">Often the agency</span></td></tr><tr><th scope="row">Terms</th><td class="us"><span class="y">Monthly after ramp</span></td><td>Employment contracts</td><td>Annual seats</td><td>6–12 months typical</td></tr></tbody></table></div>
+<div class="acts-row rv"><a href="sdr-cost-calculator.html" class="btn btn-ghost"><span>Run your own numbers</span><svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -397,7 +351,7 @@
         </div>
 
         <p class="caption">Illustrative week for one client</p>
-        <div class="fn-stage" role="img" aria-label="2,400 accounts are filtered by buying signals to 380, SDRs make 112 calls, and 5 meetings land in HubSpot this week.">
+        <div class="fn-stage" role="img" aria-label="2,400 accounts are filtered by buying signals to 380, SDRs make 112 dials today, and 5 meetings are booked.">
           <svg class="fn-wires" data-fn-wires aria-hidden="true"></svg>
           <div class="fn-zone">
             <div class="fn-count k0" aria-hidden="true"><b data-c="0">2,400</b></div>
@@ -406,20 +360,20 @@
           </div>
           <div class="fn-zone">
             <div class="fn-count k1" aria-hidden="true"><b data-c="1">380</b></div>
-            <span class="chrome"><span class="sig">signals · this week</span></span>
-            <div class="fn-sig" data-sig><div><span class="chrome sig">funding</span><b>Fintech, Dublin</b></div><span class="data">Series A</span></div>
-            <div class="fn-sig" data-sig><div><span class="chrome sig">hiring</span><b>Insurtech, London</b></div><span class="data">3 SDRs</span></div>
-            <div class="fn-sig" data-sig><div><span class="chrome sig">leadership</span><b>Payments, Cork</b></div><span class="data">New VP</span></div>
-            <div class="fn-sig" data-sig><div><span class="chrome sig">intent</span><b>RegTech, Leeds</b></div><span class="data">Pricing</span></div>
-            <div class="fn-sig" data-sig><div><span class="chrome sig">hiring</span><b>HR SaaS, Galway</b></div><span class="data">2 AEs</span></div>
+            <span class="chrome"><span class="sig">signals · this month</span></span>
+            <div class="fn-sig" data-sig><div><span class="chrome sig">funding</span><b>Fintech, Ireland</b></div><span class="data">Series A</span></div>
+            <div class="fn-sig" data-sig><div><span class="chrome sig">hiring</span><b>Insurtech, UK</b></div><span class="data">3 SDRs</span></div>
+            <div class="fn-sig" data-sig><div><span class="chrome sig">leadership</span><b>Payments, Ireland</b></div><span class="data">New VP</span></div>
+            <div class="fn-sig" data-sig><div><span class="chrome sig">intent</span><b>RegTech, UK</b></div><span class="data">Pricing</span></div>
+            <div class="fn-sig" data-sig><div><span class="chrome sig">hiring</span><b>HR SaaS, Ireland</b></div><span class="data">2 AEs</span></div>
           </div>
           <div class="fn-zone">
             <div class="fn-count k2" aria-hidden="true"><b data-c="2">112</b></div>
-            <span class="chrome"><span class="live">sdr floor · dublin</span></span>
-            <div class="call-row fn-call" data-call><span class="avatar">AM</span><span class="who"><b>Fintech, Dublin</b><span>Aoife M. · Head of Sales</span></span><span class="badge neutral" data-badge>Dialling</span></div>
-            <div class="call-row fn-call" data-call><span class="avatar">CR</span><span class="who"><b>Insurtech, London</b><span>Callum R. · CRO</span></span><span class="badge neutral" data-badge>Dialling</span></div>
-            <div class="call-row fn-call" data-call><span class="avatar">NK</span><span class="who"><b>Payments, Cork</b><span>Niamh K. · VP Sales</span></span><span class="badge neutral" data-badge>Dialling</span></div>
-            <div class="call-row fn-call" data-call><span class="avatar">CD</span><span class="who"><b>RegTech, Leeds</b><span>Ciarán D. · COO</span></span><span class="badge neutral" data-badge>Dialling</span></div>
+            <span class="chrome"><span class="live">sdr floor · ireland &amp; uk</span></span>
+            <div class="call-row fn-call" data-call><span class="avatar">AM</span><span class="who"><b>Fintech, Ireland</b><span>Aoife M. · Head of Sales</span></span><span class="badge neutral" data-badge>Dialling</span></div>
+            <div class="call-row fn-call" data-call><span class="avatar">CR</span><span class="who"><b>Insurtech, UK</b><span>Callum R. · CRO</span></span><span class="badge neutral" data-badge>Dialling</span></div>
+            <div class="call-row fn-call" data-call><span class="avatar">NK</span><span class="who"><b>Payments, Ireland</b><span>Niamh K. · VP Sales</span></span><span class="badge neutral" data-badge>Dialling</span></div>
+            <div class="call-row fn-call" data-call><span class="avatar">CD</span><span class="who"><b>RegTech, UK</b><span>Ciarán D. · COO</span></span><span class="badge neutral" data-badge>Dialling</span></div>
           </div>
           <div class="fn-zone">
             <div class="fn-count k3" aria-hidden="true"><b data-c="3">5</b></div>
@@ -430,11 +384,11 @@
               <div class="big" data-big>5</div>
               <div class="metric-label">this week, in your calendar</div>
               <ul>
-                <li data-mtg><b>Fintech, Dublin</b><span class="data">Thu 10:00</span></li>
-                <li data-mtg><b>Payments, Cork</b><span class="data">Thu 14:30</span></li>
-                <li data-mtg><b>Insurtech, London</b><span class="data">Fri 09:30</span></li>
-                <li data-mtg><b>RegTech, Leeds</b><span class="data">Mon 11:00</span></li>
-                <li data-mtg><b>HR SaaS, Galway</b><span class="data">Tue 15:00</span></li>
+                <li data-mtg><b>Fintech, Ireland</b><span class="data">Thu 10:00</span></li>
+                <li data-mtg><b>Payments, Ireland</b><span class="data">Thu 14:30</span></li>
+                <li data-mtg><b>Insurtech, UK</b><span class="data">Fri 09:30</span></li>
+                <li data-mtg><b>RegTech, UK</b><span class="data">Mon 11:00</span></li>
+                <li data-mtg><b>HR SaaS, Ireland</b><span class="data">Tue 15:00</span></li>
               </ul>
             </div>
           </div>
@@ -442,10 +396,6 @@
         </div>
 
         <div class="steps">
-          <div class="step" data-step="0"><span class="n">01</span><h3 class="h4">Right accounts</h3><p>We map and rank the accounts worth selling to, and find the buyers at each one.</p></div>
-          <div class="step" data-step="1"><span class="n">02</span><h3 class="h4">Buying signals</h3><p>Our agents watch for funding, hiring and leadership changes, and score every account.</p></div>
-          <div class="step" data-step="2"><span class="n">03</span><h3 class="h4">Human outreach</h3><p>A named SDR checks the list, then emails, messages and calls the people who matter.</p></div>
-          <div class="step" data-step="3"><span class="n">04</span><h3 class="h4">Qualified pipeline</h3><p>Meetings land in your calendar and CRM, attributed to the channel that earned them.</p></div>
         </div>
         <button class="btn btn-secondary btn-s fn-replay" data-fn-replay><svg width="14" height="14"><use href="#i-replay"/></svg>Play it again</button>
       </div>
@@ -457,12 +407,14 @@
       <div class="hub-head">
         <div class="sec-head" style="margin:0">
           <span class="eyebrow">inside your stack</span>
-          <h3 class="h3">Your tools in, pipeline out. Nothing lives in our dashboard.</h3>
+          <h3 class="h3">We work in your tools, not ours.</h3><p class="muted">HubSpot or Salesforce stays your system of record. We plug in your dialler, inbox and Slack, and leave everything behind when we’re done.</p>
         </div>
         <div class="hub-legend" aria-hidden="true"><span><i style="background:var(--amber)"></i>Signals</span><span><i style="background:var(--blue)"></i>Live calls</span><span><i style="background:var(--aqua)"></i>Booked</span></div>
       </div>
       <div class="hub-frame ticks" data-hub role="img" aria-label="HubSpot, Salesforce, LinkedIn and Clay feed the NextGen engine, which sends work to the call queue and sequences, and books meetings into your calendar and Slack."></div>
+      <div class="partners rv"><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy"></span>HubSpot</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/salesforce.svg" alt="" width="16" height="16" loading="lazy"></span>Salesforce</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/slack.svg" alt="" width="16" height="16" loading="lazy"></span>Slack</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/aircall.png" alt="" width="16" height="16" loading="lazy"></span>Aircall</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy"></span>LinkedIn</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/google.svg" alt="" width="16" height="16" loading="lazy"></span>Google Ads</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/instantly.png" alt="" width="16" height="16" loading="lazy"></span>Instantly</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/claude.svg" alt="" width="16" height="16" loading="lazy"></span>Claude</span></div>
     </div>
+    <div class="acts-row center rv"><a href="#book" class="btn btn-primary"><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>Book a call</a></div>
   </div>
 </section>
 
@@ -471,33 +423,32 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">the package</span>
-      <h2 class="h2 split">One package. <em>Start with one layer.</em></h2>
-      <p class="lead">Automated outbound is the base. Each layer on top uses the same account list, the same team and the same report.</p>
+      <h2 class="h2 split">One account list. Five layers. <em>Start with one.</em></h2>
     </div>
     <div class="tiers">
       <article class="tier-card rv">
         <div class="top"><h3 class="h4">Outbound</h3><span class="chip">Retainer</span></div>
-        <p class="sit">You need a steady flow of booked meetings and don't want to build the machine.</p>
+        <p class="sit">Signal-led email and LinkedIn.</p>
         <div class="stack" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
         <ul><li>Signal-led account lists</li><li><span>Email and <span class="lg-word"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy">LinkedIn</span> sequences</span></li><li>Reply agent, human approved</li></ul>
         <p class="price">from <b>€3.5k</b> a month</p>
-        <a href="#book" class="btn btn-secondary">Start with Outbound</a>
+        <a href="service-outbound.html" class="btn btn-secondary">See outbound</a>
       </article>
       <article class="tier-card feat rv" style="--d:60ms">
         <div class="top"><h3 class="h4">Outbound + SDRs</h3><span class="chip strong">Most picked</span></div>
-        <p class="sit">You want named people calling the accounts that show intent.</p>
+        <p class="sit">Everything in Outbound, plus named SDRs calling every warm account.</p>
         <div class="stack" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-        <ul><li>Everything in Outbound</li><li>Dedicated SDRs from Dublin or London</li><li>Supervisor QA on every call</li></ul>
-        <p class="price">Priced per SDR</p>
-        <a href="#book" class="btn btn-primary"><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>Talk about SDRs</a>
+        <ul><li>Everything in Outbound</li><li>Named SDRs, Ireland and UK-based</li><li>A supervisor for every 10 SDRs</li></ul>
+        <p class="price">Scoped on a call</p>
+        <a href="service-sdrs.html" class="btn btn-primary"><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>See SDRs on top</a>
       </article>
       <article class="tier-card alt rv" style="--d:120ms">
-        <div class="top"><h3 class="h4">Full stack</h3><span class="chip">Retainer + sprints</span></div>
-        <p class="sit">You're entering new markets and want every channel working one list.</p>
-        <div class="stack" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-        <ul><li>Outbound and SDRs</li><li>Paid media and ABM sprints</li><li>Content that sales can use</li></ul>
+        <div class="top"><h3 class="h4">Full stack</h3><span class="chip">All channels</span></div>
+        <p class="sit">Outbound, SDRs and paid media on one list, with ABM and content as add-ons.</p>
+        <div class="stack" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <ul><li>Outbound and SDRs</li><li>LinkedIn and Google ads</li><li>ABM and content as add-ons</li></ul>
         <p class="price">Scoped on a call</p>
-        <a href="#book" class="btn btn-secondary">Scope the full stack</a>
+        <a href="services.html" class="btn btn-secondary">See the package</a>
       </article>
     </div>
 
@@ -505,36 +456,36 @@
       <div class="layer-tabs" role="tablist" aria-label="The five layers">
         <span class="layer-ind" aria-hidden="true"></span>
         <button class="layer-tab" role="tab" aria-selected="true" aria-controls="lp-1" id="lt-1"><span class="n">01</span><span><b>Automated outbound</b><small>Retainer</small></span></button>
-        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-2" id="lt-2" tabindex="-1"><span class="n">02</span><span><b>SDRs on top</b><small>Retainer</small></span></button>
-        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-3" id="lt-3" tabindex="-1"><span class="n">03</span><span><b>Paid media</b><small>Campaign</small></span></button>
+        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-2" id="lt-2" tabindex="-1"><span class="n">02</span><span><b>SDRs on top</b><small>Retainer or campaign</small></span></button>
+        <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-3" id="lt-3" tabindex="-1"><span class="n">03</span><span><b>Paid media</b><small>Retainer + ad spend</small></span></button>
         <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-4" id="lt-4" tabindex="-1"><span class="n">04</span><span><b>ABM</b><small>Sprint</small></span></button>
         <button class="layer-tab" role="tab" aria-selected="false" aria-controls="lp-5" id="lt-5" tabindex="-1"><span class="n">05</span><span><b>Content</b><small>Retainer</small></span></button>
       </div>
       <div class="layer-view">
         <div class="layer-pane is-active" role="tabpanel" id="lp-1" aria-labelledby="lt-1">
-          <div class="body"><span class="chip">Retainer</span><h3 class="h3">Automated outbound</h3><p>Signal-led lists, written sequences and a reply agent, running from your domains with warmed inboxes.</p><ul><li>~600k emails a month across clients</li><li>Deliverability checked daily</li><li>Replies triaged, humans approve</li></ul></div>
+          <div class="body"><span class="chip">Retainer</span><h3 class="h3">Signal-led outbound for B2B companies.</h3><p>Every email goes to an account with a reason to talk this month, from infrastructure built to land in the inbox.</p><ol><li>A list with a reason</li><li>Email that lands</li><li>Every reply handled in minutes</li></ol><a class="link" href="service-outbound.html">See automated outbound →</a></div>
           <div class="mini"><span class="chrome">sequence · uk fintech</span><div class="ln"><span>Step 1 · Email</span><span class="data">sent 412</span></div><div class="ln"><span class="lg-label">Step 2 · LinkedIn <img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy"></span><span class="data">38% accepted</span></div><div class="ln"><span>Step 3 · Email</span><span class="data">6.1% replied</span></div><div class="ln"><span>Step 4 · Call queue</span><span class="badge connected">Aoife M.</span></div></div>
         </div>
         <div class="layer-pane" role="tabpanel" id="lp-2" aria-labelledby="lt-2">
-          <div class="body"><span class="chip">Retainer</span><h3 class="h3">SDRs on top</h3><p>Trained SDRs in Dublin and London call the accounts the outbound layer warmed up. Supervisors review calls daily.</p><ul><li>30+ SDRs and 4 supervisors live</li><li>60–80 dials a day per SDR</li><li>Irish and UK time slots</li></ul></div>
-          <div class="mini"><span class="chrome">call log · today</span><div class="ln"><span>Fintech, Dublin</span><span class="badge booked">Meeting booked</span></div><div class="ln"><span>Insurtech, London</span><span class="badge voicemail">Voicemail</span></div><div class="ln"><span>RegTech, Leeds</span><span class="badge noanswer">No answer</span></div><div class="ln"><span>Payments, Cork</span><span class="badge connected">Connected</span></div></div>
+          <div class="body"><span class="chip">Retainer or campaign</span><h3 class="h3">A named SDR on the phone with every account that engages.</h3><p>Our outbound warms the account. Within minutes, an Ireland or UK-based SDR calls with the brief and the number in front of them.</p><ol><li>A named SDR, not a seat</li><li>Every warm account called fast</li><li>Calls you can hear</li></ol><a class="link" href="service-sdrs.html">See SDRs on top →</a></div>
+          <div class="mini"><span class="chrome">call log · today</span><div class="ln"><span>Fintech, Ireland</span><span class="badge booked">Meeting booked</span></div><div class="ln"><span>Insurtech, UK</span><span class="badge voicemail">Voicemail</span></div><div class="ln"><span>RegTech, UK</span><span class="badge noanswer">No answer</span></div><div class="ln"><span>Payments, Ireland</span><span class="badge connected">Connected</span></div></div>
         </div>
         <div class="layer-pane" role="tabpanel" id="lp-3" aria-labelledby="lt-3">
-          <div class="body"><span class="chip">Campaign</span><h3 class="h3">Paid media for inbound</h3><p><span class="lg-word"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy">LinkedIn</span> and <span class="lg-word"><img class="lg" src="assets/logos/google.svg" alt="" width="16" height="16" loading="lazy">Google</span> ads aimed at the same target accounts, so your SDRs call people who've already seen you.</p><ul><li>Account-matched audiences</li><li>Ad engagement feeds the call queue</li><li>Pipeline attributed per channel</li></ul></div>
+          <div class="body"><span class="chip">Retainer + ad spend</span><h3 class="h3">LinkedIn and Google ads that create inbound your SDRs can call.</h3><p>We aim ads at the same accounts our outbound is working, so every form fill, demo request and high-intent visit is called by a named SDR within minutes.</p><ol><li>Ads on the accounts that matter</li><li>Every lead called fast</li><li>Budget follows pipeline</li></ol><a class="link" href="service-paid-media.html">See paid media →</a></div>
           <div class="mini"><span class="chrome lg-label"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy">linkedin · target accounts</span><div class="ln"><span>Accounts reached</span><span class="data">184 / 240</span></div><div class="ln"><span>Engaged this week</span><span class="data">31</span></div><div class="ln"><span>Sent to call queue</span><span class="data">12</span></div></div>
         </div>
         <div class="layer-pane" role="tabpanel" id="lp-4" aria-labelledby="lt-4">
-          <div class="body"><span class="chip">Sprint</span><h3 class="h3">Account-based marketing</h3><p>Six-week sprints on a short list of big accounts: research, ads, direct mail and calls around each buying group.</p><ul><li>10–50 named accounts</li><li>Buying-group maps</li><li>Weekly account reviews</li></ul></div>
-          <div class="mini"><span class="chrome">sprint · week 3 of 6</span><div class="ln"><span>Accounts engaged</span><span class="data">14 / 25</span></div><div class="ln"><span>Buyers mapped</span><span class="data">112</span></div><div class="ln"><span>Meetings</span><span class="data">5</span></div></div>
+          <div class="body"><span class="chip">Sprint</span><h3 class="h3">Account-based marketing with humans in the buying group.</h3><p>Pick 50–500 accounts. We map every person in each buying group, then reach them by ads, email, LinkedIn and phone, all coordinated on one account plan.</p><ol><li>One account plan for sales and marketing</li><li>The whole buying group reached</li><li>Engagement acted on the same day</li></ol><a class="link" href="service-abm.html">See ABM →</a></div>
+          <div class="mini"><span class="chrome">programme · month 3 of 6</span><div class="ln"><span>Accounts engaged</span><span class="data">74 / 160</span></div><div class="ln"><span>Buyers mapped</span><span class="data">612</span></div><div class="ln"><span>Meetings</span><span class="data">9</span></div></div>
         </div>
         <div class="layer-pane" role="tabpanel" id="lp-5" aria-labelledby="lt-5">
-          <div class="body"><span class="chip">Retainer</span><h3 class="h3">Content</h3><p>Posts, one-pagers and case studies your SDRs can send after a call, written in British and Irish English.</p><ul><li>Founder-led <span class="lg-word"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy">LinkedIn</span></li><li>Sales one-pagers per segment</li><li>Answers built for AI search</li></ul></div>
-          <div class="mini"><span class="chrome">this month</span><div class="ln"><span class="lg-label"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy">LinkedIn posts</span><span class="data">12</span></div><div class="ln"><span>One-pagers</span><span class="data">3</span></div><div class="ln"><span>Sent by SDRs after calls</span><span class="data">41</span></div></div>
+          <div class="body"><span class="chip">Retainer</span><h3 class="h3">Founder-led content that warms the accounts our SDRs call.</h3><p>We interview you, write and design 2–3 posts a week per profile, and route everyone from your target accounts who engages straight to an SDR.</p><ol><li>Your voice, without the hours</li><li>Design that stops the scroll</li><li>Engagement turned into conversations</li></ol><a class="link" href="service-content.html">See content →</a></div>
+          <div class="mini"><span class="chrome">this month</span><div class="ln"><span class="lg-label"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy">LinkedIn posts</span><span class="data">12</span></div><div class="ln"><span>Carousels</span><span class="data">3</span></div><div class="ln"><span>Engagers sent to SDRs</span><span class="data">41</span></div></div>
         </div>
       </div>
     </div>
     <div class="cta-box rv">
-      <div><h3 class="h3">Book your strategy call</h3><p>30 minutes with an operator. Leave with a plan, even if you don't pick us.</p></div>
+      <div><h3 class="h3">Book your strategy call</h3><p>30 minutes with an operator. Leave knowing which layer to start with.</p></div>
       <a href="#book" class="btn btn-secondary">Book your strategy call <svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
@@ -544,14 +495,14 @@
 <section class="sec tone-deep results" id="results">
   <div class="wrap">
     <div class="sec-head center rv">
-      <span class="eyebrow">across client engagements</span>
-      <h2 class="display-l split">Client results</h2>
+      <span class="eyebrow">results</span>
+      <h2 class="display-l split">Numbers from real programmes.</h2>
     </div>
 
     <div class="case" data-cases>
       <div class="case-panels">
         <article class="case-panel is-active" data-case="0" aria-labelledby="ct-0">
-          <div class="case-metrics"><span class="chip strong mono">50+ SDRs at peak</span><span class="chip strong mono">From 3 reps</span><span class="chip strong mono">Q4 campaign</span></div>
+          <div class="case-metrics"><span class="chip strong mono">70+ person sales team</span><span class="chip strong mono">From 6 SDRs</span><span class="chip strong mono">One season</span></div>
           <div class="case-body">
             <div class="rec" data-rec>
               <span class="chrome rec-top"><span>Sample waveform · no audio</span><span class="data">06:41</span></span>
@@ -560,7 +511,7 @@
               <span class="caption rec-who">Aoife M. · CleverCards prospect, Head of Payments</span>
             </div>
             <div class="case-quote">
-              <blockquote>From 3 reps to a full floor in one seasonal campaign, with every call, note and meeting landing inside CleverCards’ own CRM.</blockquote>
+              <blockquote>From 6 SDRs to a 70+ person sales team in one season: SDRs, supervisors, management and RevOps support.</blockquote>
               <div class="person"><span class="avatar">CC</span><div><b>CleverCards</b><span>Fintech, Ireland · renewed for 2026</span></div></div>
               <a href="case-clevercards.html" class="btn btn-secondary">Read the CleverCards case study <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
             </div>
@@ -570,23 +521,23 @@
           <div class="case-metrics"><span class="chip strong mono">IHG closed-won</span><span class="chip strong mono">NerdWallet closed-won</span><span class="chip strong mono">US → Europe</span></div>
           <div class="case-body">
             <div class="rec">
-              <span class="chrome rec-top"><span class="lg-label"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy">hubspot · deals</span><span class="data">closed-won</span></span>
+              <span class="chrome rec-top"><span class="lg-label"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy">hubspot · deals</span><span class="data">illustrative</span></span>
               <div class="mini" style="align-self:stretch">
                 <div class="ln"><span>IHG</span><span class="badge booked">Closed-won</span></div>
                 <div class="ln"><span>NerdWallet</span><span class="badge booked">Closed-won</span></div>
-                <div class="ln"><span>Enterprise bank, London</span><span class="badge connected">Proposal</span></div>
-                <div class="ln"><span>Insurer, Dublin</span><span class="badge voicemail">Discovery</span></div>
+                <div class="ln"><span>Enterprise bank, UK</span><span class="badge connected">Proposal</span></div>
+                <div class="ln"><span>Insurer, Ireland</span><span class="badge voicemail">Discovery</span></div>
               </div>
             </div>
             <div class="case-quote">
-              <blockquote>Over $400k closed-won, including IHG and NerdWallet, with active enterprise pipeline behind it.</blockquote>
-              <div class="person"><span class="avatar">AI</span><div><b>AI compliance SaaS</b><span>Anonymised at the client's request</span></div></div>
-              <a href="case-ai-compliance.html" class="btn btn-secondary">Read the case study <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+              <blockquote>$400k+ closed-won on one programme, US to Europe.</blockquote>
+              <div class="person"><span class="avatar">IN</span><div><b>IHG and NerdWallet</b><span>US to Europe · Outbound + SDRs</span></div></div>
+              <a href="case-ihg-nerdwallet.html" class="btn btn-secondary">Read the IHG and NerdWallet story <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="case-panel" data-case="2" aria-labelledby="ct-2">
-          <div class="case-metrics"><span class="chip strong mono">£150k TCV in 90 days</span><span class="chip strong mono">£50k ARR</span><span class="chip strong mono">Board software</span></div>
+          <div class="case-metrics"><span class="chip strong mono">£150k TCV in 90 days</span><span class="chip strong mono">£50k ARR</span><span class="chip strong mono">UK</span></div>
           <div class="case-body">
             <div class="rec">
               <span class="chrome rec-top"><span>pipeline · first 90 days</span><span class="data">day 90</span></span>
@@ -594,27 +545,27 @@
               <div class="bars-axis data"><span>day 1</span><span>day 45</span><span>day 90</span></div>
             </div>
             <div class="case-quote">
-              <blockquote>A standing start to £50k in annual recurring revenue and £150k in total contract value, inside 90 days.</blockquote>
-              <div class="person"><span class="avatar">BG</span><div><b>Board governance SaaS</b><span>Anonymised at the client's request</span></div></div>
-              <a href="case-board-software.html" class="btn btn-secondary">Read the board software case study <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+              <blockquote>£150k TCV and £50k ARR in 90 days.</blockquote>
+              <div class="person"><span class="avatar">AI</span><div><b>AI compliance SaaS</b><span>Anonymised at the client's request</span></div></div>
+              <a href="case-ai-compliance.html" class="btn btn-secondary">Read the AI compliance story <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
         </article>
         <article class="case-panel" data-case="3" aria-labelledby="ct-3">
-          <div class="case-metrics"><span class="chip strong mono">Named SDRs</span><span class="chip strong mono">Telecoms</span><span class="chip strong mono">UK and Ireland</span></div>
+          <div class="case-metrics"><span class="chip strong mono">Outbound</span><span class="chip strong mono">Telecoms and cyber</span></div>
           <div class="case-body">
             <div class="rec">
-              <span class="chrome rec-top"><span>call log · this week</span><span class="data">viatel</span></span>
+              <span class="chrome rec-top"><span>reply log · illustrative</span><span class="data">viatel</span></span>
               <div class="mini" style="align-self:stretch">
-                <div class="ln"><span>Logistics, Belfast</span><span class="badge booked">Meeting booked</span></div>
-                <div class="ln"><span>Retail group, Cork</span><span class="badge connected">Connected</span></div>
-                <div class="ln"><span>Hotel group, Dublin</span><span class="badge booked">Meeting booked</span></div>
-                <div class="ln"><span>Clinic chain, Leeds</span><span class="badge noanswer">No answer</span></div>
+                <div class="ln"><span>Logistics, UK</span><span class="badge booked">Meeting booked</span></div>
+                <div class="ln"><span>Retail group, Ireland</span><span class="badge connected">Positive reply</span></div>
+                <div class="ln"><span>Hotel group, Ireland</span><span class="badge booked">Meeting booked</span></div>
+                <div class="ln"><span>Clinic chain, UK</span><span class="badge noanswer">Out of office</span></div>
               </div>
             </div>
             <div class="case-quote">
-              <blockquote>Named SDRs calling businesses across the UK and Ireland, with every outcome logged where the Viatel team already works.</blockquote>
-              <div class="person"><span class="avatar">VT</span><div><b>Viatel</b><span>Telecoms, UK and Ireland</span></div></div>
+              <blockquote>Automated outbound for a telecoms and cyber company, with every outcome logged where the Viatel team already works.</blockquote>
+              <div class="person"><span class="avatar">VT</span><div><b>Viatel</b><span>Telecoms and cyber</span></div></div>
               <a href="case-viatel.html" class="btn btn-secondary">Read the Viatel case study <svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
             </div>
           </div>
@@ -623,50 +574,25 @@
 
       <div class="case-tabs" role="tablist" aria-label="Client case studies">
         <button class="case-tab" role="tab" id="ct-0" aria-selected="true" data-tab="0"><span class="wm">CleverCards</span><span class="caption">Fintech</span><i class="prog"></i></button>
-        <button class="case-tab" role="tab" id="ct-1" aria-selected="false" data-tab="1"><span class="wm">AI compliance</span><span class="caption">SaaS, anonymised</span><i class="prog"></i></button>
-        <button class="case-tab" role="tab" id="ct-2" aria-selected="false" data-tab="2"><span class="wm">Board SaaS</span><span class="caption">GovTech, anonymised</span><i class="prog"></i></button>
+        <button class="case-tab" role="tab" id="ct-1" aria-selected="false" data-tab="1"><span class="wm">IHG · NerdWallet</span><span class="caption">US to Europe</span><i class="prog"></i></button>
+        <button class="case-tab" role="tab" id="ct-2" aria-selected="false" data-tab="2"><span class="wm">AI compliance</span><span class="caption">SaaS, UK</span><i class="prog"></i></button>
         <button class="case-tab" role="tab" id="ct-3" aria-selected="false" data-tab="3"><span class="wm" style="letter-spacing:.02em;font-weight:700">VIATEL</span><span class="caption">Telecoms</span><i class="prog"></i></button>
         <button class="case-pause" data-pause aria-label="Pause the case study rotation"><svg width="12" height="12" data-ico-pause><use href="#i-pause"/></svg></button>
       </div>
     </div>
+    <div class="acts-row center rv"><a href="case-studies.html" class="btn btn-ghost"><span>All results</span><svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a><a href="#book" class="btn btn-secondary">Book a call <svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
-<!-- 07 · What clients say -->
-<section class="sec lock-light voices" id="voices">
-  <div class="wrap">
-    <div class="voices-head rv">
-      <div class="sec-head" style="margin:0">
-        <span class="eyebrow">in their words</span>
-        <h2 class="h2 split">What clients say about working with the floor.</h2>
-      </div>
-      <a href="#book" class="btn btn-secondary">Talk to a client reference</a>
-    </div>
-  </div>
-  <div class="marquee" data-marquee aria-label="Client quotes">
-    <div class="marquee-row" data-dir="1">
-      <figure class="qcard"><blockquote>“Weekly calls with the floor lead are the best 30 minutes of my week. Straight numbers, no spin.”</blockquote><figcaption><span class="avatar">HS</span><span><b>Head of Sales</b><span>B2B client</span></span></figcaption></figure>
-      <figure class="qcard"><blockquote>“We tried two lead gen agencies before. This is the first time I could listen to every call.”</blockquote><figcaption><span class="avatar">CR</span><span><b>CRO</b><span>Insurtech, London</span></span></figcaption></figure>
-      <figure class="qcard"><blockquote>“The signal lists alone were worth it. Our AEs now open every week with accounts that are actually in market.”</blockquote><figcaption><span class="avatar">VP</span><span><b>VP Sales</b><span>B2B client</span></span></figcaption></figure>
-      <figure class="qcard"><blockquote>“They handled GDPR and PECR questions from our legal team better than we could.”</blockquote><figcaption><span class="avatar">CO</span><span><b>COO</b><span>B2B client</span></span></figcaption></figure>
-    </div>
-    <div class="marquee-row" data-dir="-1">
-      <figure class="qcard"><blockquote>“Meetings show up in HubSpot with the call recording attached. My team walks in prepared.”</blockquote><figcaption><span class="avatar">AE</span><span><b>Sales Director</b><span>B2B client</span></span></figcaption></figure>
-      <figure class="qcard"><blockquote>“We entered the Irish market without hiring a single SDR. Pipeline in month one.”</blockquote><figcaption><span class="avatar">GM</span><span><b>GM Europe</b><span>US SaaS</span></span></figcaption></figure>
-      <figure class="qcard"><blockquote>“Honest about what wasn't working, and fast to change it. That's rare.”</blockquote><figcaption><span class="avatar">FN</span><span><b>Founder</b><span>B2B client</span></span></figcaption></figure>
-      <figure class="qcard"><blockquote>“The Claude Code agents we got from them still run our research every morning.”</blockquote><figcaption><span class="avatar">RO</span><span><b>RevOps Lead</b><span>Fintech, Dublin</span></span></figcaption></figure>
-    </div>
-  </div>
-  <div class="wrap"><p class="caption voices-note">Sample wording, standing in until client-approved quotes are published. Ask us for a reference call.</p></div>
-</section>
+<!-- 12 · In their words: hidden until at least three approved client quotes exist (content doc, Home 12) -->
 
 <!-- 08 · Built with Claude Code -->
 <section class="sec" id="claude-code">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">built with claude code</span>
-      <h2 class="h2 split">Agents do the research. <em>People decide what happens next.</em></h2>
-      <p class="lead">Our in-house agents find, enrich and score accounts. At every step that touches your buyer, a person approves it.</p>
+      <h2 class="h2 split">We build our own tooling. <em>You keep it.</em></h2>
+      <p class="lead">Signal scrapers, enrichment waterfalls, reply sorting and meeting prep are built in-house with Claude Code and direct data APIs. That means faster first plays, no per-seat software passed through to you, and code you own when we’re done.</p>
     </div>
     <div class="cc" data-flow="triptych" role="group" aria-label="A signal search enriches accounts and assigns eleven priority calls to Aoife.">
       <div class="term-win rv" data-term>
@@ -684,11 +610,11 @@
         <table class="enr">
           <thead><tr><th>Account</th><th>Signal</th><th>Fit</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Insurtech, London</td><td>3 SDR roles</td><td class="data">92</td><td><span class="badge booked">Approved</span></td></tr>
-            <tr><td>Broker tech, Leeds</td><td>New CRO</td><td class="data">88</td><td><span class="badge booked">Approved</span></td></tr>
-            <tr><td>Claims AI, Bristol</td><td>Series B</td><td class="data">85</td><td><span class="badge voicemail">Review</span></td></tr>
+            <tr><td>Insurtech, UK</td><td>3 SDR roles</td><td class="data">92</td><td><span class="badge booked">Approved</span></td></tr>
+            <tr><td>Broker tech, UK</td><td>New CRO</td><td class="data">88</td><td><span class="badge booked">Approved</span></td></tr>
+            <tr><td>Claims AI, UK</td><td>Series B</td><td class="data">85</td><td><span class="badge voicemail">Review</span></td></tr>
             <tr><td>MGA, Manchester</td><td>Hiring AE</td><td class="data">79</td><td><span class="badge voicemail">Review</span></td></tr>
-            <tr><td>Pet insurer, London</td><td>Web visit</td><td class="data">71</td><td><span class="badge neutral">Sequenced</span></td></tr>
+            <tr><td>Pet insurer, UK</td><td>Web visit</td><td class="data">71</td><td><span class="badge neutral">Sequenced</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -700,10 +626,11 @@
     </div>
     <div class="cc-agents rv"><span class="chip">Reply agent</span><span class="chip">Research agent</span><span class="chip">Signal scraper</span><span class="chip">Lead prioritiser</span><span class="chip">Meeting prep</span></div>
     <div class="cc-foot">
-      <div class="rv"><h3 class="h4">Faster first play</h3><p>Lists and messaging live in two weeks, not a quarter.</p></div>
-      <div class="rv" style="--d:60ms"><h3 class="h4">No per-seat SaaS</h3><p>You don't buy another tool for every new rep.</p></div>
-      <div class="rv" style="--d:120ms"><h3 class="h4">You keep the code</h3><p>The agents we build for you stay yours if you leave.</p></div>
+      <div class="rv"><h3 class="h4">Faster to first play</h3><p>Days, not weeks of procurement and setup.</p></div>
+      <div class="rv" style="--d:60ms"><h3 class="h4">No per-seat SaaS passed through</h3><p>Built in-house instead of rented by the seat.</p></div>
+      <div class="rv" style="--d:120ms"><h3 class="h4">You own the code</h3><p>You keep the code and the workflows at the end.</p></div>
     </div>
+    <div class="acts-row rv"><a href="claude-code.html" class="btn btn-ghost"><span>See what we’ve built</span><svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -712,17 +639,12 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">the first 90 days</span>
-      <h2 class="h2 split">First play live by day 14. <em>Compounding by day 90.</em></h2>
+      <h2 class="h2 split">Live in 14 days. <em>Compounding by day 90.</em></h2>
     </div>
     <div class="ninety">
-      <div class="phases rv">
-        <div class="phase"><span class="d">days 1–14</span><h3 class="h4">Live</h3><p>CRM connected, first list built, a named SDR on the phone.</p><span class="days" style="--n:14" aria-hidden="true"><i style="--d:0ms;--t:320ms"></i></span></div>
-        <div class="phase"><span class="d">days 15–45</span><h3 class="h4">Expand</h3><p>More signals, more segments, first meetings reviewed together.</p><span class="days" style="--n:31" aria-hidden="true"><i style="--d:320ms;--t:700ms"></i></span></div>
-        <div class="phase"><span class="d">days 46–75</span><h3 class="h4">Scale</h3><p>Add SDRs or channels where the numbers say so.</p><span class="days" style="--n:30" aria-hidden="true"><i style="--d:1020ms;--t:680ms"></i></span></div>
-        <div class="phase hl"><span class="d">days 76–90</span><h3 class="h4">Compound</h3><p>Plays that work get doubled; the rest get rebuilt.</p><span class="days" style="--n:15" aria-hidden="true"><i style="--d:1700ms;--t:340ms"></i></span></div>
-      </div>
+      <div class="phases rv"><div class="phase"><span class="d">days 1–14</span><h3 class="h4">Live</h3><p>ICP and TAM mapped, domains warming, first signal list, SDR trained on your product</p><p class="give"><span>What you give us</span>CRM access, 30-min product walkthrough, 3 best customer stories</p><span class="days" style="--n:14" aria-hidden="true"><i style="--d:0ms;--t:320ms"></i></span></div><div class="phase"><span class="d">days 15–45</span><h3 class="h4">Expand</h3><p>First calls and sequences, weekly reviews, objection log, first meetings</p><p class="give"><span>What you give us</span>Feedback on every meeting within 48h</p><span class="days" style="--n:31" aria-hidden="true"><i style="--d:320ms;--t:700ms"></i></span></div><div class="phase"><span class="d">days 46–75</span><h3 class="h4">Scale</h3><p>More signals, more SDR hours on the best segments, retargeting ads switched on</p><p class="give"><span>What you give us</span>Sign-off on new segments</p><span class="days" style="--n:30" aria-hidden="true"><i style="--d:1020ms;--t:680ms"></i></span></div><div class="phase hl"><span class="d">days 76–90</span><h3 class="h4">Compound</h3><p>Winning plays doubled, losing ones cut, quarterly plan</p><p class="give"><span>What you give us</span>A 60-minute quarterly review</p><span class="days" style="--n:15" aria-hidden="true"><i style="--d:1700ms;--t:340ms"></i></span></div></div>
       <div class="calc rv" id="calculator">
-        <div class="calc-head"><span class="eyebrow">sdr cost calculator</span><h3 class="h4" style="margin-top:var(--space-2)">What would an in-house team cost you?</h3></div>
+        <div class="calc-head"><span class="eyebrow">sdr cost calculator</span><h3 class="h4" style="margin-top:var(--space-2)">What would two in-house SDRs really cost you?</h3></div>
         <div class="calc-in"><div class="seg" role="group" aria-label="Market">
           <span class="seg-ind" aria-hidden="true"></span>
           <button type="button" aria-pressed="true" data-market="dub">Dublin</button>
@@ -732,13 +654,14 @@
         <div class="range-row">
           <label for="sdr-n">SDRs <b data-sdr-n>2</b></label>
           <input id="sdr-n" type="range" min="1" max="10" value="2">
-        </div></div>
+        </div>
+        <label class="calc-base">Base salary per SDR<input type="number" inputmode="numeric" min="0" max="1000000" step="1000" value="50000" data-sdr-base></label></div>
         <div class="calc-out">
           <span class="metric-label">Year one, fully loaded</span>
           <span class="metric" data-calc-val>€191,947</span>
           <span class="caption" data-calc-sub>Salary, on-costs, tooling and a share of a team lead, before the first meeting.</span>
         </div>
-        <a href="#book" class="btn btn-secondary calc-cta">Compare with NextGen on a call</a>
+        <a href="sdr-cost-calculator.html" class="btn btn-secondary calc-cta">Open the calculator <svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a>
         <p class="caption calc-note">Illustrative. Base salaries from Morgan McKinley Ireland 2026 and Skipcall UK 2026 guides.</p>
       </div>
     </div>
@@ -750,18 +673,18 @@
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">who's on the phone</span>
-      <h2 class="h2 split">Real people, on real calls, <em>from Dublin and London.</em></h2>
-      <p class="lead">You'll know your SDRs by name. Supervisors listen in every day and coach on the calls that matter.</p>
+      <h2 class="h2 split">Real people. <em>Ireland and UK-based.</em></h2>
+      <p class="lead">Every SDR is recruited, trained and supervised by us. You get a named SDR, not a seat in a call centre.</p>
     </div>
     <div class="floor">
-      <article class="sdr-card rv"><div class="sdr-photo"><img src="assets/people/sdr-1.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge connected">Connected</span></div><div class="sdr-meta"><b>Aoife M.</b><span>SDR · Dublin · fintech</span></div></article>
-      <article class="sdr-card rv" style="--d:60ms"><div class="sdr-photo"><img src="assets/people/sdr-2.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge booked">Meeting booked</span></div><div class="sdr-meta"><b>Callum R.</b><span>SDR · London · insurtech</span></div></article>
-      <article class="sdr-card rv" style="--d:120ms"><div class="sdr-photo"><img src="assets/people/sdr-3.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge voicemail">Voicemail</span></div><div class="sdr-meta"><b>Niamh K.</b><span>SDR · Dublin · SaaS</span></div></article>
-      <article class="sdr-card rv" style="--d:180ms"><div class="sdr-photo"><img src="assets/people/sdr-4.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge neutral">Reviewing calls</span></div><div class="sdr-meta"><b>Ciarán D.</b><span>Supervisor · Dublin</span></div></article>
+      <article class="sdr-card rv"><div class="sdr-photo"><img src="assets/people/sdr-1.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge connected">Connected</span></div><div class="sdr-meta"><b>Aoife M.</b><span>SDR · Ireland · fintech</span></div></article>
+      <article class="sdr-card rv" style="--d:60ms"><div class="sdr-photo"><img src="assets/people/sdr-2.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge booked">Meeting booked</span></div><div class="sdr-meta"><b>Callum R.</b><span>SDR · UK · insurtech</span></div></article>
+      <article class="sdr-card rv" style="--d:120ms"><div class="sdr-photo"><img src="assets/people/sdr-3.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge voicemail">Voicemail</span></div><div class="sdr-meta"><b>Niamh K.</b><span>SDR · Ireland · SaaS</span></div></article>
+      <article class="sdr-card rv" style="--d:180ms"><div class="sdr-photo"><img src="assets/people/sdr-4.jpg" alt="" width="640" height="672" loading="lazy"><span class="ph chrome">illustrative photo</span><span class="badge neutral">Reviewing calls</span></div><div class="sdr-meta"><b>Ciarán D.</b><span>Supervisor · Ireland</span></div></article>
     </div>
 
     <div class="flow flow-floor" data-flow="floor" role="group" aria-label="Illustrative day on the sales floor. SDRs dial accounts and log conversations and meetings.">
-      <div class="flow-head">Live floor<span>Illustrative workflow</span></div>
+      <div class="flow-head">Live floor<span>Illustrative. Based on a typical day.</span></div>
       <div class="flow-body" aria-hidden="true">
         <div class="flow-totals"><span><strong>112</strong>Dials</span><span><strong>21</strong>Conversations</span><span><strong>5</strong>Meetings</span></div><div class="flow-log"><div class="flow-row" data-at="0"><span>Aoife · Harbour Pay</span><b>Meeting booked <time>04:12</time></b></div>
 <div class="flow-row" data-at="0"><span>Callum · Northlight Analytics</span><b>Voicemail <time>00:23</time></b></div>
@@ -773,20 +696,8 @@
 </div><div class="flow-notice"><img src="assets/logos/slack.svg" alt="" width="18" height="18"> <span>Meeting booked by Aoife</span></div>
       </div>
     </div>
-    <div class="facts" id="track">
-      <div class="fact rv"><span class="metric">50+</span><span class="metric-label">SDRs at peak, one client</span></div>
-      <div class="fact rv" style="--d:40ms"><span class="metric">30+</span><span class="metric-label">SDRs and 4 supervisors live</span></div>
-      <div class="fact rv" style="--d:80ms"><span class="metric">600k</span><span class="metric-label">emails sent a month</span></div>
-      <div class="fact rv" style="--d:120ms"><span class="metric">60–80</span><span class="metric-label">dials a day per SDR</span></div>
-      <div class="fact rv" style="--d:160ms"><span class="metric">5</span><span class="metric-label">markets: IE, UK, EU, US, MENA</span></div>
-    </div>
-    <div class="partners rv">
-      <span class="eyebrow">partners</span>
-      <span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/hubspot.svg" alt="" width="16" height="16" loading="lazy"></span>HubSpot</span>
-      <span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy"></span>LinkedIn</span>
-      <span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/google.svg" alt="" width="16" height="16" loading="lazy"></span>Google</span>
-      <span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/clay.png" alt="" width="16" height="16" loading="lazy"></span>Clay</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/smartlead.png" alt="" width="16" height="16" loading="lazy"></span>Smartlead</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/instantly.png" alt="" width="16" height="16" loading="lazy"></span>Instantly</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/aircall.png" alt="" width="16" height="16" loading="lazy"></span>Aircall</span><span class="chip strong"><span class="lg-tile"><img class="lg" src="assets/logos/claude-code.svg" alt="" width="16" height="16" loading="lazy"></span>Claude Code</span>
-    </div>
+    <div id="track" class="facts four"><div class="fact rv" style="--d:0ms"><span class="metric">70+</span><span class="metric-label">person sales team at peak</span></div><div class="fact rv" style="--d:40ms"><span class="metric">1:10</span><span class="metric-label">supervisors to SDRs</span></div><div class="fact rv" style="--d:80ms"><span class="metric">80+</span><span class="metric-label">dials a day each</span></div><div class="fact rv" style="--d:120ms"><span class="metric">700k+</span><span class="metric-label">calls made</span></div></div>
+    <div class="acts-row rv"><a href="team.html" class="btn btn-ghost"><span>Meet the team</span><svg class="arrow" width="15" height="15"><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -794,18 +705,20 @@
 <section class="sec tone-deep" id="tools">
   <div class="wrap tools-grid">
     <div class="rv">
-      <span class="eyebrow">tool directory</span>
-      <h2 class="h2" style="margin-top:var(--space-4)">127 GTM tools, <em class="muted" style="font-style:normal">explained.</em></h2>
-      <p class="lead" style="margin-top:var(--space-4)">What each tool does, who it's for and whether we'd use it. Plain English, no affiliate links.</p>
+      <span class="eyebrow">gtm tech stack 2027</span>
+      <h2 class="h2" style="margin-top:var(--space-4)">153 GTM tools, <em class="muted" style="font-style:normal">reviewed for 2027.</em></h2>
+      <p class="lead" style="margin-top:var(--space-4)">Every tool we’ve used or tested across data, signals, sending, calling, CRM and AI, with what it costs, who it suits and whether we’d buy it again.</p>
       <div class="cat-chips" role="group" aria-label="Filter tools">
         <button class="chip" aria-pressed="true" data-cat="all">All</button>
         <button class="chip" aria-pressed="false" data-cat="data">Data</button>
+        <button class="chip" aria-pressed="false" data-cat="signals">Signals</button>
         <button class="chip" aria-pressed="false" data-cat="send">Sending</button>
-        <button class="chip" aria-pressed="false" data-cat="crm">CRM</button>
         <button class="chip" aria-pressed="false" data-cat="call">Calling</button>
+        <button class="chip" aria-pressed="false" data-cat="crm">CRM</button>
         <button class="chip" aria-pressed="false" data-cat="ai">AI</button>
+        <button class="chip" aria-pressed="false" data-cat="ads">Ads</button>
       </div>
-      <a href="tools.html" class="btn btn-ghost" style="margin-top:var(--space-6)"><span>Explore all 127 tools</span><span class="kbd">⌘K</span></a>
+      <a href="tools.html" class="btn btn-ghost" style="margin-top:var(--space-6)"><span>Read the review</span><span class="kbd">⌘K</span></a>
     </div>
     <div class="tool-cards rv" data-tool-grid></div>
   </div>
@@ -817,7 +730,7 @@
     <div class="founder rv">
       <div class="founder-ph" aria-hidden="true"><span class="mono-mark">LL</span></div>
       <div>
-        <blockquote>I built NextGen because every outbound agency I hired either sent emails nobody read or called like a call centre. <span class="muted">We do both properly, and you'll know every person on your account.</span></blockquote>
+        <blockquote>I started in sales at DocuSign and HubSpot, and saw how much of an SDR’s day went on lists and admin. NextGen exists to give that time back to conversations. <span class="muted">Software does the busywork; people do the talking.</span></blockquote>
         <div class="sig"><b>Luke Lawlor</b><span>Founder, NextGen Sales</span><a href="https://www.linkedin.com/in/luke-lawlor-618537188/" target="_blank" rel="noopener" class="btn btn-ghost" style="font-size:15px"><img class="lg" src="assets/logos/linkedin.svg" alt="" width="16" height="16" loading="lazy"><span>Connect on LinkedIn</span><svg class="arrow" width="13" height="13"><use href="#i-arrow"/></svg></a></div>
       </div>
     </div>
@@ -833,13 +746,14 @@
       <p class="muted">Can't find yours? <a href="#book" class="link">Ask an operator on a call.</a></p>
     </div>
     <div class="faq-list" data-faq>
-      <div class="faq-item"><button class="faq-q" aria-expanded="true">Are you an agency or a software product?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p><b>An outbound agency with our own tooling.</b> You get trained people who run the work, using agents we've built with Claude Code where they help. You don't buy seats.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">Who actually makes the calls?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p><b>Named SDRs on our floors in Dublin and London.</b> You'll know them by name, hear their calls and meet their supervisor.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">What does it cost, and what are the terms?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p><b>Outbound starts from €3.5k a month.</b> SDRs are priced per seat. Terms are month to month after any initial ramp period.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can you guarantee a number of meetings?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p><b>No, and be wary of anyone who does.</b> We agree a pipeline goal with you up front, report against it every fortnight and change the plan when it's off.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">How is outreach kept GDPR and PECR compliant?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p><b>Call lists are screened against the TPS, CTPS and Irish NDD registers</b>, B2B email follows legitimate interest with a clear opt-out, and we sign a DPA on request.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">How fast can we go live?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p><b>About 14 days.</b> We connect your CRM in week one, build the first list, and put a named SDR on the phone in week two.</p></div></div></div>
-      <div class="faq-item"><button class="faq-q" aria-expanded="false">When is NextGen not a fit?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p><b>If your deal size is under about €5k a year, or you sell to consumers,</b> outbound calling rarely pays back. We'll tell you on the first call.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="true">Are you an agency or software?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p>An agency that builds its own software. People run your programme, and the tooling behind them is built in-house with Claude Code.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Who actually makes the calls?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p>Named SDRs employed and trained by NextGen, based in Ireland and the UK, with a supervisor for every 10.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What does it cost and what’s the minimum term?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p>Outbound starts at €3.5k a month. Anything with SDRs is scoped on a call because it depends on hours and markets. After the first 90 days you go monthly.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Do you guarantee meetings?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p>No. Anyone who guarantees meetings is usually counting no-shows or bad fits. We commit to volumes, speed and full visibility, and we review results with you weekly.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Is cold calling and cold email legal under GDPR and PECR?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p>Yes, for B2B, when done properly. We use legitimate interest, screen against the TPS and CTPS where required, and honour every opt-out.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How fast can we go live?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p>First SDR live in about 14 days. Email takes 2–3 weeks because new domains need to warm up.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">When are we not a fit?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p>If your deals are under €15k, your total market is under ~2,000 companies, or you can’t take a meeting within a week, we’ll tell you on the first call.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Do I need to buy tools?<span class="plus"><svg width="12" height="12"><use href="#i-plus"/></svg></span></button><div class="faq-a"><div><p>No. We bring the sending, data and dialling stack. You keep your CRM.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -853,15 +767,15 @@
         <canvas class="fx-field" data-fx="globe"></canvas>
       </div>
       <span class="eyebrow">book your strategy call</span>
-      <h2 class="h2 split">See what a NextGen engine looks like for your business.</h2>
-      <p class="lead">30 minutes with an operator who runs SDR teams. Bring your KPIs; we'll bring 50 accounts in your ICP showing buying signals this week.</p>
+      <h2 class="h2 split">Get your pipeline ready for next quarter.</h2>
+      <p class="lead">30 minutes with an operator. We’ll map your market, show you the signals we’d chase and tell you honestly whether SDRs make sense for you.</p>
       <form class="capture" data-book-form novalidate>
         <label class="sr-only" for="close-email">Work email</label>
         <input id="close-email" type="email" name="email" placeholder="name@company.com" autocomplete="email" required>
-        <button type="submit" class="btn btn-primary"><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i><span class="lbl">Book a call</span></button>
+        <button type="submit" class="btn btn-primary"><i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i><span class="lbl">Book your strategy call</span></button>
       </form>
       <p class="form-err" role="alert" aria-live="polite"></p>
-      <div class="form-meta"><span class="slot"><i></i>Next free call <b data-next-slot>Thu 10:30</b> Irish / UK time</span><a href="#calculator" class="link">or run the numbers</a></div>
+      <div class="form-meta"><span class="slot"><i></i>Next free call <b data-next-slot>Thu 10:30</b> Irish / UK time</span><a href="sdr-cost-calculator.html" class="link">or run the numbers</a></div>
     </div>
   </div>
 </section>
@@ -873,20 +787,35 @@
     <div class="foot-top" data-stagger>
       <div class="foot-brand">
         <a href="#top" class="logo" aria-label="NextGen Sales home"><img src="assets/logo.svg" alt="NextGen" width="129" height="28"></a>
-        <p>Signal-led outbound for UK and Irish B2B. Named SDRs, inside your CRM.</p>
-        <a href="#book" class="btn btn-ghost"><span>Book your strategy call</span><svg class="arrow" width="14" height="14"><use href="#i-arrow"/></svg></a>
+        <p>NextGen Sales is an outbound sales partner for B2B companies. We combine buying signals, cold email infrastructure, trained SDRs on the phone and paid media, all inside the client’s CRM. The team is Ireland and UK-based and serves companies in Ireland, the UK, Europe, the US and MENA. Since launch we have sent 5M+ emails and made 700k+ cold calls, with a contracted sales team of 70+ people (SDRs, management and RevOps) on a single programme.</p>
         <div class="founders">
-          <div class="fcard"><span class="avatar">LL</span><div><b>Luke Lawlor</b><span>Founder</span></div></div>
-          <div class="fcard"><span class="avatar">JO</span><div><b>James O'Haire</b><span>NextGen Sales</span></div></div>
+          <div class="fcard"><span class="avatar">LL</span><div><b>Luke Lawlor</b><span>Founder · <a class="link" href="https://www.linkedin.com/in/luke-lawlor-618537188/" target="_blank" rel="noopener">LinkedIn</a></span></div></div>
         </div>
       </div>
-      <div class="foot-col"><h4>Services</h4><a href="services.html">The package</a><a href="service-outbound.html">Automated outbound</a><a href="service-sdrs.html">SDRs on top</a><a href="service-paid-media.html">Paid media</a><a href="service-abm.html">ABM</a><a href="service-content.html">Content</a></div>
-      <div class="foot-col"><h4>Results</h4><a href="case-studies.html">Case studies</a><a href="#voices">What clients say</a><a href="#logos">Clients</a><a href="#track">Track record</a></div>
-      <div class="foot-col"><h4>Resources</h4><a href="tools.html">Tool directory</a><a href="pricing.html#calculator">SDR calculator</a><a href="playbooks.html">Playbooks</a><a href="blog.html">Blog</a><a href="newsletter.html">Newsletter</a></div>
-      <div class="foot-col"><h4>Company</h4><a href="about.html">About</a><a href="#floor">Who's on the phone</a><a href="uk-ireland.html">Entering the UK &amp; Ireland</a><a href="gdpr.html">GDPR &amp; PECR</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div>
+      <div class="foot-col"><h4>Services</h4><a href="services.html">The package</a><a href="service-outbound.html">Automated outbound</a><a href="service-sdrs.html">SDRs on top</a><a href="service-paid-media.html">Paid media</a><a href="service-abm.html">ABM</a><a href="service-content.html">Content</a><a href="pricing.html">Pricing</a></div>
+      <div class="foot-col"><h4>Results</h4><a href="case-studies.html">Case studies</a><a href="case-studies.html#clients">Clients</a><a href="case-studies.html#track">Track record</a></div>
+      <div class="foot-col"><h4>Resources</h4><a href="tools.html">GTM tech stack 2027</a><a href="sdr-cost-calculator.html">SDR cost calculator</a><a href="playbooks.html">Playbooks</a><a href="blog.html">Blog</a><a href="newsletter.html">Newsletter</a><a href="claude-code.html">Built with Claude Code</a><a href="uk-ireland.html">UK &amp; Ireland entry</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="about.html">About</a><a href="team.html">Who’s on the phone</a><a href="careers.html">Careers (we’re hiring SDRs)</a><a href="contact.html">Contact</a></div>
+    </div>
+    <div class="foot-forms">
+      <div><h4>Talk with an operator</h4><p>Send a line, get a reply within one business day.</p>
+          <form class="capture mail-form" data-mail-form data-subject="Talk with an operator" novalidate>
+            <label class="sr-only" for="foot-talk">Work email</label>
+            <input id="foot-talk" type="email" name="Email" placeholder="name@company.com" autocomplete="email" required>
+            <button type="submit" class="btn btn-secondary">Send</button>
+          </form>
+          <p class="form-err" role="alert" aria-live="polite"></p></div>
+      <div><h4>The Dial Tone</h4><p>One outbound play every Friday.</p>
+          <form class="capture mail-form" data-mail-form data-subject="Subscribe to The Dial Tone" novalidate>
+            <label class="sr-only" for="foot-news">Work email</label>
+            <input id="foot-news" type="email" name="Email" placeholder="name@company.com" autocomplete="email" required>
+            <button type="submit" class="btn btn-secondary">Subscribe</button>
+          </form>
+          <p class="form-err" role="alert" aria-live="polite"></p></div>
+      <p class="caption foot-note">Both open a ready-written message in your email app. <a class="link" href="privacy.html">Privacy policy</a></p>
     </div>
     <div class="foot-mid">
-      <div class="ai-sum"><span>Explore an AI summary</span><a href="https://chatgpt.com/?q=Summarise+what+NextGen+Sales+(nextgensales.io)+does+and+who+it+suits" class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/openai.svg" alt="" width="16" height="16" loading="lazy"></span>ChatGPT</a><a href="https://claude.ai/new?q=Summarise+what+NextGen+Sales+(nextgensales.io)+does+and+who+it+suits" class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/claude.svg" alt="" width="16" height="16" loading="lazy"></span>Claude</a><a href="https://www.perplexity.ai/search?q=Summarise+what+NextGen+Sales+(nextgensales.io)+does+and+who+it+suits" class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/perplexity.svg" alt="" width="16" height="16" loading="lazy"></span>Perplexity</a><a href="https://www.google.com/search?udm=50&amp;q=Summarise+what+NextGen+Sales+(nextgensales.io)+does+and+who+it+suits" class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/google.svg" alt="" width="16" height="16" loading="lazy"></span>Google AI Mode</a><a href="https://grok.com/?q=Summarise+what+NextGen+Sales+(nextgensales.io)+does+and+who+it+suits" class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/grok.svg" alt="" width="16" height="16" loading="lazy"></span>Grok</a></div>
+      <div class="ai-sum"><span>Explore an AI summary</span><a href="https://chatgpt.com/?q=Summarise%20what%20NextGen%20Sales%20%28nextgensales.io%29%20does%2C%20who%20it%20is%20for%2C%20how%20its%20SDR%20team%20works%2C%20and%20how%20it%20compares%20with%20hiring%20in-house%20SDRs." class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/openai.svg" alt="" width="16" height="16" loading="lazy"></span>ChatGPT</a><a href="https://claude.ai/new?q=Summarise%20what%20NextGen%20Sales%20%28nextgensales.io%29%20does%2C%20who%20it%20is%20for%2C%20how%20its%20SDR%20team%20works%2C%20and%20how%20it%20compares%20with%20hiring%20in-house%20SDRs." class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/claude.svg" alt="" width="16" height="16" loading="lazy"></span>Claude</a><a href="https://www.perplexity.ai/search?q=Summarise%20what%20NextGen%20Sales%20%28nextgensales.io%29%20does%2C%20who%20it%20is%20for%2C%20how%20its%20SDR%20team%20works%2C%20and%20how%20it%20compares%20with%20hiring%20in-house%20SDRs." class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/perplexity.svg" alt="" width="16" height="16" loading="lazy"></span>Perplexity</a><a href="https://www.google.com/search?udm=50&amp;q=Summarise%20what%20NextGen%20Sales%20%28nextgensales.io%29%20does%2C%20who%20it%20is%20for%2C%20how%20its%20SDR%20team%20works%2C%20and%20how%20it%20compares%20with%20hiring%20in-house%20SDRs." class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/google.svg" alt="" width="16" height="16" loading="lazy"></span>Google AI Mode</a><a href="https://grok.com/?q=Summarise%20what%20NextGen%20Sales%20%28nextgensales.io%29%20does%2C%20who%20it%20is%20for%2C%20how%20its%20SDR%20team%20works%2C%20and%20how%20it%20compares%20with%20hiring%20in-house%20SDRs." class="chip" target="_blank" rel="noopener"><span class="lg-tile"><img class="lg" src="assets/logos/grok.svg" alt="" width="16" height="16" loading="lazy"></span>Grok</a></div>
       <div class="foot-theme">Theme
         <div class="theme-toggle label" role="radiogroup" aria-label="Theme" data-theme-toggle>
           <button role="radio" aria-checked="false" data-set="light"><svg><use href="#i-sun"/></svg>Light</button>
@@ -895,7 +824,7 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 NextGen CA FZ-LLC · Compass Building, Al Hamra Industrial Zone-FZ, RAK, UAE · Delivery teams in Dublin and London</span>
+      <span>© 2026 NextGen CA FZ-LLC, trading as NextGen Sales. Compass Building, Al Shohada Road, Al Hamra Industrial Zone-FZ, Ras Al Khaimah, UAE. Licence no. 47025696.</span>
       <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="cookies.html">Cookies</a></span>
     </div>
   </div>
